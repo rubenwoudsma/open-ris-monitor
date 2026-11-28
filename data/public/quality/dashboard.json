@@ -1,15 +1,15 @@
 {
   "coverage": {
-    "documents_with_any_meeting_context": 2304,
-    "documents_with_any_meeting_context_ratio": 0.1299,
+    "documents_with_any_meeting_context": 2309,
+    "documents_with_any_meeting_context_ratio": 0.1302,
     "documents_without_meeting_context": 15432
   },
-  "dataset_generated_at": "2026-11-27T12:59:13.060823+00:00",
+  "dataset_generated_at": "2026-11-28T12:10:53.167288+00:00",
   "document_file_size": {
-    "average_bytes": 1126517,
-    "known_count": 17736,
+    "average_bytes": 1126375,
+    "known_count": 17741,
     "largest_bytes": 162614430,
-    "total_bytes": 19979912832,
+    "total_bytes": 19983016781,
     "unknown_count": 0
   },
   "documents_by_size_bucket": [
@@ -23,11 +23,11 @@
     },
     {
       "bucket": "100 KB-1 MB",
-      "count": 8508
+      "count": 8511
     },
     {
       "bucket": "1-5 MB",
-      "count": 2355
+      "count": 2357
     },
     {
       "bucket": "> 5 MB",
@@ -40,11 +40,11 @@
       "document_type": "Voorstel"
     },
     {
-      "count": 2457,
+      "count": 2460,
       "document_type": "Bijlage"
     },
     {
-      "count": 2231,
+      "count": 2232,
       "document_type": "Overig"
     },
     {
@@ -52,7 +52,7 @@
       "document_type": "Besluit"
     },
     {
-      "count": 1701,
+      "count": 1702,
       "document_type": "Ingekomen stuk"
     },
     {
@@ -118,16 +118,16 @@
       "year": "2025"
     },
     {
-      "count": 2062,
+      "count": 2067,
       "year": "2026"
     }
   ],
   "freshness": {
     "age_days": 0,
-    "generated_at": "2026-11-27T12:59:13.060823+00:00",
+    "generated_at": "2026-11-28T12:10:53.167288+00:00",
     "status": "fresh"
   },
-  "generated_at": "2026-11-27T12:59:14.271116+00:00",
+  "generated_at": "2026-11-28T12:10:54.509989+00:00",
   "meeting_items_by_year": [
     {
       "count": 242,
@@ -173,10 +173,10 @@
   "schema_version": 1,
   "totals": {
     "document_versions": 25,
-    "documents": 17736,
-    "linked_documents": 2304,
+    "documents": 17741,
+    "linked_documents": 2309,
     "meeting_documents": 100,
-    "meeting_item_documents": 2750,
+    "meeting_item_documents": 2755,
     "meeting_items": 1476,
     "meetings": 322,
     "organization_groups": 24,

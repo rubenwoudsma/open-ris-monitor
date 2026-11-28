@@ -1,5 +1,5 @@
 {
-  "documents_total": 17736,
+  "documents_total": 17741,
   "findings": [
     {
       "date_bucket": "historical",
@@ -154322,7 +154322,7 @@
       "title": "46 - 2026 11 10 Besluitenlijst College BW OPENBAAR"
     }
   ],
-  "generated_at": "2026-11-27T12:59:14.061586Z",
+  "generated_at": "2026-11-28T12:10:54.274947Z",
   "summary": {
     "by_date_bucket": {
       "historical": 15403,
