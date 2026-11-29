@@ -154032,7 +154032,7 @@
       "title": "B99 Reactie op de inspreeksessie 20 oktober 2026 (privé persoon) geanonimiseerd"
     },
     {
-      "date_bucket": "recent_past",
+      "date_bucket": "historical",
       "document_id": "huizen-document-27452",
       "document_type": "Overig",
       "meeting_date": "2026-10-29",
@@ -154042,7 +154042,7 @@
       "title": "Afhandeling toezegging voorwaarden ontheffing vuurverkverbod"
     },
     {
-      "date_bucket": "recent_past",
+      "date_bucket": "historical",
       "document_id": "huizen-document-27487",
       "document_type": "Overig",
       "meeting_date": "2026-10-29",
@@ -154052,7 +154052,7 @@
       "title": "Jaarplan 2027 Rekenkamer Huizen"
     },
     {
-      "date_bucket": "recent_past",
+      "date_bucket": "historical",
       "document_id": "huizen-document-27488",
       "document_type": "Overig",
       "meeting_date": "2026-10-29",
@@ -154062,7 +154062,7 @@
       "title": "Aankondiging onderzoek grote projecten en BSC aan de gemeenteraad"
     },
     {
-      "date_bucket": "recent_past",
+      "date_bucket": "historical",
       "document_id": "huizen-document-27489",
       "document_type": "Overig",
       "meeting_date": "2026-10-29",
@@ -154072,7 +154072,7 @@
       "title": "2026.11.03 uitnodigingen BW"
     },
     {
-      "date_bucket": "recent_past",
+      "date_bucket": "historical",
       "document_id": "huizen-document-27490",
       "document_type": "Overig",
       "meeting_date": "2026-10-29",
@@ -154082,7 +154082,7 @@
       "title": "Conformbesluitenlijst 29 oktober 2026"
     },
     {
-      "date_bucket": "recent_past",
+      "date_bucket": "historical",
       "document_id": "huizen-document-27492",
       "document_type": "Besluit",
       "meeting_date": "2026-10-29",
@@ -154322,12 +154322,12 @@
       "title": "46 - 2026 11 10 Besluitenlijst College BW OPENBAAR"
     }
   ],
-  "generated_at": "2026-11-28T12:10:54.274947Z",
+  "generated_at": "2026-11-29T12:20:29.989733Z",
   "summary": {
     "by_date_bucket": {
-      "historical": 15403,
+      "historical": 15409,
       "near_current": 5,
-      "recent_past": 24
+      "recent_past": 18
     },
     "by_document_type": {
       "Aankondiging toezicht (Inkomend)": 1,

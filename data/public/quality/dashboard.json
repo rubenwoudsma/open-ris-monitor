@@ -4,7 +4,7 @@
     "documents_with_any_meeting_context_ratio": 0.1302,
     "documents_without_meeting_context": 15432
   },
-  "dataset_generated_at": "2026-11-28T12:10:53.167288+00:00",
+  "dataset_generated_at": "2026-11-29T12:20:28.328434+00:00",
   "document_file_size": {
     "average_bytes": 1126375,
     "known_count": 17741,
@@ -124,10 +124,10 @@
   ],
   "freshness": {
     "age_days": 0,
-    "generated_at": "2026-11-28T12:10:53.167288+00:00",
+    "generated_at": "2026-11-29T12:20:28.328434+00:00",
     "status": "fresh"
   },
-  "generated_at": "2026-11-28T12:10:54.509989+00:00",
+  "generated_at": "2026-11-29T12:20:30.322360+00:00",
   "meeting_items_by_year": [
     {
       "count": 242,
