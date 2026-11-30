@@ -1,5 +1,5 @@
 {
-  "documents_total": 17741,
+  "documents_total": 17753,
   "findings": [
     {
       "date_bucket": "historical",
@@ -154092,7 +154092,7 @@
       "title": "40- 2026 09 28 Besluitenlijst College BW OPENBAAR"
     },
     {
-      "date_bucket": "recent_past",
+      "date_bucket": "historical",
       "document_id": "huizen-document-27515",
       "document_type": "Overig",
       "meeting_date": "2026-10-30",
@@ -154322,12 +154322,12 @@
       "title": "46 - 2026 11 10 Besluitenlijst College BW OPENBAAR"
     }
   ],
-  "generated_at": "2026-11-29T12:20:29.989733Z",
+  "generated_at": "2026-11-30T14:11:35.454324Z",
   "summary": {
     "by_date_bucket": {
-      "historical": 15409,
+      "historical": 15410,
       "near_current": 5,
-      "recent_past": 18
+      "recent_past": 17
     },
     "by_document_type": {
       "Aankondiging toezicht (Inkomend)": 1,
