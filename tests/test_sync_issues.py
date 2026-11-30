@@ -135,7 +135,7 @@ def test_repository_roadmap_backlog_is_valid_and_complete() -> None:
 
     dry_run = sync_backlog(backlog, apply=False, include_completed=False)
     assert dry_run["mode"] == "dry-run"
-    assert dry_run["issues_selected"] == 5
+    assert dry_run["issues_selected"] == 2
 
     all_dry_run = sync_backlog(backlog, apply=False, include_completed=True)
     assert all_dry_run["issues_selected"] == 15

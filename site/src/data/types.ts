@@ -109,7 +109,11 @@ export interface MeetingRecord extends UnknownRecord {
   start_time?: string;
   title?: string;
   description?: string;
+  dmu_id?: string | number;
   dmu_name?: string;
+  dmu_sort_order?: number | null;
+  body_kind?: "raad" | "commissie" | "college" | "overig" | string | null;
+  url?: string | null;
   location?: string;
   status?: string;
   items?: AgendaItemRecord[];
@@ -127,6 +131,9 @@ export interface AgendaItemRecord extends UnknownRecord {
   session_id?: string;
   sessionId?: string;
   number?: string | number;
+  sort_order?: number | null;
+  sequence?: number | null;
+  is_heading?: boolean | null;
   title?: string;
   description?: string;
 }

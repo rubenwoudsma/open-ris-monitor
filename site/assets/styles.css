@@ -335,9 +335,13 @@ select {
 
 .controls {
   display: grid;
-  grid-template-columns: minmax(220px, 2fr) minmax(180px, 1fr) minmax(180px, 1fr) minmax(110px, 0.6fr);
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 0.75rem;
   align-items: end;
+}
+
+.control--wide {
+  grid-column: span 2;
 }
 
 .control {
@@ -1040,6 +1044,7 @@ tbody tr.is-selected {
 }
 
 #nav-documents { --icon-image: var(--icon-file-text); }
+#nav-overview { --icon-image: var(--icon-eye); }
 #nav-meetings { --icon-image: var(--icon-calendar); }
 #nav-organization { --icon-image: var(--icon-organization); }
 #nav-dashboard { --icon-image: var(--icon-dashboard); }
@@ -1153,5 +1158,175 @@ tbody tr.is-selected {
   .meetings-table th::before,
   .organization-table th::before {
     display: none;
+  }
+}
+
+/* Milestone M3: Civic Overview, Cross-Search, Badges, Lineage Timeline & Dossier */
+[data-view]:not([hidden]) {
+  display: grid;
+  gap: 1rem;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+#overview-controls .control:first-child > span {
+  --icon-image: var(--icon-search);
+}
+
+.cross-search-box {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+  border-top: 1px solid var(--border-muted);
+  padding-top: 0.75rem;
+}
+
+.cross-search-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.6rem;
+}
+
+.cross-search-group__label {
+  color: var(--muted);
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+
+.cross-search-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-muted);
+  border-radius: 999px;
+  background: var(--surface-muted);
+  padding: 0.1rem 0.5rem;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.4;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.badge--raad {
+  border-color: rgba(9, 105, 218, 0.3);
+  background: #ddf4ff;
+  color: #0969da;
+}
+
+.badge--commissie {
+  border-color: rgba(26, 127, 55, 0.3);
+  background: #dafbe1;
+  color: #1a7f37;
+}
+
+.badge--college {
+  border-color: rgba(154, 103, 0, 0.3);
+  background: #fff8c5;
+  color: #9a6700;
+}
+
+.badge--match-direct {
+  border-color: rgba(9, 105, 218, 0.25);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.badge--match-dossier,
+.badge--match-subject {
+  background: var(--surface);
+}
+
+.lineage-section {
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  padding: 0.85rem;
+}
+
+.lineage-timeline {
+  display: grid;
+  gap: 0.65rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lineage-step {
+  display: grid;
+  gap: 0.25rem;
+  border-left: 3px solid var(--border);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--surface);
+  padding: 0.6rem 0.75rem;
+}
+
+.lineage-step--raad {
+  border-left-color: #0969da;
+}
+
+.lineage-step--commissie {
+  border-left-color: #1a7f37;
+}
+
+.lineage-step--college {
+  border-left-color: #9a6700;
+}
+
+.lineage-step__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
+}
+
+.lineage-step__title {
+  font-size: 0.94rem;
+}
+
+.lineage-step__agenda {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.dossier-box {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+  border-top: 1px solid var(--border-muted);
+  padding-top: 0.5rem;
+}
+
+.dossier-box__title {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.agenda-heading-row td {
+  background: var(--surface-muted);
+  font-weight: 600;
+}
+
+@media (max-width: 920px) {
+  .control--wide {
+    grid-column: auto;
+  }
+
+  .overview-grid {
+    grid-template-columns: 1fr;
   }
 }

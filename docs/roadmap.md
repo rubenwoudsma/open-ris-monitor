@@ -56,11 +56,11 @@ Focus: lift total `2018–2026` document-to-meeting correlation from `12.7%` tow
 
 ### Milestone 3 — Civic Overview, Search & Dossier Lineage (`M3`)
 
-Focus: shift the user experience from raw file tables and dataset telemetry to clear council activity, multi-word search, agenda-item dossiers, and cross-meeting lineage.
+Focus: shift the user experience from raw file tables and dataset telemetry to clear council activity, multi-word search, agenda-item dossiers, and cross-meeting lineage while keeping `Documenten` as the default landing section.
 
-- **ORM-11** — Introduce a citizen-first **`Overzicht`** landing view (unified search, upcoming/recent council & committee meetings, latest *Voorstellen*, *Moties/Amendementen*, and *Raadsvragen*), move telemetry/findings to a **`Datakwaliteit`** tab, and classify `body_kind` so `Raad + Commissies` are shown by default with a 1-click toggle to include *Collegevergaderingen* / *Conformbesluiten*.
-- **ORM-12** — Upgrade client-side search to tokenized multi-word matching with diacritic folding across documents, meetings, agenda items, and organisation actors; add Year and Orgaan/Commissie (`dmu_name`) filters; sync shareable URL state (`#89`).
-- **ORM-13** — Build bidirectional `Document <-> Agendapunt <-> Vergadering` navigation, sort agenda items by `sort_order` with styled `is_heading` section rows, show sibling **"Dossier bij dit agendapunt"** documents, and render a **"Behandelhistorie (Lineage)"** timeline across `Commissie -> Raadsvergadering`.
+- **ORM-11** *(Completed in M3)* — Introduce a citizen-first **`Overzicht`** view (unified search, upcoming/recent council & committee meetings, latest *Voorstellen*, *Moties/Amendementen*, and *Raadsvragen*), move telemetry/findings (with non-public B&W meeting unlinked classifications) to a **`Datakwaliteit`** tab, and filter by `body_kind` so `Raad + Commissies` are shown by default with a 1-click toggle to include *Collegevergaderingen* / *Conformbesluiten*.
+- **ORM-12** *(Completed in M3)* — Upgrade client-side search to tokenized multi-word matching with diacritic folding across documents, meetings, agenda items, and organisation actors; add Year and Orgaan/Commissie (`dmu_name`) filters; sync shareable URL state (`#89`).
+- **ORM-13** *(Completed in M3)* — Build bidirectional `Document <-> Agendapunt <-> Vergadering` navigation, sort agenda items by `sequence`/`sort_order` with styled `is_heading` section rows, show sibling **"Dossier bij dit agendapunt"** documents, and render a **"Behandelhistorie (Lineage)"** timeline across `Commissie -> Raadsvergadering`.
 
 ### Milestone 4 — Party Attribution & Static Performance Scaling (`M4`)
 

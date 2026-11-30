@@ -19,9 +19,10 @@
         </a>
         <nav class="top-nav" aria-label="Primaire navigatie">
           <a id="nav-documents" class="top-nav__link top-nav__link--active" aria-current="page" href="#documents">Documenten</a>
+          <a id="nav-overview" class="top-nav__link" href="#overzicht">Overzicht</a>
           <a id="nav-meetings" class="top-nav__link" href="#meetings">Vergaderingen</a>
           <a id="nav-organization" class="top-nav__link" href="#organization">Organisatie</a>
-          <a id="nav-dashboard" class="top-nav__link" href="#dashboard">Dashboard</a>
+          <a id="nav-dashboard" class="top-nav__link" href="#datakwaliteit">Datakwaliteit</a>
         </nav>
       </div>
     </header>
@@ -33,11 +34,82 @@
         <div class="main-column">
           <p id="data-quality-notice" class="quality-notice" hidden></p>
 
+          <div id="overview-view" data-view="overview" hidden>
+            <section class="panel panel--compact" aria-labelledby="overview-title">
+              <div class="panel__header panel__header--split">
+                <div>
+                  <p class="eyebrow">Bestuurlijk overzicht</p>
+                  <h2 id="overview-title">Wat speelt er in de gemeenteraad?</h2>
+                  <p class="panel__subtitle">
+                    Snel zoeken door alle raadsstukken, vergaderingen en fracties, met directe ingangen naar actuele voorstellen, moties en raadsvragen.
+                  </p>
+                </div>
+                <p id="overview-scope-pill" class="count-pill">Raad &amp; commissies</p>
+              </div>
+              <form class="controls" id="overview-controls">
+                <label class="control control--wide">
+                  <span>Doorzoek het volledige RIS</span>
+                  <input id="overview-search-input" type="search" autocomplete="off" placeholder="Zoek op onderwerp, meerdere trefwoorden, vergadering of fractie (bijv. kadernota 2026)" />
+                </label>
+                <label class="control">
+                  <span>Bestuurslaag</span>
+                  <select id="overview-scope-select">
+                    <option value="raad-commissie" selected>Raad &amp; commissies</option>
+                    <option value="all">Inclusief College B&amp;W</option>
+                  </select>
+                </label>
+              </form>
+              <div id="overview-search-results" class="cross-search-box" hidden></div>
+            </section>
+
+            <div class="overview-grid">
+              <section class="panel" aria-labelledby="overview-meetings-title">
+                <div class="panel__header panel__header--split">
+                  <div>
+                    <h2 id="overview-meetings-title">Aankomende &amp; recente vergaderingen</h2>
+                    <p class="panel__subtitle">Raads- en commissievergaderingen rond vandaag.</p>
+                  </div>
+                </div>
+                <div id="overview-meetings-list" class="linked-document-list"></div>
+              </section>
+
+              <section class="panel" aria-labelledby="overview-proposals-title">
+                <div class="panel__header panel__header--split">
+                  <div>
+                    <h2 id="overview-proposals-title">Recente raadsvoorstellen &amp; besluiten</h2>
+                    <p class="panel__subtitle">Laatst gepubliceerde voorstellen en raadsbesluiten.</p>
+                  </div>
+                </div>
+                <div id="overview-proposals-list" class="linked-document-list"></div>
+              </section>
+
+              <section class="panel" aria-labelledby="overview-motions-title">
+                <div class="panel__header panel__header--split">
+                  <div>
+                    <h2 id="overview-motions-title">Recente moties &amp; amendementen</h2>
+                    <p class="panel__subtitle">Politieke instrumenten ingediend in de raad.</p>
+                  </div>
+                </div>
+                <div id="overview-motions-list" class="linked-document-list"></div>
+              </section>
+
+              <section class="panel" aria-labelledby="overview-questions-title">
+                <div class="panel__header panel__header--split">
+                  <div>
+                    <h2 id="overview-questions-title">Raadsvragen &amp; beantwoording</h2>
+                    <p class="panel__subtitle">Schriftelijke vragen van raadsleden en antwoorden van B&amp;W.</p>
+                  </div>
+                </div>
+                <div id="overview-questions-list" class="linked-document-list"></div>
+              </section>
+            </div>
+          </div>
+
           <div id="dashboard-view" data-view="dashboard" hidden>
             <section class="panel panel--compact" aria-labelledby="dashboard-title">
               <div class="panel__header panel__header--split">
                 <div>
-                  <p class="eyebrow">Datasetdashboard</p>
+                  <p class="eyebrow">Datakwaliteit &amp; telemetrie</p>
                   <h2 id="dashboard-title">Inzicht in de publieke dataset</h2>
                   <p class="panel__subtitle">
                     Compact overzicht van omvang, koppelingen, documenttypen, bestandsgrootte en versheid van de gegenereerde statische exports.
@@ -61,8 +133,8 @@
 
             <section class="panel" aria-labelledby="unlinked-documents-title">
               <div class="panel__header">
-                <h2 id="unlinked-documents-title">Niet-gekoppelde documenten</h2>
-                <p class="panel__subtitle">Documenten die niet aan een vergadering of agendapunt gekoppeld zijn. Dit kan duiden op incomplete data of documenten voor toekomstige vergaderingen.</p>
+                <h2 id="unlinked-documents-title">Documenten zonder openbare vergaderkoppeling</h2>
+                <p class="panel__subtitle">Openbare stukken zonder openbare vergadercontainer — veelal B&amp;W-collegevoorstellen uit besloten collegevergaderingen (vóór 2023) of losstaande ingekomen post en schriftelijke vragen.</p>
               </div>
               <div class="table-wrapper">
                 <table class="documents-table">
@@ -98,11 +170,23 @@
               <form class="controls" id="viewer-controls">
                 <label class="control control--wide">
                   <span>Zoeken</span>
-                  <input id="search-input" type="search" autocomplete="off" placeholder="Zoek op titel, type, vergadering of agendapunt" />
+                  <input id="search-input" type="search" autocomplete="off" placeholder="Zoek op meerdere trefwoorden, titel, type, vergadering of agendapunt" />
                 </label>
                 <label class="control">
                   <span>Compact documenttype</span>
                   <select id="type-filter"><option value="">Alle compacte documenttypen</option></select>
+                </label>
+                <label class="control control--small">
+                  <span>Jaar</span>
+                  <select id="year-filter"><option value="">Alle jaren</option></select>
+                </label>
+                <label class="control">
+                  <span>Orgaan / koppeling</span>
+                  <select id="organ-filter">
+                    <option value="">Alle documenten</option>
+                    <option value="__linked__">Alleen gekoppeld aan vergadering</option>
+                    <option value="__unlinked__">Zonder openbare vergadering</option>
+                  </select>
                 </label>
                 <label class="control">
                   <span>Sorteer</span>
@@ -124,6 +208,7 @@
                   </select>
                 </label>
               </form>
+              <div id="cross-search-results" class="cross-search-box" hidden></div>
             </section>
 
             <section id="document-detail" class="panel document-detail" aria-labelledby="document-detail-title" hidden>
@@ -183,7 +268,25 @@
               <form class="controls" id="meetings-controls">
                 <label class="control control--wide">
                   <span>Zoeken</span>
-                  <input id="meeting-search-input" type="search" autocomplete="off" placeholder="Zoek op vergadertitel, datum of agendapunt" />
+                  <input id="meeting-search-input" type="search" autocomplete="off" placeholder="Zoek op meerdere trefwoorden, vergadertitel, datum of agendapunt" />
+                </label>
+                <label class="control">
+                  <span>Bestuurslaag</span>
+                  <select id="meeting-scope-filter">
+                    <option value="raad-commissie" selected>Raad &amp; commissies</option>
+                    <option value="all">Alle vergaderingen (incl. B&amp;W)</option>
+                    <option value="raad">Alleen Gemeenteraad</option>
+                    <option value="commissie">Alleen Commissies</option>
+                    <option value="college">Alleen College B&amp;W</option>
+                  </select>
+                </label>
+                <label class="control control--small">
+                  <span>Jaar</span>
+                  <select id="meeting-year-filter"><option value="">Alle jaren</option></select>
+                </label>
+                <label class="control">
+                  <span>Orgaan / commissie</span>
+                  <select id="meeting-dmu-filter"><option value="">Alle organen</option></select>
                 </label>
                 <label class="control">
                   <span>Moment</span>

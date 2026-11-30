@@ -224,24 +224,24 @@ issues:
   - key: ORM-11
     title: "[ORM-11] Introduce citizen-first Overzicht landing page, dedicated Datakwaliteit tab, and Raad/College scope toggle"
     milestone: M3
-    status: open
+    status: completed
     labels: ["phase:3-civic-ux", "priority:p1", "area:viewer"]
     summary: >
-      Make the default landing page a clear civic overview of what the city council is doing (upcoming/recent council
-      and committee meetings, recent proposals, motions/amendments, and council questions), move dataset health charts
-      and findings to a dedicated Datakwaliteit tab, and default views to Raad + Commissies.
+      Introduce a clear civic Overzicht view of what the city council is doing (while keeping Documenten as the default
+      landing section per user feedback), move dataset health charts and findings to a dedicated Datakwaliteit tab,
+      classify unlinked documents from non-public B&W meetings, and default views to Raad + Commissies.
     evidence:
-      - "Documenten (#documents) is set as the default landing section in M2 based on positive user feedback on search and lineage; Dashboard telemetry belongs in a dedicated Datakwaliteit tab."
-      - "In 2026, 58% of harvested meetings (63 of 108) are B&W 'Collegevergadering' and 'Conformbesluiten openbaar', burying Raadsvergaderingen."
+      - "Documenten (#documents) is preserved as the default landing section based on positive user feedback on search and lineage; Dashboard telemetry belongs in a dedicated Datakwaliteit tab."
+      - "In 2026, 58% of harvested meetings (63 of 108) are B&W 'Collegevergadering' and 'Conformbesluiten openbaar', burying Raadsvergaderingen, while 2018-2022 B&W meetings are non-public."
     acceptance_criteria:
-      - "Add #overzicht as default landing view with global search bar, upcoming/recent Raad + Commissie meetings, and latest Raadsvoorstellen, Moties/Amendementen, and Raadsvragen."
-      - "Move dataset coverage charts, size buckets, and quality finding tables to #datakwaliteit."
+      - "Add #overzicht civic view with global search bar, upcoming/recent Raad + Commissie meetings, and latest Raadsvoorstellen, Moties/Amendementen, and Raadsvragen while preserving #documents as default landing view."
+      - "Move dataset coverage charts, size buckets, and quality finding tables (with B&W non-public meeting reason classification) to #datakwaliteit."
       - "Default Overzicht and Vergaderingen to Raad + Commissies with a clear 1-click toggle to include College / Conformbesluiten."
 
   - key: ORM-12
     title: "[ORM-12] Add tokenized multi-word unified search, Year & Orgaan filters, and shareable URL state (#89)"
     milestone: M3
-    status: open
+    status: completed
     labels: ["phase:3-civic-ux", "priority:p1", "area:viewer"]
     summary: >
       Replace contiguous substring matching with multi-word tokenized search (with diacritic normalization) across
@@ -259,7 +259,7 @@ issues:
   - key: ORM-13
     title: "[ORM-13] Build bidirectional Agendapunt Dossier view and cross-meeting Commissie -> Raad Lineage timeline"
     milestone: M3
-    status: open
+    status: completed
     labels: ["phase:3-civic-ux", "priority:p1", "area:viewer"]
     summary: >
       Turn Agenda Items into true Dossier hubs: enable clicking from Document Detail to Meetings, sort agenda items
