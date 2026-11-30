@@ -1,8 +1,8 @@
 {
   "coverage": {
-    "documents_with_any_meeting_context": 2321,
-    "documents_with_any_meeting_context_ratio": 0.1307,
-    "documents_without_meeting_context": 15432
+    "documents_with_any_meeting_context": 2322,
+    "documents_with_any_meeting_context_ratio": 0.1308,
+    "documents_without_meeting_context": 15431
   },
   "dataset_generated_at": "2026-11-30T14:11:34.182184+00:00",
   "document_file_size": {
@@ -36,19 +36,19 @@
   ],
   "documents_by_type": [
     {
-      "count": 4566,
+      "count": 4579,
       "document_type": "Voorstel"
     },
     {
-      "count": 2460,
+      "count": 2480,
       "document_type": "Bijlage"
     },
     {
-      "count": 2238,
+      "count": 1976,
       "document_type": "Overig"
     },
     {
-      "count": 1747,
+      "count": 1753,
       "document_type": "Besluit"
     },
     {
@@ -60,11 +60,11 @@
       "document_type": "Mededeling"
     },
     {
-      "count": 953,
+      "count": 1025,
       "document_type": "Notulen, verslag of samenvatting"
     },
     {
-      "count": 422,
+      "count": 426,
       "document_type": "Vraag"
     },
     {
@@ -72,11 +72,11 @@
       "document_type": "Agenda"
     },
     {
-      "count": 411,
+      "count": 412,
       "document_type": "Verzoek of aanvullende gegevens"
     },
     {
-      "count": 294,
+      "count": 295,
       "document_type": "Motie"
     },
     {
@@ -127,7 +127,7 @@
     "generated_at": "2026-11-30T14:11:34.182184+00:00",
     "status": "fresh"
   },
-  "generated_at": "2026-11-30T17:13:45.771287+00:00",
+  "generated_at": "2026-11-30T17:54:08.277599+00:00",
   "meeting_items_by_year": [
     {
       "count": 242,
@@ -174,15 +174,15 @@
   "totals": {
     "document_versions": 25,
     "documents": 17753,
-    "linked_documents": 2321,
+    "linked_documents": 2322,
     "meeting_documents": 100,
-    "meeting_item_documents": 2767,
+    "meeting_item_documents": 2761,
     "meeting_items": 1476,
     "meetings": 322,
     "organization_groups": 24,
     "organization_persons": 95,
     "organization_positions": 306,
     "organization_roles": 32,
-    "unlinked_documents": 15432
+    "unlinked_documents": 15431
   }
 }

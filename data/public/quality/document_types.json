@@ -1,6 +1,6 @@
 {
   "documents_total": 17753,
-  "generated_at": "2026-11-30T17:13:45.378874+00:00",
+  "generated_at": "2026-11-30T17:54:07.988761+00:00",
   "mapping": {
     "Aankondiging toezicht (Inkomend)": {
       "count": 1,
@@ -9,8 +9,8 @@
     },
     "Aanvraag (Inkomend)": {
       "count": 1,
-      "normalized_document_type": "unknown",
-      "normalized_document_type_label": "Document"
+      "normalized_document_type": "request",
+      "normalized_document_type_label": "Verzoek of aanvullende gegevens"
     },
     "Aanvullende gegevens": {
       "count": 370,
@@ -109,8 +109,8 @@
     },
     "Beschikking (Intern)": {
       "count": 1,
-      "normalized_document_type": "unknown",
-      "normalized_document_type_label": "Document"
+      "normalized_document_type": "decision",
+      "normalized_document_type_label": "Besluit"
     },
     "Besloten besluitenlijst": {
       "count": 2,
@@ -254,18 +254,18 @@
     },
     "Jaarverslag (Intern)": {
       "count": 3,
-      "normalized_document_type": "minutes_or_summary",
-      "normalized_document_type_label": "Notulen, verslag of samenvatting"
+      "normalized_document_type": "report",
+      "normalized_document_type_label": "Rapportage of evaluatie"
     },
     "Jaarverslag concept (Intern)": {
       "count": 1,
-      "normalized_document_type": "minutes_or_summary",
-      "normalized_document_type_label": "Notulen, verslag of samenvatting"
+      "normalized_document_type": "report",
+      "normalized_document_type_label": "Rapportage of evaluatie"
     },
     "Jaarverslag definitief (Intern)": {
       "count": 2,
-      "normalized_document_type": "minutes_or_summary",
-      "normalized_document_type_label": "Notulen, verslag of samenvatting"
+      "normalized_document_type": "report",
+      "normalized_document_type_label": "Rapportage of evaluatie"
     },
     "KB ontslag burgemeester (Inkomend)": {
       "count": 1,
@@ -728,10 +728,11 @@
       ]
     },
     {
-      "count": 1747,
+      "count": 1748,
       "normalized_document_type": "decision",
       "normalized_document_type_label": "Besluit",
       "source_document_types": [
+        "Beschikking (Intern)",
         "Besloten besluitenlijst",
         "Besluit",
         "Besluit B&W (Intern)",
@@ -762,14 +763,11 @@
       ]
     },
     {
-      "count": 953,
+      "count": 947,
       "normalized_document_type": "minutes_or_summary",
       "normalized_document_type_label": "Notulen, verslag of samenvatting",
       "source_document_types": [
         "Advies jaarverslag (Intern)",
-        "Jaarverslag (Intern)",
-        "Jaarverslag concept (Intern)",
-        "Jaarverslag definitief (Intern)",
         "Notulen (Intern)",
         "Notulen ABM",
         "Notulen Fysiek Domein",
@@ -807,10 +805,11 @@
       ]
     },
     {
-      "count": 411,
+      "count": 412,
       "normalized_document_type": "request",
       "normalized_document_type_label": "Verzoek of aanvullende gegevens",
       "source_document_types": [
+        "Aanvraag (Inkomend)",
         "Aanvullende gegevens",
         "Aanvullende gegevens (Uitgaand)",
         "Specificatie verzoek (Inkomend)",
@@ -860,12 +859,15 @@
       ]
     },
     {
-      "count": 152,
+      "count": 158,
       "normalized_document_type": "report",
       "normalized_document_type_label": "Rapportage of evaluatie",
       "source_document_types": [
         "Evaluatie (Intern)",
         "Financiële overzichten commissie",
+        "Jaarverslag (Intern)",
+        "Jaarverslag concept (Intern)",
+        "Jaarverslag definitief (Intern)",
         "Onderhoudsrapport (Intern)",
         "Onderzoeksstuk (Intern)",
         "Overzicht stand van zaken",
@@ -931,13 +933,11 @@
       ]
     },
     {
-      "count": 37,
+      "count": 35,
       "normalized_document_type": "unknown",
       "normalized_document_type_label": "Document",
       "source_document_types": [
         "Aankondiging toezicht (Inkomend)",
-        "Aanvraag (Inkomend)",
-        "Beschikking (Intern)",
         "Inkoopopdracht (Intern)",
         "KB ontslag burgemeester (Inkomend)",
         "Mailuitwisseling",
@@ -1465,8 +1465,8 @@
     {
       "count": 3,
       "document_type": "Jaarverslag (Intern)",
-      "normalized_document_type": "minutes_or_summary",
-      "normalized_document_type_label": "Notulen, verslag of samenvatting"
+      "normalized_document_type": "report",
+      "normalized_document_type_label": "Rapportage of evaluatie"
     },
     {
       "count": 3,
@@ -1531,8 +1531,8 @@
     {
       "count": 2,
       "document_type": "Jaarverslag definitief (Intern)",
-      "normalized_document_type": "minutes_or_summary",
-      "normalized_document_type_label": "Notulen, verslag of samenvatting"
+      "normalized_document_type": "report",
+      "normalized_document_type_label": "Rapportage of evaluatie"
     },
     {
       "count": 2,
@@ -1639,8 +1639,8 @@
     {
       "count": 1,
       "document_type": "Jaarverslag concept (Intern)",
-      "normalized_document_type": "minutes_or_summary",
-      "normalized_document_type_label": "Notulen, verslag of samenvatting"
+      "normalized_document_type": "report",
+      "normalized_document_type_label": "Rapportage of evaluatie"
     },
     {
       "count": 1,
@@ -1705,8 +1705,8 @@
     {
       "count": 1,
       "document_type": "Beschikking (Intern)",
-      "normalized_document_type": "unknown",
-      "normalized_document_type_label": "Document"
+      "normalized_document_type": "decision",
+      "normalized_document_type_label": "Besluit"
     },
     {
       "count": 1,
@@ -1777,12 +1777,12 @@
     {
       "count": 1,
       "document_type": "Aanvraag (Inkomend)",
-      "normalized_document_type": "unknown",
-      "normalized_document_type_label": "Document"
+      "normalized_document_type": "request",
+      "normalized_document_type_label": "Verzoek of aanvullende gegevens"
     }
   ],
-  "unknown_document_type_count": 37,
-  "unknown_document_type_percentage": 0.21,
+  "unknown_document_type_count": 35,
+  "unknown_document_type_percentage": 0.2,
   "unknown_source_document_types": [
     {
       "count": 11,
@@ -1830,15 +1830,7 @@
     },
     {
       "count": 1,
-      "document_type": "Beschikking (Intern)"
-    },
-    {
-      "count": 1,
       "document_type": "Aankondiging toezicht (Inkomend)"
-    },
-    {
-      "count": 1,
-      "document_type": "Aanvraag (Inkomend)"
     }
   ]
 }

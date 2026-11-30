@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T17:13:45.747807+00:00",
+  "generated_at": "2026-11-30T17:54:08.263229+00:00",
   "counts": {
     "documents": 17753,
     "document_versions": 25,
@@ -7,20 +7,20 @@
     "meetings": 322,
     "meeting_items": 1476,
     "meeting_documents": 100,
-    "meeting_item_documents": 2767
+    "meeting_item_documents": 2761
   },
   "coverage": {
-    "documents_with_relations": 2325,
-    "documents_without_relations": 15428,
-    "coverage_pct": 13.1
+    "documents_with_relations": 2322,
+    "documents_without_relations": 15431,
+    "coverage_pct": 13.08
   },
   "integrity": {
     "orphan_meeting_document_relations": 0,
-    "orphan_meeting_item_document_relations": 8
+    "orphan_meeting_item_document_relations": 0
   },
   "activity": {
     "meetings_without_items": 186,
-    "items_without_documents": 483
+    "items_without_documents": 487
   },
   "document_types": {
     "source": {
@@ -161,28 +161,28 @@
     },
     "normalized": {
       "agenda": 414,
-      "amendment": 163,
+      "amendment": 165,
       "announcement": 1340,
-      "answer": 42,
-      "attachment": 2460,
+      "answer": 175,
+      "attachment": 2480,
       "commitment": 212,
-      "decision": 1747,
+      "decision": 1753,
       "incoming_document": 1708,
       "invitation": 150,
-      "memo_or_advice": 68,
-      "minutes_or_summary": 953,
-      "motion": 294,
+      "memo_or_advice": 74,
+      "minutes_or_summary": 1025,
+      "motion": 295,
       "notice": 270,
       "objection_or_response": 15,
-      "other": 2238,
+      "other": 1976,
       "policy_or_plan": 91,
-      "proposal": 4566,
-      "question": 422,
-      "report": 152,
-      "request": 411,
-      "unknown": 37
+      "proposal": 4579,
+      "question": 426,
+      "report": 158,
+      "request": 412,
+      "unknown": 35
     },
-    "unknown_count": 37
+    "unknown_count": 35
   },
   "document_metadata": {
     "documents_with_file_url": 17753,
@@ -194,10 +194,10 @@
     "documents_seen": 17753,
     "documents_published": 17753,
     "documents_seen_minus_published": 0,
-    "raw_meeting_document_relations_seen": 0,
-    "raw_meeting_item_document_relations_seen": 0,
+    "raw_meeting_document_relations_seen": 100,
+    "raw_meeting_item_document_relations_seen": 2761,
     "published_meeting_document_relations": 100,
-    "published_meeting_item_document_relations": 2767,
+    "published_meeting_item_document_relations": 2761,
     "dropped_meeting_document_relations": 0,
     "dropped_meeting_item_document_relations": 0
   },
@@ -224,15 +224,9 @@
   },
   "issues": [
     {
-      "severity": "warning",
-      "code": "orphan_meeting_item_document_relations",
-      "count": 8,
-      "message": "Meeting-item-document relations reference missing records."
-    },
-    {
       "severity": "info",
       "code": "unknown_document_types",
-      "count": 37,
+      "count": 35,
       "message": "Some documents are not mapped to a normalized document type."
     }
   ]
