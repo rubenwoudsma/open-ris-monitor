@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import re
 from typing import Any
+from urllib.parse import quote
 
 import requests
 import yaml
@@ -310,7 +311,8 @@ def sync_backlog(
             str(existing.get("color", "")).lower() != label.color
             or str(existing.get("description") or "") != label.description
         ):
-            resp = client.patch(f"{repo_url}/labels/{label.name}", json=payload, timeout=30)
+            encoded_label = quote(label.name, safe="")
+            resp = client.patch(f"{repo_url}/labels/{encoded_label}", json=payload, timeout=30)
             resp.raise_for_status()
             actions.append({"kind": "label", "key": label.name, "action": "updated"})
         else:
@@ -435,6 +437,25 @@ def sync_backlog(
                 "action": action_label,
             }
         )
+
+    if include_completed:
+        for milestone in backlog.milestones:
+            milestone_issues = [i for i in backlog.issues if i.milestone_id == milestone.id]
+            if not milestone_issues:
+                continue
+            desired_ms_state = (
+                "closed" if all(i.status != "open" for i in milestone_issues) else "open"
+            )
+            existing_ms = existing_milestones.get(milestone.title)
+            current_ms_state = str((existing_ms or {}).get("state") or "open")
+            if current_ms_state != desired_ms_state:
+                ms_num = milestone_numbers[milestone.id]
+                resp = client.patch(
+                    f"{repo_url}/milestones/{ms_num}",
+                    json={"state": desired_ms_state},
+                    timeout=30,
+                )
+                resp.raise_for_status()
 
     return {
         "mode": "apply",

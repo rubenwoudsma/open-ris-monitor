@@ -1,6 +1,13 @@
 name: Sync Roadmap Issues
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - "docs/backlog/roadmap_issues.yml"
+      - "src/open_ris_monitor/ci/sync_issues.py"
+      - ".github/workflows/sync-issues.yml"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -39,17 +46,23 @@ jobs:
       - name: Synchronize roadmap backlog
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
           INPUT_INCLUDE_COMPLETED: ${{ inputs.include_completed }}
         run: |
-          MODE_ARG="--dry-run"
-          if [ "$INPUT_DRY_RUN" = "false" ]; then
+          if [ "$EVENT_NAME" = "push" ]; then
             MODE_ARG="--apply"
-          fi
-
-          COMPLETED_ARG=""
-          if [ "$INPUT_INCLUDE_COMPLETED" = "true" ]; then
             COMPLETED_ARG="--include-completed"
+          else
+            MODE_ARG="--dry-run"
+            if [ "$INPUT_DRY_RUN" = "false" ]; then
+              MODE_ARG="--apply"
+            fi
+
+            COMPLETED_ARG=""
+            if [ "$INPUT_INCLUDE_COMPLETED" = "true" ]; then
+              COMPLETED_ARG="--include-completed"
+            fi
           fi
 
           python -m open_ris_monitor.ci.sync_issues \

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote
 
 import pytest
 
@@ -113,7 +114,7 @@ class FakeGitHubSession:
                         item["milestone"] = {"number": json["milestone"]}
                     return FakeGitHubResponse(item)
         if "/labels/" in url:
-            label_name = url.rsplit("/", 1)[1]
+            label_name = unquote(url.rsplit("/", 1)[1])
             self.labels[label_name].update(json)
             return FakeGitHubResponse(self.labels[label_name])
         if "/milestones/" in url:
