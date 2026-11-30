@@ -82,16 +82,18 @@ def _display_name(person: dict[str, Any]) -> str | None:
 
 
 def _role_category(role_name: str | None) -> str | None:
-    name = (role_name or "").lower()
-    if "burgemeester" in name:
+    name = (role_name or "").lower().strip()
+    if not name:
+        return None
+    if "burgemeester" in name or name == "voorzitter van de gemeenteraad":
         return "burgemeester"
-    if "griff" in name:
+    if "griff" in name or "raadsadviseur" in name or "ambtelijk secretaris" in name:
         return "griffie"
     if "fractievoorzitter" in name:
         return "fractievoorzitter"
-    if "raadslid" in name or "raads" in name:
+    if "raadslid" in name or "vicevoorzitter van de gemeenteraad" in name:
         return "raadslid"
-    if "commissie" in name:
+    if "commissie" in name or "rekenkamer" in name:
         return "commissielid"
     return None
 

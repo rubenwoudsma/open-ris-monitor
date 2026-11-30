@@ -42,17 +42,17 @@ Focus: eliminate live frontend/bundle desyncs, fix static freshness reporting, e
 - **ORM-02** *(Completed in Phase 1)* — Compute dataset freshness (`age_days` and `Vers / Veroudert / Verouderd`) dynamically in the browser from `latest.generated_at` and surface staleness warnings.
 - **ORM-03** *(Completed in Phase 1)* — Enforce TypeScript compilation & bundle-drift checks in CI (`validate.yml`, `publish.yml`) and remove unused legacy `site/assets/app.js` and `agenda-browser.js`.
 - **ORM-04** *(Completed in Phase 1)* — Repair `discover-ris-api.yml` workflow target/CLI flags and replace placeholder `LICENSE` with full MIT License text.
-- **ORM-05** — Diagnose and restore scheduled Huizen harvests stalled since `2026-11-18` using preflight and bounded diagnostic probes.
+- **ORM-05** *(Completed in Phase 1)* — Diagnose and restore scheduled Huizen harvests stalled since `2026-11-18` using preflight and bounded diagnostic probes.
 
 ### Milestone 2 — Full Historical Lineage & Contract Integrity (`M2`)
 
 Focus: lift total `2018–2026` document-to-meeting correlation from `12.7%` toward `~90%+` safely, decouple routine maintenance from shrink-guard deadlocks, and enforce strict JSON Schema contracts.
 
-- **ORM-06** — Implement date-windowed / chunked historical meeting backfill (`date_from`/`date_to` or `--meeting-offset`, merged incrementally) and a date-bounded daily `public` relation window (`-60d` to `+60d`, uncapped agenda items per scanned meeting).
-- **ORM-07** — Decouple monthly council organisation harvesting from full document replacement and add threshold-aware upstream retraction handling to `harvest_safety.py`.
-- **ORM-08** — Reconcile relation-discovered documents (`orphan_meeting_item_document_relations`) via `public_relations.py` / document upsert and filter `is_confidential=True` records across all public exports.
-- **ORM-09** — Populate `Meeting.title` and absolute `Meeting.url`, populate `Relation.source_id`/`target_id`, align `schemas/*.schema.json` with canonical exports, and make `validate_exports.py` fail CI on schema violations.
-- **ORM-10** — Fix `Raadsadviseur` and council-chair role categories, map `Bestuur & Organisatie` groups to `orgaan`, keep `/dmus` and `/groups` IDs separated, and add conservative title/filename type fallbacks when `document_type` is `"Overig"`.
+- **ORM-06** *(Completed in M2)* — Implement date-windowed / chunked historical meeting backfill (`date_from`/`date_to` or `--meeting-scan-offset`, merged incrementally) and a date-bounded daily `public` relation window (`-60d` to `+60d`, uncapped agenda items per scanned meeting).
+- **ORM-07** *(Completed in M2)* — Decouple monthly council organisation harvesting (`organization` profile) from full document replacement and add threshold-aware upstream retraction handling (`quality/retractions.jsonl`) to `harvest_safety.py`.
+- **ORM-08** *(Completed in M2)* — Reconcile relation-discovered documents (`orphan_meeting_item_document_relations` -> `0`) via `public_relations.py` / document upsert and filter `is_confidential=True` records across all public exports.
+- **ORM-09** *(Completed in M2)* — Populate `Meeting.title` and absolute `Meeting.url`, populate `Relation.source_id`/`target_id`, align `schemas/*.schema.json` with canonical exports, and make `validate_exports.py` fail CI on schema violations.
+- **ORM-10** *(Completed in M2)* — Fix `Raadsadviseur` and council-chair role categories, map `Bestuur & Organisatie` groups to `orgaan`, classify `Meeting.body_kind`, set `Documenten` as default viewer section with bidirectional meeting jump links, and add conservative title type fallbacks when `document_type` is `"Overig"`.
 
 ### Milestone 3 — Civic Overview, Search & Dossier Lineage (`M3`)
 

@@ -79,8 +79,10 @@ The CLI supports operational profiles with `--profile`.
 | Profile | Purpose | Typical use | Publication behavior |
 |---|---|---|---|
 | `quick` | Smoke test and diagnostics | Local checks, small CI-like verification | Not intended as normal publication source. |
-| `public` | Regular public dataset update | Scheduled daily harvest and normal manual update | Publishes `data/public/`. |
-| `backfill` | Historical filling or recovery | Monthly scheduled backfill, manual workflow dispatch or local controlled run | Use deliberately because it can process a much larger source window. |
+| `public` | Regular public dataset update (`-60d..+60d` meeting window, uncapped agenda items) | Scheduled daily harvest and normal manual update | Incrementally merges into `data/public/`. |
+| `relations_window` | Historical meeting/agenda relation slice (`--meeting-date-from` / `--meeting-date-to` or `--meeting-scan-offset`) | Chunked historical backfill (e.g. per calendar year `2018`–`2025`) | Incrementally merges relation exports into `data/public/`. |
+| `organization` | Standalone council organisation refresh (`/groups`, `/persons`, `/roles`, `/positions`) | Monthly scheduled refresh (`17 4 1 * *`) or manual update | Authoritatively refreshes `organization_*.jsonl` while preserving documents and meetings. |
+| `backfill` | Full baseline recomputation | Monthly scheduled backfill (`41 3 1 * *`) or manual workflow dispatch | Full rebuild with shrink/retraction protection. |
 
 All normal public profiles are expected to include relation exports unless a diagnostic flag disables them.
 
@@ -323,6 +325,8 @@ The shrink guard is identity-aware. A lower physical row count is not by itself 
 the difference is fully explained by duplicate records being compacted and every existing stable
 identity is still present. A disappearing stable identity remains a failure by default, even when
 new records keep the total row count equal or higher.
+
+For scheduled monthly `backfill` runs, a conservative retraction budget (`--max-retracted-identities 10`, capped at `<= 5%` of baseline identities) tolerates routine municipal griffie retractions (such as deleted draft attachments or replaced AVG/anonymized PDFs) without deadlocking maintenance runs. Every accepted upstream retraction is recorded with timestamp and stable IDs in `data/public/quality/retractions.jsonl`. Larger shrink events still fail closed and require manual inspection with `allow_output_shrink=true`.
 
 That means:
 

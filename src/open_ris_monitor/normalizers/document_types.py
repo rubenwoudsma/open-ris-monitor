@@ -63,32 +63,49 @@ TYPE_LABELS: dict[str, str] = {
 # Explicit mappings based on the Huizen RIS document type profile. This list is
 # intentionally source-value based, so the original RIS value remains traceable.
 EXPLICIT_TYPE_MAPPING: dict[str, str] = {
+    "Aanvraag (Inkomend)": "request",
     "Aanvullende gegevens": "request",
+    "Aanvullende gegevens (Uitgaand)": "request",
+    "Advies": "memo_or_advice",
     "Advies (Intern)": "memo_or_advice",
     "Agenda": "agenda",
     "Amendementen": "amendment",
     "Beantwoording door B&W (Uitgaand)": "answer",
+    "Beleidsadvies (Intern)": "memo_or_advice",
     "Beleidsnota's Algemene dekkingsmiddelen en onvoorzien": "policy_or_plan",
     "Beleidsnota's Programma 2 Openbare orde en veiligheid": "policy_or_plan",
+    "Beschikking (Intern)": "decision",
     "Besluit": "decision",
+    "Besluit B&W (Intern)": "decision",
     "Besluitenlijst (Intern)": "decision",
     "Besluitenlijst raad": "decision",
     "Besluitenlijsten": "decision",
     "Bezwaarschrift (Inkomend)": "objection_or_response",
     "Bijlage": "attachment",
+    "Brief besluit college (Uitgaand)": "decision",
+    "Burgemeestervoorstel (BBV)": "proposal",
+    "Collegebesluit (Intern)": "decision",
+    "Collegevoorstel": "proposal",
     "Collegevoorstel (BBV)": "proposal",
     "Collegevoorstel (Intern)": "proposal",
+    "Collegevoorstel HBEL (BBV)": "proposal",
     "Conceptbesluit (Inkomend)": "decision",
     "Document ter kennisname (Inkomend)": "notice",
     "Evaluatie (Intern)": "report",
     "Financiele overzichten commissie": "report",
     "Financiële overzichten commissie": "report",
     "Ingekomen stuk": "incoming_document",
+    "Intern advies": "memo_or_advice",
+    "Jaarverslag (Intern)": "report",
+    "Jaarverslag concept (Intern)": "report",
+    "Jaarverslag definitief (Intern)": "report",
     "Kennisgeving": "notice",
     "Kennisgeving (Inkomend)": "notice",
     "Klacht (Inkomend)": "objection_or_response",
+    "Mandaatvoorstel (Intern)": "proposal",
     "Mededelingen": "announcement",
     "Memo": "memo_or_advice",
+    "Motie (Inkomend)": "motion",
     "Moties": "motion",
     "Notulen ABM": "minutes_or_summary",
     "Notulen Fysiek Domein": "minutes_or_summary",
@@ -154,7 +171,11 @@ def clean_document_type_label(source_type: object) -> str | None:
     return cleaned
 
 
-def normalize_document_type(source_type: str | None) -> NormalizedDocumentType:
+def normalize_document_type(
+    source_type: str | None,
+    *,
+    title: str | None = None,
+) -> NormalizedDocumentType:
     """Return a compact document type for a source RIS document type."""
 
     cleaned = clean_document_type_label(source_type)
@@ -165,8 +186,45 @@ def normalize_document_type(source_type: str | None) -> NormalizedDocumentType:
         value = (
             mapped_value if mapped_value is not None else _infer_type_from_text(cleaned.casefold())
         )
+        if value == "other" and title:
+            inferred_from_title = _infer_type_from_overig_title(title)
+            if inferred_from_title is not None:
+                value = inferred_from_title
 
     return NormalizedDocumentType(value=value, label=TYPE_LABELS[value])
+
+
+def _infer_type_from_overig_title(title: str) -> str | None:
+    """Conservative fallback when the source RIS categorized a document as 'Overig'."""
+
+    lowered = re.sub(r"\s+", " ", title).strip().casefold()
+    if not lowered:
+        return None
+    if lowered.startswith(("raadsvoorstel", "collegevoorstel", "voorstel ")):
+        return "proposal"
+    if lowered.startswith(("raadsbesluit", "besluitenlijst", "besluit ")):
+        return "decision"
+    if lowered.startswith(("motie ", "motie:", "motie-")):
+        return "motion"
+    if lowered.startswith("amendement"):
+        return "amendment"
+    if lowered.startswith("beantwoording"):
+        return "answer"
+    if lowered.startswith(("raadsvragen", "schriftelijke vragen", "vragen ex art", "vragen van ")):
+        return "question"
+    if lowered == "agenda" or lowered.startswith(("agenda ", "agenda:")):
+        return "agenda"
+    if lowered.startswith(("notulen", "resumé", "resume", "verslag ")):
+        return "minutes_or_summary"
+    if lowered.startswith("bijlage"):
+        return "attachment"
+    if lowered.startswith("toezegging"):
+        return "commitment"
+    if lowered.startswith(("memo ", "memo:")):
+        return "memo_or_advice"
+    if lowered.startswith(("zienswijze", "bezwaarschrift")):
+        return "objection_or_response"
+    return None
 
 
 def _infer_type_from_text(lowered: str) -> str:
@@ -182,6 +240,8 @@ def _infer_type_from_text(lowered: str) -> str:
         return "amendment"
     if "motie" in lowered:
         return "motion"
+    if "beantwoording" in lowered:
+        return "answer"
     if (
         "raadsvraag" in lowered
         or "vragen van raadsleden" in lowered
@@ -190,7 +250,7 @@ def _infer_type_from_text(lowered: str) -> str:
         return "question"
     if "raadsvoorstel" in lowered or "collegevoorstel" in lowered or "voorstel" in lowered:
         return "proposal"
-    if "besluit" in lowered or "besluitenlijst" in lowered:
+    if "besluit" in lowered or "besluitenlijst" in lowered or "beschikking" in lowered:
         return "decision"
     if "mededeling" in lowered:
         return "announcement"
@@ -206,13 +266,25 @@ def _infer_type_from_text(lowered: str) -> str:
         return "invitation"
     if "bezwaar" in lowered or "zienswijze" in lowered or "klacht" in lowered:
         return "objection_or_response"
-    if "verzoek" in lowered or "aanvullende gegevens" in lowered:
+    if "verzoek" in lowered or "aanvullende gegevens" in lowered or "aanvraag" in lowered:
         return "request"
-    if "rapport" in lowered or "evaluatie" in lowered or "onderzoek" in lowered:
+    if (
+        "rapport" in lowered
+        or "evaluatie" in lowered
+        or "onderzoek" in lowered
+        or "jaarverslag" in lowered
+        or "jaarrekening" in lowered
+    ):
         return "report"
     if "advies" in lowered or "memo" in lowered:
         return "memo_or_advice"
-    if "beleid" in lowered or "nota" in lowered or "plan" in lowered or "omgevingswet" in lowered:
+    if (
+        "beleid" in lowered
+        or "nota" in lowered
+        or "plan" in lowered
+        or "omgevingswet" in lowered
+        or "begroting" in lowered
+    ):
         return "policy_or_plan"
     if "overig" in lowered:
         return "other"

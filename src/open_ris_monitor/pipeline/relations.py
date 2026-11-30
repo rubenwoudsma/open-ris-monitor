@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 from typing import Any, Literal, Protocol
 
 import requests
@@ -93,12 +94,54 @@ def _supports_documented_meeting_scan(
     return hasattr(connector, "fetch_meetings_page")
 
 
+def _meeting_iso_date(meeting: dict[str, Any]) -> str | None:
+    raw_date = meeting.get("date")
+    if not isinstance(raw_date, str):
+        return None
+    cleaned = raw_date.strip()[:10]
+    if len(cleaned) == 10 and cleaned[4] == "-" and cleaned[7] == "-":
+        return cleaned
+    return None
+
+
+def _meeting_in_date_window(
+    meeting: dict[str, Any],
+    *,
+    date_from: str | None,
+    date_to: str | None,
+) -> bool:
+    if date_from is None and date_to is None:
+        return True
+    meeting_date = _meeting_iso_date(meeting)
+    if meeting_date is None:
+        return False
+    if date_from is not None and meeting_date < date_from:
+        return False
+    if date_to is not None and meeting_date > date_to:
+        return False
+    return True
+
+
+def _supports_meeting_date_params(connector: RelationConnector) -> bool:
+    method = getattr(connector, "fetch_meetings_page", None)
+    if method is None:
+        return False
+    try:
+        params = inspect.signature(method).parameters
+    except (TypeError, ValueError):
+        return False
+    return "date_from" in params and "date_to" in params
+
+
 def fetch_meetings(
     connector: RelationConnector,
     *,
     scan_limit: int,
     batch_size: int = 100,
     scan_mode: RelationScanMode = "full",
+    offset: int = 0,
+    date_from: str | None = None,
+    date_to: str | None = None,
 ) -> list[dict[str, Any]]:
     """Fetch a bounded number of meetings from the documented /meetings endpoint.
 
@@ -111,26 +154,63 @@ def fetch_meetings(
         raise ValueError("scan_limit must be greater than 0")
     if batch_size <= 0:
         raise ValueError("batch_size must be greater than 0")
+    if offset < 0:
+        raise ValueError("offset must be 0 or greater")
     if scan_mode not in {"full", "latest"}:
         raise ValueError("scan_mode must be 'full' or 'latest'")
 
     if not _supports_documented_meeting_scan(connector, scan_mode=scan_mode):
         return []
 
-    if scan_mode == "latest":
+    if scan_mode == "latest" and offset == 0 and date_from is None and date_to is None:
         return connector.fetch_latest_meetings(scan_limit)
 
+    pass_dates = (date_from is not None or date_to is not None) and _supports_meeting_date_params(
+        connector
+    )
     meetings: list[dict[str, Any]] = []
-    offset = 0
+    current_offset = offset
+    seen_newer_than_floor = False
+
     while len(meetings) < scan_limit:
-        limit = min(batch_size, scan_limit - len(meetings))
-        page = connector.fetch_meetings_page(limit=limit, offset=offset)
+        limit = (
+            batch_size
+            if (date_from is not None or date_to is not None)
+            else min(batch_size, scan_limit - len(meetings))
+        )
+        if pass_dates:
+            page = connector.fetch_meetings_page(  # type: ignore[call-arg]
+                limit=limit,
+                offset=current_offset,
+                date_from=date_from,
+                date_to=date_to,
+            )
+        else:
+            page = connector.fetch_meetings_page(limit=limit, offset=current_offset)
         if not page:
             break
-        meetings.extend(page)
-        offset += len(page)
+
+        for meeting in page:
+            if _meeting_in_date_window(meeting, date_from=date_from, date_to=date_to):
+                meetings.append(meeting)
+                if len(meetings) >= scan_limit:
+                    break
+
+        current_offset += len(page)
         if len(page) < limit:
             break
+
+        if date_from is not None:
+            page_dates = [d for m in page if (d := _meeting_iso_date(m)) is not None]
+            if any(d >= date_from for d in page_dates):
+                seen_newer_than_floor = True
+            if (
+                page_dates
+                and all(d < date_from for d in page_dates)
+                and (seen_newer_than_floor or page_dates[0] >= page_dates[-1])
+            ):
+                break
+
     return meetings
 
 
@@ -177,6 +257,9 @@ def collect_raw_relation_harvest(
     meeting_session_batch_size: int = 100,
     meeting_item_limit: int | None = None,
     meeting_session_scan_mode: RelationScanMode = "full",
+    meeting_scan_offset: int = 0,
+    meeting_date_from: str | None = None,
+    meeting_date_to: str | None = None,
 ) -> dict[str, Any]:
     """Collect raw meetings, meeting items and document relation records.
 
@@ -200,6 +283,9 @@ def collect_raw_relation_harvest(
             scan_limit=meeting_scan_limit,
             batch_size=meeting_session_batch_size,
             scan_mode=meeting_session_scan_mode,
+            offset=meeting_scan_offset,
+            date_from=meeting_date_from,
+            date_to=meeting_date_to,
         )
         candidate_meeting_ids = stable_unique(
             [
@@ -325,6 +411,24 @@ def collect_raw_relation_harvest(
                     }
                 )
 
+    summary: dict[str, Any] = {
+        "meeting_session_scan_mode": meeting_session_scan_mode,
+        "meeting_sessions_seen": len(meeting_sessions),
+        "candidate_meetings_seen": len(candidate_meeting_ids),
+        "meetings_seen": len(meetings),
+        "meetings_skipped": len(skipped_meeting_ids),
+        "relation_errors_seen": len(relation_errors),
+        "meeting_items_seen": len(meeting_items),
+        "meeting_document_relations_seen": len(meeting_documents),
+        "meeting_item_document_relations_seen": len(meeting_item_documents),
+    }
+    if meeting_scan_offset:
+        summary["meeting_scan_offset"] = meeting_scan_offset
+    if meeting_date_from is not None:
+        summary["meeting_date_from"] = meeting_date_from
+    if meeting_date_to is not None:
+        summary["meeting_date_to"] = meeting_date_to
+
     return {
         "meeting_sessions": meeting_sessions,
         "candidate_meeting_ids": candidate_meeting_ids,
@@ -335,15 +439,5 @@ def collect_raw_relation_harvest(
         "meeting_documents": meeting_documents,
         "meeting_item_documents": meeting_item_documents,
         "meeting_scan_source": meeting_scan_source,
-        "summary": {
-            "meeting_session_scan_mode": meeting_session_scan_mode,
-            "meeting_sessions_seen": len(meeting_sessions),
-            "candidate_meetings_seen": len(candidate_meeting_ids),
-            "meetings_seen": len(meetings),
-            "meetings_skipped": len(skipped_meeting_ids),
-            "relation_errors_seen": len(relation_errors),
-            "meeting_items_seen": len(meeting_items),
-            "meeting_document_relations_seen": len(meeting_documents),
-            "meeting_item_document_relations_seen": len(meeting_item_documents),
-        },
+        "summary": summary,
     }

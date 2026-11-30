@@ -16,6 +16,27 @@
       "type": "string",
       "description": "Unique deterministic string identifier for the meeting instance."
     },
+    "source_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Meeting identifier in the upstream RIS."
+    },
+    "municipality_slug": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Municipality configuration slug."
+    },
+    "source_system_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Upstream RIS source system identifier."
+    },
     "schema_version": {
       "type": "string",
       "pattern": "^\\d+\\.\\d+\\.\\d+$",
@@ -26,7 +47,10 @@
       "description": "The name or category of the meeting (e.g., Raadsvergadering)."
     },
     "date": {
-      "type": "string",
+      "type": [
+        "string",
+        "null"
+      ],
       "format": "date",
       "description": "The date of the meeting in YYYY-MM-DD format."
     },
@@ -37,6 +61,13 @@
       ],
       "description": "The scheduled local start time of the session (e.g., 19:30)."
     },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cleaned plain-text meeting description from the upstream RIS."
+    },
     "location": {
       "type": [
         "string",
@@ -44,13 +75,55 @@
       ],
       "description": "Physical chamber room description or digital video streaming URL."
     },
+    "dmu_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Upstream decision-making unit (DMU) identifier."
+    },
+    "dmu_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Upstream decision-making unit (DMU) name."
+    },
+    "dmu_sort_order": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Upstream decision-making unit (DMU) display sort order."
+    },
+    "body_kind": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "raad",
+        "commissie",
+        "college",
+        "overig",
+        null
+      ],
+      "description": "Normalized governing body classification derived from DMU metadata."
+    },
     "url": {
       "type": [
         "string",
         "null"
       ],
       "format": "uri",
-      "description": "Source portal URL linking directly back to the original meeting view."
+      "description": "Absolute source portal URL linking back to the original meeting view."
+    },
+    "is_confidential": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Confidentiality flag (public exports always exclude confidential records)."
     }
   }
 }

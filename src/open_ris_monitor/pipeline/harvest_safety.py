@@ -8,15 +8,25 @@ canonical exports, but only when the operator explicitly allows an output shrink
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 import json
-import shutil
 from pathlib import Path
+import shutil
 from typing import Any, Iterable
 
 from open_ris_monitor.pipeline.record_identity import public_record_key
 
-INCREMENTAL_PROFILES = frozenset({"quick", "latest", "public"})
+INCREMENTAL_PROFILES = frozenset({"quick", "latest", "public", "relations_window", "organization"})
 SHRINK_OVERRIDE_PROFILES = frozenset({"backfill", "full"})
+ORGANIZATION_JSONL_FILES = frozenset(
+    {
+        "organization_groups.jsonl",
+        "organization_persons.jsonl",
+        "organization_roles.jsonl",
+        "organization_positions.jsonl",
+        "organization_group_memberships.jsonl",
+    }
+)
 PUBLIC_JSONL_FILES = (
     "documents.jsonl",
     "document_versions.jsonl",
@@ -106,16 +116,42 @@ def merge_jsonl_file(existing_path: Path, generated_path: Path) -> int:
 def merge_incremental_public_outputs(
     existing_public_dir: Path,
     generated_public_dir: Path,
+    *,
+    exclude_files: frozenset[str] = frozenset(),
 ) -> dict[str, int]:
     """Merge generated latest/incremental public exports with the current baseline."""
 
     merged_counts: dict[str, int] = {}
     for filename in PUBLIC_JSONL_FILES:
+        if filename in exclude_files and count_jsonl(generated_public_dir / filename) > 0:
+            merged_counts[filename] = count_jsonl(generated_public_dir / filename)
+            continue
         existing_path = existing_public_dir / filename
         generated_path = generated_public_dir / filename
         if existing_path.exists() or generated_path.exists():
             merged_counts[filename] = merge_jsonl_file(existing_path, generated_path)
     return merged_counts
+
+
+def _append_retraction_audit(
+    audit_path: Path,
+    *,
+    filename: str,
+    existing_count: int,
+    generated_count: int,
+    missing_identities: set[str],
+) -> None:
+    audit_path.parent.mkdir(parents=True, exist_ok=True)
+    entry = {
+        "recorded_at": datetime.now(timezone.utc).isoformat(),
+        "filename": filename,
+        "existing_count": existing_count,
+        "generated_count": generated_count,
+        "retracted_count": len(missing_identities),
+        "retracted_identities": sorted(missing_identities),
+    }
+    with audit_path.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(entry, sort_keys=True) + "\n")
 
 
 def _stable_identity_set(records: list[dict[str, Any]], *, filename: str) -> set[str]:
@@ -133,6 +169,10 @@ def guard_against_output_shrink(
     generated_public_dir: Path,
     *,
     allow_output_shrink: bool = False,
+    max_retracted_identities: int = 0,
+    max_retraction_ratio: float = 0.05,
+    authoritative_files: frozenset[str] = frozenset(),
+    retraction_audit_path: Path | None = None,
 ) -> dict[str, tuple[int, int]]:
     """Fail when staged output loses stable identities from the public baseline.
 
@@ -164,8 +204,29 @@ def guard_against_output_shrink(
                 f"missing identities={len(missing_identities)} "
                 f"[{_sample_identities(missing_identities)}]"
             )
+            within_retraction_budget = (
+                max_retracted_identities > 0
+                and generated_count > 0
+                and len(missing_identities) <= max_retracted_identities
+                and (len(missing_identities) / max(1, len(existing_identities)))
+                <= max_retraction_ratio
+            )
             if allow_output_shrink:
                 print(f"Output shrink override accepted: {detail}")
+            elif filename in authoritative_files and generated_count > 0:
+                print(f"Authoritative refresh accepted: {detail}")
+            elif within_retraction_budget:
+                print(f"Bounded upstream retraction accepted: {detail}")
+                target_audit = (
+                    retraction_audit_path or generated_public_dir / "quality" / "retractions.jsonl"
+                )
+                _append_retraction_audit(
+                    target_audit,
+                    filename=filename,
+                    existing_count=existing_count,
+                    generated_count=generated_count,
+                    missing_identities=missing_identities,
+                )
             else:
                 failures.append(detail)
             continue
@@ -242,6 +303,8 @@ def protect_public_outputs(
     *,
     profile: str,
     allow_output_shrink: bool = False,
+    max_retracted_identities: int = 0,
+    retraction_audit_path: Path | None = None,
 ) -> dict[str, tuple[int, int]]:
     """Apply profile-aware merge and shrink protection."""
 
@@ -251,13 +314,21 @@ def protect_public_outputs(
             "Incremental public harvests must preserve the existing dataset."
         )
 
+    authoritative_files = ORGANIZATION_JSONL_FILES if profile == "organization" else frozenset()
     if profile in INCREMENTAL_PROFILES:
-        merge_incremental_public_outputs(existing_public_dir, generated_public_dir)
+        merge_incremental_public_outputs(
+            existing_public_dir,
+            generated_public_dir,
+            exclude_files=authoritative_files,
+        )
 
     counts = guard_against_output_shrink(
         existing_public_dir,
         generated_public_dir,
         allow_output_shrink=allow_output_shrink,
+        max_retracted_identities=max_retracted_identities,
+        authoritative_files=authoritative_files,
+        retraction_audit_path=retraction_audit_path,
     )
     refresh_latest_dataset_totals(generated_public_dir)
     validate_required_public_outputs(generated_public_dir)
@@ -276,6 +347,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--generated-public-dir", type=Path, required=True)
     parser.add_argument("--profile", required=True)
     parser.add_argument("--allow-output-shrink", default="false")
+    parser.add_argument("--max-retracted-identities", type=int, default=0)
     return parser.parse_args(argv)
 
 
@@ -286,6 +358,7 @@ def main(argv: list[str] | None = None) -> None:
         args.generated_public_dir,
         profile=args.profile,
         allow_output_shrink=_parse_bool(args.allow_output_shrink),
+        max_retracted_identities=args.max_retracted_identities,
     )
     for filename, (existing_count, generated_count) in counts.items():
         print(f"{filename}: existing={existing_count} generated={generated_count}")

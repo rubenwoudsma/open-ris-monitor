@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timedelta, timezone
 import json
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -22,6 +22,7 @@ from open_ris_monitor.normalizers.gemeenteoplossingen import normalize_documents
 from open_ris_monitor.normalizers.organization import normalize_organization_harvest
 from open_ris_monitor.normalizers.relations import normalize_relation_harvest
 from open_ris_monitor.pipeline.profiles import HARVEST_PROFILE_NAMES, resolve_harvest_options
+from open_ris_monitor.pipeline.public_relations import filter_relation_exports_for_documents
 from open_ris_monitor.pipeline.record_identity import document_record_key, public_record_key
 from open_ris_monitor.pipeline.relations import collect_raw_relation_harvest
 
@@ -327,6 +328,42 @@ def _existing_public_organization_outputs(public_dir: Path) -> dict[str, str]:
     return {key: filename for key, filename in outputs.items() if (public_dir / filename).exists()}
 
 
+def _extract_relation_raw_documents(relation_harvest: dict[str, Any]) -> list[dict[str, Any]]:
+    """Extract raw document objects discovered on meeting and agenda-item endpoints."""
+    discovered: list[dict[str, Any]] = []
+    for bucket in ("meeting_documents", "meeting_item_documents"):
+        for entry in relation_harvest.get(bucket, []):
+            if not isinstance(entry, dict):
+                continue
+            doc = entry.get("document")
+            if isinstance(doc, dict):
+                discovered.append(doc)
+    return discovered
+
+
+def _merge_public_records(
+    existing: list[dict[str, Any]],
+    current: list[Any],
+    *,
+    filename: str,
+) -> list[dict[str, Any]]:
+    """Merge current relation records into existing public JSONL records by stable key."""
+    merged: dict[str, dict[str, Any]] = {}
+    order: list[str] = []
+    for record in existing:
+        key = public_record_key(record, filename=filename)
+        if key not in merged:
+            order.append(key)
+        merged[key] = record
+    for record in current:
+        payload = _record_to_dict(record)
+        key = public_record_key(payload, filename=filename)
+        if key not in merged:
+            order.append(key)
+        merged[key] = payload
+    return [merged[item_key] for item_key in order]
+
+
 def run_harvest(
     *,
     municipality: str,
@@ -340,6 +377,11 @@ def run_harvest(
     meeting_scan_limit: int = 250,
     meeting_session_batch_size: int = 100,
     meeting_item_limit: int | None = 1000,
+    meeting_scan_offset: int = 0,
+    meeting_date_from: str | None = None,
+    meeting_date_to: str | None = None,
+    meeting_window_past_days: int | None = None,
+    meeting_window_future_days: int | None = None,
     include_organization: bool = False,
     organization_batch_size: int = 100,
     raw_dir: Path | None = None,
@@ -400,20 +442,53 @@ def run_harvest(
 
     relation_harvest: dict[str, Any] | None = None
     normalized_relations: dict[str, list[Any]] | None = None
+    relation_discovered_documents: list[Any] = []
+    relations_publication_summary: dict[str, int] = {}
     organization_harvest: dict[str, Any] | None = None
     normalized_organization: dict[str, list[Any]] | None = None
+    ris_url = (
+        str(
+            municipality_config.get("ris_url") or source_system_config.get("base_url") or ""
+        ).strip()
+        or None
+    )
     if include_relations:
+        effective_date_from = meeting_date_from
+        if effective_date_from is None and meeting_window_past_days is not None:
+            effective_date_from = (
+                started_at.date() - timedelta(days=meeting_window_past_days)
+            ).isoformat()
+        effective_date_to = meeting_date_to
+        if effective_date_to is None and meeting_window_future_days is not None:
+            effective_date_to = (
+                started_at.date() + timedelta(days=meeting_window_future_days)
+            ).isoformat()
+
         relation_harvest = collect_raw_relation_harvest(
             connector,
             meeting_scan_limit=meeting_scan_limit,
             meeting_session_batch_size=meeting_session_batch_size,
             meeting_item_limit=meeting_item_limit,
+            meeting_scan_offset=meeting_scan_offset,
+            meeting_date_from=effective_date_from,
+            meeting_date_to=effective_date_to,
         )
         normalized_relations = normalize_relation_harvest(
             relation_harvest,
             municipality_slug=municipality,
             source_system_id=source_system_config["id"],
+            ris_url=ris_url,
         )
+        raw_relation_docs = _extract_relation_raw_documents(relation_harvest)
+        if raw_relation_docs:
+            relation_discovered_documents = normalize_documents(
+                raw_relation_docs,
+                municipality_id=municipality_config["id"],
+                municipality_slug=municipality,
+                source_system_id=source_system_config["id"],
+                build_download_url=connector.build_document_download_url,
+                retrieved_at=retrieved_at,
+            )
 
     if include_organization:
         organization_harvest = _collect_raw_organization_harvest(
@@ -471,9 +546,14 @@ def run_harvest(
 
     documents_path = public_dir / "documents.jsonl"
     if mode == "latest":
-        public_documents = _merge_document_records(_read_jsonl(documents_path), documents)
+        merged_with_relation_docs = _merge_document_records(
+            _read_jsonl(documents_path), relation_discovered_documents
+        )
+        public_documents = _merge_document_records(merged_with_relation_docs, documents)
     else:
-        public_documents = _to_public_dicts(documents)
+        public_documents = _merge_document_records(
+            _to_public_dicts(relation_discovered_documents), documents
+        )
     write_jsonl(documents_path, public_documents)
     harvest_runs_path = public_dir / "harvest_runs.jsonl"
     public_harvest_runs = _merge_harvest_run_records(_read_jsonl(harvest_runs_path), harvest_run)
@@ -482,8 +562,45 @@ def run_harvest(
         write_jsonl(previous_versions_path, merged_versions)
 
     relation_outputs: dict[str, str] = {}
+    exported_relations: dict[str, list[Any]] | None = None
     if normalized_relations is not None:
-        relation_outputs = _write_public_relation_exports(public_dir, normalized_relations)
+        if mode == "latest":
+            candidate_relations = {
+                "meetings": _merge_public_records(
+                    _read_jsonl(public_dir / "meetings.jsonl"),
+                    normalized_relations.get("meetings", []),
+                    filename="meetings.jsonl",
+                ),
+                "meeting_items": _merge_public_records(
+                    _read_jsonl(public_dir / "meeting_items.jsonl"),
+                    normalized_relations.get("meeting_items", []),
+                    filename="meeting_items.jsonl",
+                ),
+                "meeting_documents": _merge_public_records(
+                    _read_jsonl(public_dir / "meeting_documents.jsonl"),
+                    normalized_relations.get("meeting_documents", []),
+                    filename="meeting_documents.jsonl",
+                ),
+                "meeting_item_documents": _merge_public_records(
+                    _read_jsonl(public_dir / "meeting_item_documents.jsonl"),
+                    normalized_relations.get("meeting_item_documents", []),
+                    filename="meeting_item_documents.jsonl",
+                ),
+            }
+        else:
+            candidate_relations = normalized_relations
+
+        filtered_relations, relations_publication_summary = filter_relation_exports_for_documents(
+            candidate_relations,
+            public_documents,
+        )
+        exported_relations = {
+            "meetings": candidate_relations["meetings"],
+            "meeting_items": candidate_relations["meeting_items"],
+            "meeting_documents": filtered_relations["meeting_documents"],
+            "meeting_item_documents": filtered_relations["meeting_item_documents"],
+        }
+        relation_outputs = _write_public_relation_exports(public_dir, exported_relations)
 
     organization_outputs: dict[str, str] = _existing_public_organization_outputs(public_dir)
     if normalized_organization is not None:
@@ -508,6 +625,7 @@ def run_harvest(
         "checksums_enabled": enrich_checksums,
         "relations_enabled": include_relations,
         "relations_summary": relation_summary,
+        "relations_publication_summary": relations_publication_summary,
         "organization_enabled": include_organization,
         "organization_summary": organization_harvest["summary"]
         if organization_harvest is not None
@@ -520,7 +638,7 @@ def run_harvest(
         **_dataset_totals(
             public_dir=public_dir,
             documents_total=len(public_documents),
-            normalized_relations=normalized_relations,
+            normalized_relations=exported_relations,
         ),
         "outputs": _build_latest_outputs(
             enrich_checksums=enrich_checksums,
@@ -582,6 +700,34 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Maximum number of meeting items to inspect when relations are enabled. Use 0 for no limit.",
     )
     parser.add_argument(
+        "--meeting-scan-offset",
+        type=int,
+        default=None,
+        help="Starting offset in /meetings for chunked historical relation backfills.",
+    )
+    parser.add_argument(
+        "--meeting-date-from",
+        default=None,
+        help="Inclusive lower YYYY-MM-DD bound for meeting relation harvesting.",
+    )
+    parser.add_argument(
+        "--meeting-date-to",
+        default=None,
+        help="Inclusive upper YYYY-MM-DD bound for meeting relation harvesting.",
+    )
+    parser.add_argument(
+        "--meeting-window-past-days",
+        type=int,
+        default=None,
+        help="Relative number of past days from today to scan when meeting_date_from is unset.",
+    )
+    parser.add_argument(
+        "--meeting-window-future-days",
+        type=int,
+        default=None,
+        help="Relative number of future days from today to scan when meeting_date_to is unset.",
+    )
+    parser.add_argument(
         "--include-organization",
         action=argparse.BooleanOptionalAction,
         default=None,
@@ -632,6 +778,16 @@ def resolve_cli_harvest_options(args: argparse.Namespace) -> dict[str, Any]:
         overrides["meeting_session_batch_size"] = args.meeting_session_batch_size
     if args.meeting_item_limit is not None:
         overrides["meeting_item_limit"] = parse_max_documents(args.meeting_item_limit)
+    if args.meeting_scan_offset is not None:
+        overrides["meeting_scan_offset"] = args.meeting_scan_offset
+    if args.meeting_date_from is not None:
+        overrides["meeting_date_from"] = str(args.meeting_date_from).strip() or None
+    if args.meeting_date_to is not None:
+        overrides["meeting_date_to"] = str(args.meeting_date_to).strip() or None
+    if args.meeting_window_past_days is not None:
+        overrides["meeting_window_past_days"] = args.meeting_window_past_days
+    if args.meeting_window_future_days is not None:
+        overrides["meeting_window_future_days"] = args.meeting_window_future_days
     if args.include_organization is not None:
         overrides["include_organization"] = args.include_organization
     if args.organization_batch_size is not None:
@@ -655,6 +811,11 @@ def main() -> None:
         meeting_scan_limit=harvest_options["meeting_scan_limit"],
         meeting_session_batch_size=harvest_options["meeting_session_batch_size"],
         meeting_item_limit=harvest_options["meeting_item_limit"],
+        meeting_scan_offset=harvest_options["meeting_scan_offset"],
+        meeting_date_from=harvest_options["meeting_date_from"],
+        meeting_date_to=harvest_options["meeting_date_to"],
+        meeting_window_past_days=harvest_options["meeting_window_past_days"],
+        meeting_window_future_days=harvest_options["meeting_window_future_days"],
         include_organization=harvest_options["include_organization"],
         organization_batch_size=harvest_options["organization_batch_size"],
         raw_dir=args.raw_dir,

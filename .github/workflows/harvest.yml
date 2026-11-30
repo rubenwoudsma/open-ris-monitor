@@ -19,6 +19,8 @@ on:
   schedule:
     # Daily public refresh. The non-hourly minute reduces synchronized fork traffic.
     - cron: "23 3 * * *"
+    # Monthly council organisation refresh (decoupled from full document backfill).
+    - cron: "17 4 1 * *"
     # Monthly full backfill. Forks should choose their own non-hourly minute.
     - cron: "41 3 1 * *"
   workflow_dispatch:
@@ -35,6 +37,8 @@ on:
         options:
           - quick
           - public
+          - relations_window
+          - organization
           - backfill
       mode:
         description: Optional explicit mode override, latest or full. Leave empty to use the profile default.
@@ -55,6 +59,18 @@ on:
         default: ""
       max_documents:
         description: Optional maximum documents for full harvest. Leave empty to use the profile default.
+        required: false
+        default: ""
+      meeting_date_from:
+        description: Optional inclusive lower YYYY-MM-DD bound for meeting relation harvesting (e.g. 2024-01-01).
+        required: false
+        default: ""
+      meeting_date_to:
+        description: Optional inclusive upper YYYY-MM-DD bound for meeting relation harvesting (e.g. 2024-12-31).
+        required: false
+        default: ""
+      meeting_scan_offset:
+        description: Optional starting offset in /meetings for chunked historical relation backfills.
         required: false
         default: ""
       enrich_checksums:
@@ -170,6 +186,9 @@ jobs:
           INPUT_LIMIT: ${{ inputs.limit }}
           INPUT_BATCH_SIZE: ${{ inputs.batch_size }}
           INPUT_MAX_DOCUMENTS: ${{ inputs.max_documents }}
+          INPUT_MEETING_DATE_FROM: ${{ inputs.meeting_date_from }}
+          INPUT_MEETING_DATE_TO: ${{ inputs.meeting_date_to }}
+          INPUT_MEETING_SCAN_OFFSET: ${{ inputs.meeting_scan_offset }}
           INPUT_ENRICH_CHECKSUMS: ${{ inputs.enrich_checksums }}
           INPUT_CHECKSUM_MAX_DOCUMENTS: ${{ inputs.checksum_max_documents }}
           INPUT_COMMIT_PUBLIC: ${{ inputs.commit_public }}
@@ -181,9 +200,13 @@ jobs:
             checksum_max_documents="50"
             commit_public="true"
             allow_output_shrink="false"
+            max_retracted_identities="0"
 
             if [ "$EVENT_SCHEDULE" = "41 3 1 * *" ]; then
               profile="backfill"
+              max_retracted_identities="10"
+            elif [ "$EVENT_SCHEDULE" = "17 4 1 * *" ]; then
+              profile="organization"
             else
               profile="public"
             fi
@@ -192,6 +215,9 @@ jobs:
             limit=""
             batch_size=""
             max_documents=""
+            meeting_date_from=""
+            meeting_date_to=""
+            meeting_scan_offset=""
           else
             municipality="$INPUT_MUNICIPALITY"
             profile="$INPUT_PROFILE"
@@ -199,10 +225,14 @@ jobs:
             limit="$INPUT_LIMIT"
             batch_size="$INPUT_BATCH_SIZE"
             max_documents="$INPUT_MAX_DOCUMENTS"
+            meeting_date_from="$INPUT_MEETING_DATE_FROM"
+            meeting_date_to="$INPUT_MEETING_DATE_TO"
+            meeting_scan_offset="$INPUT_MEETING_SCAN_OFFSET"
             enrich_checksums="$INPUT_ENRICH_CHECKSUMS"
             checksum_max_documents="$INPUT_CHECKSUM_MAX_DOCUMENTS"
             commit_public="$INPUT_COMMIT_PUBLIC"
             allow_output_shrink="$INPUT_ALLOW_OUTPUT_SHRINK"
+            max_retracted_identities="0"
           fi
 
           if [ "$allow_output_shrink" = "true" ]; then
@@ -227,10 +257,14 @@ jobs:
             echo "limit=$limit"
             echo "batch_size=$batch_size"
             echo "max_documents=$max_documents"
+            echo "meeting_date_from=$meeting_date_from"
+            echo "meeting_date_to=$meeting_date_to"
+            echo "meeting_scan_offset=$meeting_scan_offset"
             echo "enrich_checksums=$enrich_checksums"
             echo "checksum_max_documents=$checksum_max_documents"
             echo "commit_public=$commit_public"
             echo "allow_output_shrink=$allow_output_shrink"
+            echo "max_retracted_identities=$max_retracted_identities"
           } >> "$GITHUB_OUTPUT"
 
           echo "Resolved harvest profile: $profile"
@@ -267,6 +301,9 @@ jobs:
           LIMIT_ARG=""
           BATCH_SIZE_ARG=""
           MAX_DOCUMENTS_ARG=""
+          MEETING_DATE_FROM_ARG=""
+          MEETING_DATE_TO_ARG=""
+          MEETING_SCAN_OFFSET_ARG=""
           CHECKSUM_ARG=""
 
           if [ -n "${{ steps.harvest-inputs.outputs.mode }}" ]; then
@@ -281,6 +318,15 @@ jobs:
           if [ -n "${{ steps.harvest-inputs.outputs.max_documents }}" ]; then
             MAX_DOCUMENTS_ARG="--max-documents ${{ steps.harvest-inputs.outputs.max_documents }}"
           fi
+          if [ -n "${{ steps.harvest-inputs.outputs.meeting_date_from }}" ]; then
+            MEETING_DATE_FROM_ARG="--meeting-date-from ${{ steps.harvest-inputs.outputs.meeting_date_from }}"
+          fi
+          if [ -n "${{ steps.harvest-inputs.outputs.meeting_date_to }}" ]; then
+            MEETING_DATE_TO_ARG="--meeting-date-to ${{ steps.harvest-inputs.outputs.meeting_date_to }}"
+          fi
+          if [ -n "${{ steps.harvest-inputs.outputs.meeting_scan_offset }}" ]; then
+            MEETING_SCAN_OFFSET_ARG="--meeting-scan-offset ${{ steps.harvest-inputs.outputs.meeting_scan_offset }}"
+          fi
           if [ "${{ steps.harvest-inputs.outputs.enrich_checksums }}" = "true" ]; then
             CHECKSUM_ARG="--enrich-checksums"
           fi
@@ -292,6 +338,9 @@ jobs:
             $LIMIT_ARG \
             $BATCH_SIZE_ARG \
             $MAX_DOCUMENTS_ARG \
+            $MEETING_DATE_FROM_ARG \
+            $MEETING_DATE_TO_ARG \
+            $MEETING_SCAN_OFFSET_ARG \
             $CHECKSUM_ARG \
             --checksum-max-documents "${{ steps.harvest-inputs.outputs.checksum_max_documents }}" \
             --raw-dir data/.harvest-staging/raw/latest \
@@ -304,7 +353,8 @@ jobs:
             --existing-public-dir data/public \
             --generated-public-dir data/.harvest-staging/public \
             --profile "${{ steps.harvest-inputs.outputs.profile }}" \
-            --allow-output-shrink "${{ steps.harvest-inputs.outputs.allow_output_shrink }}"
+            --allow-output-shrink "${{ steps.harvest-inputs.outputs.allow_output_shrink }}" \
+            --max-retracted-identities "${{ steps.harvest-inputs.outputs.max_retracted_identities }}"
 
       - name: Generate staged public quality reports
         run: |

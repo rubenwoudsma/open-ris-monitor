@@ -53,6 +53,22 @@ def _resolve_download_url_builder(
     return lambda source_id: f"https://mock-download-url/api/v2/documents/{source_id}/download"
 
 
+def _as_bool(value: Any) -> bool:
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, int):
+        return value != 0
+    if isinstance(value, str):
+        return value.strip().lower() in {"1", "true", "yes", "ja"}
+    return bool(value)
+
+
+def _is_confidential_raw(raw_document: dict[str, Any]) -> bool:
+    return _as_bool(raw_document.get("confidential")) or _as_bool(
+        raw_document.get("is_confidential")
+    )
+
+
 def _as_text(value: Any) -> str | None:
     if value is None or isinstance(value, (dict, list, tuple, set)):
         return None
@@ -218,9 +234,10 @@ def normalize_document(
     )
 
     title_value = raw_document.get("title") or raw_document.get("description") or ""
+    cleaned_title = str(title_value).strip()
     description_value = raw_document.get("description")
     source_document_type = _resolve_source_document_type(raw_document)
-    normalized_type = normalize_document_type(source_document_type)
+    normalized_type = normalize_document_type(source_document_type, title=cleaned_title)
     source_obj_id = raw_document.get("objectId") or raw_document.get("source_object_id")
     source_object_id_str = str(source_obj_id) if source_obj_id is not None else None
 
@@ -231,7 +248,7 @@ def normalize_document(
         source_system_id=source_system_id,
         source_id=source_id,
         source_object_id=source_object_id_str,
-        title=str(title_value).strip(),
+        title=cleaned_title,
         description=str(description_value).strip() if description_value else None,
         document_type=source_document_type,
         normalized_document_type=normalized_type.value,
@@ -246,10 +263,8 @@ def normalize_document(
         file_size_bytes=_resolve_file_size(raw_document),
         publication_datetime=publication_datetime,
         publication_timezone=publication_timezone,
-        is_confidential=bool(
-            raw_document.get("confidential") or raw_document.get("is_confidential")
-        ),
-        is_tabsign_document=bool(
+        is_confidential=_is_confidential_raw(raw_document),
+        is_tabsign_document=_as_bool(
             raw_document.get("isTabsignDocument") or raw_document.get("is_tabsign_document")
         ),
         source_url=document_url,
@@ -269,7 +284,7 @@ def normalize_documents(
     connector: GemeenteOplossingenConnector | None = None,
     build_download_url: Callable[[str], str] | None = None,
 ) -> list[Document]:
-    """Normalize a list of raw GemeenteOplossingen documents."""
+    """Normalize a list of public (non-confidential) GemeenteOplossingen documents."""
 
     return [
         normalize_document(
@@ -282,5 +297,6 @@ def normalize_documents(
             retrieved_at=retrieved_at,
         )
         for raw_document in raw_documents
-        if raw_document.get("id") is not None or raw_document.get("source_id") is not None
+        if (raw_document.get("id") is not None or raw_document.get("source_id") is not None)
+        and not _is_confidential_raw(raw_document)
     ]

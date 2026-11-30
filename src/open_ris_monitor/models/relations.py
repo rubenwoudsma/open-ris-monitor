@@ -23,6 +23,7 @@ class Meeting:
     dmu_id: str | None = None
     dmu_name: str | None = None
     dmu_sort_order: int | None = None
+    body_kind: str | None = None
     url: str | None = None
     is_confidential: bool = False
 

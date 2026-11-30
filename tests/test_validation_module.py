@@ -35,11 +35,9 @@ def test_validate_empty_jsonl(setup_temp_files):
     assert validate_jsonl_file(str(jsonl_file), str(schema_file)) is False
 
 
-def test_validate_legacy_or_invalid_schema_jsonl(setup_temp_files):
+def test_validate_invalid_schema_jsonl_fails_strictly(setup_temp_files):
     tmp_path, schema_file = setup_temp_files
     jsonl_file = tmp_path / "invalid.jsonl"
     jsonl_file.write_text('{"schema_version": "1.0.0"}\n')  # id ontbreekt
 
-    # Sinds onze transitiefase-aanpassing tolereren we schema-afwijkingen als waarschuwing.
-    # Het script moet hier dus nu netjes 'True' op teruggeven zodat de build niet breekt.
-    assert validate_jsonl_file(str(jsonl_file), str(schema_file)) is True
+    assert validate_jsonl_file(str(jsonl_file), str(schema_file)) is False

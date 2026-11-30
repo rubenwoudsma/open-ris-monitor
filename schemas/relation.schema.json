@@ -38,6 +38,83 @@
         "agenda_item_to_meeting"
       ],
       "description": "The functional context of the structural link."
+    },
+    "meeting_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Canonical meeting ID associated with this relation."
+    },
+    "meeting_source_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Upstream meeting identifier."
+    },
+    "meeting_item_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Canonical agenda item ID when linked to an agenda item."
+    },
+    "meeting_item_source_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Upstream agenda item identifier when linked to an agenda item."
+    },
+    "document_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Canonical document ID linked by this relation."
+    },
+    "document_source_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Upstream document identifier."
+    },
+    "document_object_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Upstream document objectId when available."
+    },
+    "municipality_slug": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Municipality configuration slug."
+    },
+    "source_system_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Upstream RIS source system identifier."
+    },
+    "relation_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Specific upstream relation harvest bucket (meeting_document or meeting_item_document)."
+    },
+    "source_path": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Relative API endpoint path from which this relation was harvested."
     }
   }
 }

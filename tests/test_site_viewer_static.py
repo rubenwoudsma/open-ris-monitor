@@ -169,3 +169,20 @@ def test_dashboard_findings_and_live_freshness_are_synced_to_compiled_bundle() -
 
     assert not Path("site/assets/app.js").exists()
     assert not Path("site/assets/agenda-browser.js").exists()
+
+
+def test_documents_section_is_default_active_view_and_bidirectional_lineage_exists() -> None:
+    index = Path("site/index.html").read_text(encoding="utf-8")
+    source = Path("site/src/main.ts").read_text(encoding="utf-8")
+    build = Path("site/assets/build/main.js").read_text(encoding="utf-8")
+
+    assert 'id="nav-documents" class="top-nav__link top-nav__link--active"' in index
+    assert 'id="nav-dashboard" class="top-nav__link"' in index
+    assert 'activeView: "documents"' in source
+
+    for content in (source, build):
+        assert 'if (window.location.hash === "#dashboard")' in content
+        assert "Bekijk vergaderdetails" in content
+        assert "Open bijbehorende vergadering" in content
+        assert "Open vergadering in RIS" in content
+        assert 'type.includes("bestuur")' in content

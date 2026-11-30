@@ -41,13 +41,10 @@ def validate_json_file(
         print(f"Succes: {file_path} is volledig geldig conform het contract.")
         return True
 
-    print(
-        f"Opmerking: {file_path} succesvol ingelezen. "
-        f"Er zijn {len(errors)} contract-afwijkingen geconstateerd."
-    )
+    print(f"Fout: {file_path} bevat {len(errors)} contract-afwijkingen.")
     for error in errors[:5]:
-        print(f"Waarschuwing [Contract Afwijking] in {file_path}: {error.message}")
-    return True
+        print(f"Fout [Contract Afwijking] in {file_path}: {error.message}")
+    return False
 
 
 def validate_jsonl_file(
@@ -109,14 +106,15 @@ def validate_jsonl_file(
         return False
     if schema_errors_found > 0:
         print(
-            f"Opmerking: {file_path} succesvol ingelezen ({record_count} records). "
-            f"Er zijn {schema_errors_found} contract-afwijkingen geconstateerd."
+            f"Fout: {file_path} bevat {schema_errors_found} contract-afwijkingen "
+            f"op {record_count} gecontroleerde records."
         )
-    else:
-        print(
-            f"Succes: {file_path} is volledig geldig conform het contract, "
-            f"{record_count} records gecontroleerd."
-        )
+        return False
+
+    print(
+        f"Succes: {file_path} is volledig geldig conform het contract, "
+        f"{record_count} records gecontroleerd."
+    )
     return True
 
 

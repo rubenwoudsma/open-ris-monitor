@@ -23,7 +23,22 @@ def test_public_profile_prefers_recent_bounded_publication_defaults() -> None:
     assert options["max_documents"] is None
     assert options["include_relations"] is True
     assert options["meeting_scan_limit"] == 250
-    assert options["meeting_item_limit"] == 1000
+    assert options["meeting_item_limit"] is None
+    assert options["meeting_window_past_days"] == 60
+    assert options["meeting_window_future_days"] == 60
+
+
+def test_relations_window_and_organization_profiles_are_defined() -> None:
+    rel_window = resolve_harvest_options("relations_window")
+    assert rel_window["mode"] == "latest"
+    assert rel_window["include_relations"] is True
+    assert rel_window["meeting_scan_limit"] == 1000
+    assert rel_window["meeting_item_limit"] is None
+
+    org = resolve_harvest_options("organization")
+    assert org["mode"] == "latest"
+    assert org["include_relations"] is False
+    assert org["include_organization"] is True
 
 
 def test_backfill_profile_is_full_and_meeting_items_are_unbounded() -> None:

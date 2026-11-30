@@ -17,6 +17,7 @@ MARKER_TEMPLATE = "<!-- roadmap-key: {key} -->"
 MARKER_RE = re.compile(r"<!--\s*roadmap-key:\s*([A-Za-z0-9_-]+)\s*-->")
 HEX_COLOR_RE = re.compile(r"^[0-9a-fA-F]{6}$")
 GITHUB_API_BASE = "https://api.github.com"
+CLOSED_STATUSES = frozenset({"completed", "completed_in_phase_1"})
 
 
 @dataclass(frozen=True)
@@ -140,7 +141,7 @@ def load_backlog(path: Path) -> BacklogSpec:
             raise ValueError(f"Unknown milestone '{milestone_id}' in issue {key}")
 
         status = _require_str(item, "status", context)
-        if status not in {"open", "completed_in_phase_1"}:
+        if status not in {"open", *CLOSED_STATUSES}:
             raise ValueError(f"Unsupported status '{status}' in issue {key}")
 
         issue_labels = _require_str_list(item, "labels", context)
@@ -176,7 +177,7 @@ def render_issue_body(issue: IssueSpec) -> str:
     """Render deterministic GitHub Markdown with an embedded idempotency marker."""
     marker = MARKER_TEMPLATE.format(key=issue.key)
     evidence_lines = "\n".join(f"- {line}" for line in issue.evidence)
-    checkbox = "x" if issue.status == "completed_in_phase_1" else " "
+    checkbox = "x" if issue.status in CLOSED_STATUSES else " "
     criteria_lines = "\n".join(f"- [{checkbox}] {line}" for line in issue.acceptance_criteria)
     return (
         f"{marker}\n"
@@ -253,7 +254,7 @@ def sync_backlog(
         for milestone in backlog.milestones:
             actions.append({"kind": "milestone", "key": milestone.id, "action": "ensure"})
         for issue in selected_issues:
-            desired_state = "closed" if issue.status == "completed_in_phase_1" else "open"
+            desired_state = "closed" if issue.status in CLOSED_STATUSES else "open"
             actions.append(
                 {
                     "kind": "issue",
@@ -358,7 +359,7 @@ def sync_backlog(
     for issue in selected_issues:
         body = render_issue_body(issue)
         milestone_number = milestone_numbers[issue.milestone_id]
-        desired_state = "closed" if issue.status == "completed_in_phase_1" else "open"
+        desired_state = "closed" if issue.status in CLOSED_STATUSES else "open"
         existing = existing_issues_by_key.get(issue.key)
 
         if existing is None:

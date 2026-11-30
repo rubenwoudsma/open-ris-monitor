@@ -11,7 +11,9 @@ def test_issue_69_public_profile_stays_bounded_latest_publication_default() -> N
     assert options["max_documents"] is None
     assert options["include_relations"] is True
     assert options["meeting_scan_limit"] == 250
-    assert options["meeting_item_limit"] == 1000
+    assert options["meeting_item_limit"] is None
+    assert options["meeting_window_past_days"] == 60
+    assert options["meeting_window_future_days"] == 60
 
 
 def test_issue_69_backfill_profile_is_the_full_coverage_profile() -> None:

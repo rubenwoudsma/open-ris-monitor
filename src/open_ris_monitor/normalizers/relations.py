@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-import re
 from collections.abc import Callable
 from html import unescape
+import re
 from typing import Any, Iterable, TypeVar
+from urllib.parse import urljoin, urlparse
 
 from open_ris_monitor.models.relations import (
     Meeting,
@@ -66,15 +67,47 @@ def _stable_unique(records: Iterable[T], key_fn: Callable[[T], object]) -> list[
     return result
 
 
+def _resolve_meeting_url(raw_url: Any, ris_url: str | None) -> str | None:
+    url = _as_text(raw_url)
+    if not url:
+        return None
+    if url.startswith(("http://", "https://")):
+        return url
+    if ris_url:
+        parsed = urlparse(ris_url)
+        if parsed.scheme and parsed.netloc:
+            origin = f"{parsed.scheme}://{parsed.netloc}"
+            return urljoin(origin, url if url.startswith("/") else f"/{url}")
+    return url
+
+
+def _classify_body_kind(dmu_name: str | None, title: str | None) -> str:
+    label = (dmu_name or title or "").strip().lower()
+    if not label:
+        return "overig"
+    if "college" in label or "conformbesluit" in label or "b&w" in label:
+        return "college"
+    if "commissie" in label or "rekenkamer" in label or "audit" in label:
+        return "commissie"
+    if "raad" in label:
+        return "raad"
+    return "overig"
+
+
 def normalize_meeting(
     raw: dict[str, Any],
     *,
     municipality_slug: str,
     source_system_id: str,
+    ris_url: str | None = None,
 ) -> Meeting | None:
-    """Normalize a raw meeting record."""
+    """Normalize a raw meeting record, excluding confidential meetings."""
     source_id = _as_text(raw.get("id")) or _as_text(raw.get("source_id"))
     if not source_id:
+        return None
+
+    is_confidential = _as_bool(raw.get("is_confidential")) or _as_bool(raw.get("confidential"))
+    if is_confidential:
         return None
 
     # Defensieve lookup voor dmu fields
@@ -88,10 +121,23 @@ def normalize_meeting(
         or _as_text(raw.get("dmuName"))
         or _as_text(raw.get("dmu", {}).get("name"))
     )
-    dmu_sort_order = (
-        _as_int(raw.get("dmu_sort_order"))
-        or _as_int(raw.get("dmuSortOrder"))
-        or _as_int(raw.get("dmu", {}).get("sortOrder"))
+    raw_dmu_sort = (
+        raw.get("dmu_sort_order")
+        if raw.get("dmu_sort_order") is not None
+        else (
+            raw.get("dmuSortOrder")
+            if raw.get("dmuSortOrder") is not None
+            else raw.get("dmu", {}).get("sortOrder")
+        )
+    )
+    dmu_sort_order = _as_int(raw_dmu_sort)
+    date_value = _as_text(raw.get("date"))
+    description = _strip_html(raw.get("description"))
+    title = (
+        _strip_html(raw.get("title"))
+        or description
+        or dmu_name
+        or (f"Vergadering {date_value}" if date_value else f"Vergadering {source_id}")
     )
 
     return Meeting(
@@ -99,15 +145,17 @@ def normalize_meeting(
         source_id=source_id,
         municipality_slug=municipality_slug,
         source_system_id=source_system_id,
-        date=_as_text(raw.get("date")),
+        date=date_value,
+        title=title,
         start_time=_as_text(raw.get("start_time")) or _as_text(raw.get("startTime")),
-        description=_strip_html(raw.get("description")),
+        description=description,
         location=_as_text(raw.get("location")),
         dmu_id=dmu_id,
         dmu_name=dmu_name,
         dmu_sort_order=dmu_sort_order,
-        url=_as_text(raw.get("url")),
-        is_confidential=_as_bool(raw.get("is_confidential") or raw.get("confidential")),
+        body_kind=_classify_body_kind(dmu_name, title),
+        url=_resolve_meeting_url(raw.get("url"), ris_url),
+        is_confidential=False,
     )
 
 
@@ -117,9 +165,13 @@ def normalize_meeting_item(
     municipality_slug: str,
     source_system_id: str,
 ) -> MeetingItem | None:
-    """Normalize a raw meeting item (agenda item)."""
+    """Normalize a raw meeting item (agenda item), excluding confidential items."""
     source_id = _as_text(raw.get("id")) or _as_text(raw.get("source_id"))
     if not source_id:
+        return None
+
+    is_confidential = _as_bool(raw.get("is_confidential")) or _as_bool(raw.get("confidential"))
+    if is_confidential:
         return None
 
     # Defensieve lookup voor gekoppelde meeting_id (plat of genest)
@@ -149,6 +201,13 @@ def normalize_meeting_item(
         or _as_text(raw.get("statusAbbreviation"))
         or _as_text(raw.get("status", {}).get("abbreviation"))
     )
+    raw_sort = raw.get("sort_order") if raw.get("sort_order") is not None else raw.get("sortOrder")
+    sort_order = _as_int(raw_sort)
+    raw_seq = raw.get("sequence")
+    sequence = _as_int(raw_seq) if raw_seq is not None else sort_order
+    number = _as_text(raw.get("number"))
+    description = _strip_html(raw.get("description"))
+    title = _strip_html(raw.get("title")) or description or f"Agendapunt {number or source_id}"
 
     return MeetingItem(
         id=f"{municipality_slug}-meeting-item-{source_id}",
@@ -157,15 +216,16 @@ def normalize_meeting_item(
         meeting_source_id=meeting_source_id,
         municipality_slug=municipality_slug,
         source_system_id=source_system_id,
-        number=_as_text(raw.get("number")),
-        sort_order=_as_int(raw.get("sort_order")) or _as_int(raw.get("sortOrder")),
-        title=_strip_html(raw.get("title")),
-        description=_strip_html(raw.get("description")),
+        number=number,
+        sort_order=sort_order,
+        sequence=sequence,
+        title=title,
+        description=description,
         status_id=status_id,
         status_description=status_desc,
         status_abbreviation=status_abbr,
         is_heading=_as_bool(raw.get("is_heading") or raw.get("isHeading")),
-        is_confidential=_as_bool(raw.get("is_confidential") or raw.get("confidential")),
+        is_confidential=False,
     )
 
 
@@ -175,9 +235,13 @@ def normalize_meeting_document_relation(
     municipality_slug: str,
     source_system_id: str,
 ) -> MeetingDocumentRelation | None:
-    """Normalize a relation record between a meeting and a document."""
+    """Normalize a relation record between a meeting and a non-confidential document."""
     meeting_source_id = _as_text(raw.get("meeting_id")) or _as_text(raw.get("meetingId"))
     doc_data = raw.get("document", {})
+    if not isinstance(doc_data, dict):
+        return None
+    if _as_bool(doc_data.get("is_confidential")) or _as_bool(doc_data.get("confidential")):
+        return None
     doc_source_id = _as_text(doc_data.get("id")) or _as_text(doc_data.get("source_id"))
 
     if not meeting_source_id or not doc_source_id:
@@ -198,6 +262,9 @@ def normalize_meeting_document_relation(
         source_system_id=source_system_id,
         relation_type="meeting_document",
         source_path=f"/meetings/{meeting_source_id}/documents",
+        source_id=document_id,
+        target_id=meeting_id,
+        type="document_to_meeting",
     )
 
 
@@ -207,10 +274,14 @@ def normalize_meeting_item_document_relation(
     municipality_slug: str,
     source_system_id: str,
 ) -> MeetingItemDocumentRelation | None:
-    """Normalize a relation record between a meeting item and a document."""
+    """Normalize a relation record between a meeting item and a non-confidential document."""
     meeting_source_id = _as_text(raw.get("meeting_id")) or _as_text(raw.get("meetingId"))
     item_source_id = _as_text(raw.get("meeting_item_id")) or _as_text(raw.get("meetingItemId"))
     doc_data = raw.get("document", {})
+    if not isinstance(doc_data, dict):
+        return None
+    if _as_bool(doc_data.get("is_confidential")) or _as_bool(doc_data.get("confidential")):
+        return None
     doc_source_id = _as_text(doc_data.get("id")) or _as_text(doc_data.get("source_id"))
 
     if not meeting_source_id or not item_source_id or not doc_source_id:
@@ -234,6 +305,9 @@ def normalize_meeting_item_document_relation(
         source_system_id=source_system_id,
         relation_type="meeting_item_document",
         source_path=f"/meetingitems/{item_source_id}/documents",
+        source_id=document_id,
+        target_id=item_id,
+        type="document_to_agenda_item",
     )
 
 
@@ -242,6 +316,7 @@ def normalize_meetings(
     *,
     municipality_slug: str,
     source_system_id: str,
+    ris_url: str | None = None,
 ) -> list[Meeting]:
     """Normalize a list of raw meeting records."""
     records = [
@@ -252,6 +327,7 @@ def normalize_meetings(
                 raw,
                 municipality_slug=municipality_slug,
                 source_system_id=source_system_id,
+                ris_url=ris_url,
             )
         )
         is not None
@@ -330,6 +406,7 @@ def normalize_relation_harvest(
     *,
     municipality_slug: str,
     source_system_id: str,
+    ris_url: str | None = None,
 ) -> dict[str, list[Any]]:
     """Normalize the raw relation harvest returned by collect_raw_relation_harvest."""
     return {
@@ -337,6 +414,7 @@ def normalize_relation_harvest(
             relation_harvest.get("meetings", []),
             municipality_slug=municipality_slug,
             source_system_id=source_system_id,
+            ris_url=ris_url,
         ),
         "meeting_items": normalize_meeting_items(
             relation_harvest.get("meeting_items", []),

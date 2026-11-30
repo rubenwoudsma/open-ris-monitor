@@ -24,6 +24,11 @@ class HarvestProfile:
     meeting_item_limit: int | None
     include_organization: bool
     organization_batch_size: int
+    meeting_scan_offset: int = 0
+    meeting_date_from: str | None = None
+    meeting_date_to: str | None = None
+    meeting_window_past_days: int | None = None
+    meeting_window_future_days: int | None = None
 
 
 LEGACY_DEFAULTS: Final[HarvestProfile] = HarvestProfile(
@@ -60,9 +65,11 @@ HARVEST_PROFILES: Final[dict[str, HarvestProfile]] = {
         include_relations=True,
         meeting_scan_limit=250,
         meeting_session_batch_size=100,
-        meeting_item_limit=1000,
+        meeting_item_limit=None,
         include_organization=False,
         organization_batch_size=100,
+        meeting_window_past_days=60,
+        meeting_window_future_days=60,
     ),
     # Backwards-compatible name for the public latest/incremental export profile.
     "public": HarvestProfile(
@@ -73,8 +80,36 @@ HARVEST_PROFILES: Final[dict[str, HarvestProfile]] = {
         include_relations=True,
         meeting_scan_limit=250,
         meeting_session_batch_size=100,
-        meeting_item_limit=1000,
+        meeting_item_limit=None,
         include_organization=False,
+        organization_batch_size=100,
+        meeting_window_past_days=60,
+        meeting_window_future_days=60,
+    ),
+    # Incremental historical meeting-relation window (e.g. per year or offset slice).
+    "relations_window": HarvestProfile(
+        mode="latest",
+        limit=25,
+        batch_size=100,
+        max_documents=None,
+        include_relations=True,
+        meeting_scan_limit=1000,
+        meeting_session_batch_size=100,
+        meeting_item_limit=None,
+        include_organization=False,
+        organization_batch_size=100,
+    ),
+    # Lightweight monthly council organisation refresh decoupled from full document backfill.
+    "organization": HarvestProfile(
+        mode="latest",
+        limit=25,
+        batch_size=100,
+        max_documents=None,
+        include_relations=False,
+        meeting_scan_limit=50,
+        meeting_session_batch_size=50,
+        meeting_item_limit=None,
+        include_organization=True,
         organization_batch_size=100,
     ),
     "backfill": HarvestProfile(

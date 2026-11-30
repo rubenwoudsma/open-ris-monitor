@@ -138,7 +138,7 @@ const state: ViewerState = {
   organizationStatusFilter: "active",
   organizationGroupFilter: "",
   organizationGroupTypeFilter: "fractie",
-  activeView: "dashboard",
+  activeView: "documents",
 };
 
 const derivedCaches: DerivedCaches = {
@@ -945,6 +945,17 @@ function renderDocumentDetail(documentRecord: DocumentRecord): void {
   for (const meetingId of meetingIds) {
     const meeting = state.indexes?.meetingsById.get(meetingId);
     const card = createRelationCard(getMeetingTitle(meeting), [formatDate(getMeetingDate(meeting)), pick(meeting?.dmu_name), meetingId].filter(Boolean).join(" · ") || "Vergadering", text(meeting?.description, ""));
+    if (meeting) {
+      const openMeetingBtn = document.createElement("button");
+      openMeetingBtn.type = "button";
+      openMeetingBtn.className = "link-button";
+      openMeetingBtn.textContent = "Bekijk vergaderdetails";
+      openMeetingBtn.addEventListener("click", () => {
+        setActiveView("meetings", true, false);
+        selectMeeting(meeting, true);
+      });
+      card.appendChild(openMeetingBtn);
+    }
     meetingsSection.appendChild(card);
   }
   relations.appendChild(meetingsSection);
@@ -956,7 +967,19 @@ function renderDocumentDetail(documentRecord: DocumentRecord): void {
   for (const itemId of itemIds) {
     const item = state.indexes?.agendaItemsById.get(itemId);
     const meeting = state.indexes?.meetingsById.get(getAgendaItemMeetingId(item));
-    agendaSection.appendChild(createRelationCard(getAgendaItemTitle(item), [getMeetingTitle(meeting), itemId].filter(Boolean).join(" · ") || "Agendapunt", text(item?.description, "")));
+    const card = createRelationCard(getAgendaItemTitle(item), [getMeetingTitle(meeting), itemId].filter(Boolean).join(" · ") || "Agendapunt", text(item?.description, ""));
+    if (meeting) {
+      const openMeetingBtn = document.createElement("button");
+      openMeetingBtn.type = "button";
+      openMeetingBtn.className = "link-button";
+      openMeetingBtn.textContent = "Open bijbehorende vergadering";
+      openMeetingBtn.addEventListener("click", () => {
+        setActiveView("meetings", true, false);
+        selectMeeting(meeting, true);
+      });
+      card.appendChild(openMeetingBtn);
+    }
+    agendaSection.appendChild(card);
   }
   relations.appendChild(agendaSection);
 
@@ -1124,7 +1147,18 @@ function renderMeetingDetail(meeting: MeetingRecord): void {
 
   const intro = document.createElement("div");
   intro.className = "document-detail-actions";
-  intro.appendChild(renderEmptyRelation("Meetingdetails blijven compact. Technische metadata staat onderaan achter de disclosure."));
+  const meetingPortalUrl = pick(meeting.url);
+  if (meetingPortalUrl.startsWith("https://") || meetingPortalUrl.startsWith("http://")) {
+    const portalLink = document.createElement("a");
+    portalLink.className = "primary-link";
+    portalLink.href = meetingPortalUrl;
+    portalLink.rel = "noopener noreferrer";
+    portalLink.target = "_blank";
+    portalLink.textContent = "Open vergadering in RIS";
+    intro.appendChild(portalLink);
+  } else {
+    intro.appendChild(renderEmptyRelation("Meetingdetails blijven compact. Technische metadata staat onderaan achter de disclosure."));
+  }
   grid.appendChild(intro);
   elements.meetingDetailBody.appendChild(grid);
 
@@ -1179,10 +1213,10 @@ function roleCategory(position: OrganizationPositionRecord | OrganizationRoleRec
 function roleCategoryFromName(roleName: string): string {
   const name = roleName.toLowerCase().trim();
   if (name.includes("burgemeester") || name === "voorzitter van de gemeenteraad") return "burgemeester";
-  if (name.includes("griff")) return "griffie";
+  if (name.includes("griff") || name.includes("raadsadviseur") || name.includes("ambtelijk secretaris")) return "griffie";
   if (name.includes("fractievoorzitter")) return "fractievoorzitter";
-  if (name.includes("raadslid") || name === "fractie raadslid") return "raadslid";
-  if (name.includes("commissie")) return "commissielid";
+  if (name.includes("raadslid") || name === "fractie raadslid" || name.includes("vicevoorzitter van de gemeenteraad")) return "raadslid";
+  if (name.includes("commissie") || name.includes("rekenkamer")) return "commissielid";
   return "overig";
 }
 
@@ -1233,6 +1267,7 @@ function isCurrentOrganizationPosition(position: OrganizationPositionRecord): bo
 function normalizedGroupType(group: OrganizationGroupRecord | OrganizationGroupMembershipRecord): string {
   const type = pick("type" in group ? group.type : group.group_type).toLowerCase();
   if (type === "fractie" || type === "commissie" || type === "orgaan") return type;
+  if (type.includes("bestuur") || type.includes("organisatie")) return "orgaan";
   return "overig";
 }
 
@@ -1965,11 +2000,11 @@ function updateHashForView(view: "documents" | "meetings" | "organization" | "da
 }
 
 function viewFromHash(): "dashboard" | "documents" | "meetings" | "organization" {
-  if (window.location.hash.startsWith("#documents")) return "documents";
+  if (window.location.hash === "#dashboard") return "dashboard";
   if (window.location.hash === "#meetings") return "meetings";
   if (window.location.hash === "#organization") return "organization";
-  // Default to dashboard for empty hash or #dashboard
-  return "dashboard";
+  // Default to documents for empty hash or #documents
+  return "documents";
 }
 
 function applyHashState(scrollDocumentDetail = false): void {

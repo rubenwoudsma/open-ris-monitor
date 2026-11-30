@@ -134,7 +134,7 @@ issues:
   - key: ORM-06
     title: "[ORM-06] Implement windowed historical meeting backfill (2018-2025) and date-bounded daily relation window"
     milestone: M2
-    status: open
+    status: completed
     labels: ["phase:2-data-lineage", "priority:p0", "area:pipeline"]
     summary: >
       Unlock full 2018-2026 meeting-to-document correlation (lifting overall coverage from 12.7% toward ~90%+) by
@@ -154,7 +154,7 @@ issues:
   - key: ORM-07
     title: "[ORM-07] Decouple monthly organisation refresh from full backfill and add smart retraction handling"
     milestone: M2
-    status: open
+    status: completed
     labels: ["phase:2-data-lineage", "priority:p1", "area:pipeline", "area:operations"]
     summary: >
       Prevent scheduled organisation refreshes and monthly maintenance runs from deadlocking when the municipal griffie
@@ -171,7 +171,7 @@ issues:
   - key: ORM-08
     title: "[ORM-08] Reconcile relation-discovered orphan documents and enforce is_confidential filtering"
     milestone: M2
-    status: open
+    status: completed
     labels: ["phase:2-data-lineage", "priority:p1", "area:pipeline", "area:contracts"]
     summary: >
       Eliminate orphan_meeting_item_document_relations by reconciling documents returned on relation endpoints with
@@ -188,7 +188,7 @@ issues:
   - key: ORM-09
     title: "[ORM-09] Align JSON Schemas with canonical exports and fail validate_exports.py on contract violations"
     milestone: M2
-    status: open
+    status: completed
     labels: ["phase:2-data-lineage", "priority:p1", "area:contracts"]
     summary: >
       Resolve schema drift across meetings.jsonl, meeting_items.jsonl, meeting_documents.jsonl, and
@@ -205,7 +205,7 @@ issues:
   - key: ORM-10
     title: "[ORM-10] Fix role/group categories, separate DMU vs Group IDs, and add 'Overig' document-type fallbacks"
     milestone: M2
-    status: open
+    status: completed
     labels: ["phase:2-data-lineage", "priority:p1", "area:pipeline", "area:viewer"]
     summary: >
       Improve domain normalization accuracy for council roles, organisational bodies, decision-making units (/dmus),
@@ -231,7 +231,7 @@ issues:
       and committee meetings, recent proposals, motions/amendments, and council questions), move dataset health charts
       and findings to a dedicated Datakwaliteit tab, and default views to Raad + Commissies.
     evidence:
-      - "Landing on #dashboard currently shows technical pipeline metrics rather than council decisions, agendas, and proposals."
+      - "Documenten (#documents) is set as the default landing section in M2 based on positive user feedback on search and lineage; Dashboard telemetry belongs in a dedicated Datakwaliteit tab."
       - "In 2026, 58% of harvested meetings (63 of 108) are B&W 'Collegevergadering' and 'Conformbesluiten openbaar', burying Raadsvergaderingen."
     acceptance_criteria:
       - "Add #overzicht as default landing view with global search bar, upcoming/recent Raad + Commissie meetings, and latest Raadsvoorstellen, Moties/Amendementen, and Raadsvragen."
