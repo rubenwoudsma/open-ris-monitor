@@ -29,6 +29,7 @@ class HarvestProfile:
     meeting_date_to: str | None = None
     meeting_window_past_days: int | None = None
     meeting_window_future_days: int | None = None
+    relation_max_workers: int = 1
 
 
 LEGACY_DEFAULTS: Final[HarvestProfile] = HarvestProfile(
@@ -98,6 +99,7 @@ HARVEST_PROFILES: Final[dict[str, HarvestProfile]] = {
         meeting_item_limit=None,
         include_organization=False,
         organization_batch_size=100,
+        relation_max_workers=4,
     ),
     # Lightweight monthly council organisation refresh decoupled from full document backfill.
     "organization": HarvestProfile(

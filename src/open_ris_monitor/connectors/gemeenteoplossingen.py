@@ -191,6 +191,21 @@ class GemeenteOplossingenConnector:
             session_headers.update({"Accept": "application/json", "User-Agent": self.user_agent})
         self._sleep = sleep_func
 
+    def clone_for_worker(self) -> GemeenteOplossingenConnector:
+        """Create a thread-isolated connector instance with its own HTTP session."""
+        return GemeenteOplossingenConnector(
+            self.base_url,
+            timeout_seconds=self.timeout_seconds,
+            request_delay_seconds=self.request_delay_seconds,
+            retry_attempts=self.retry_attempts,
+            retry_backoff_seconds=self.retry_backoff_seconds,
+            max_retry_delay_seconds=self.max_retry_delay_seconds,
+            retry_status_codes=self.retry_status_codes,
+            user_agent=self.user_agent,
+            allowed_redirect_hosts=self.allowed_redirect_hosts,
+            sleep_func=self._sleep,
+        )
+
     def _sleep_if_needed(self) -> None:
         if self.request_delay_seconds > 0:
             self._sleep(self.request_delay_seconds)

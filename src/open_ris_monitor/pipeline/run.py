@@ -382,6 +382,7 @@ def run_harvest(
     meeting_date_to: str | None = None,
     meeting_window_past_days: int | None = None,
     meeting_window_future_days: int | None = None,
+    relation_max_workers: int = 1,
     include_organization: bool = False,
     organization_batch_size: int = 100,
     raw_dir: Path | None = None,
@@ -472,6 +473,7 @@ def run_harvest(
             meeting_scan_offset=meeting_scan_offset,
             meeting_date_from=effective_date_from,
             meeting_date_to=effective_date_to,
+            relation_max_workers=relation_max_workers,
         )
         normalized_relations = normalize_relation_harvest(
             relation_harvest,
@@ -728,6 +730,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Relative number of future days from today to scan when meeting_date_to is unset.",
     )
     parser.add_argument(
+        "--relation-max-workers",
+        type=int,
+        default=None,
+        help="Number of concurrent meeting workers for unbounded relation slices.",
+    )
+    parser.add_argument(
         "--include-organization",
         action=argparse.BooleanOptionalAction,
         default=None,
@@ -788,6 +796,8 @@ def resolve_cli_harvest_options(args: argparse.Namespace) -> dict[str, Any]:
         overrides["meeting_window_past_days"] = args.meeting_window_past_days
     if args.meeting_window_future_days is not None:
         overrides["meeting_window_future_days"] = args.meeting_window_future_days
+    if args.relation_max_workers is not None:
+        overrides["relation_max_workers"] = args.relation_max_workers
     if args.include_organization is not None:
         overrides["include_organization"] = args.include_organization
     if args.organization_batch_size is not None:
@@ -816,6 +826,7 @@ def main() -> None:
         meeting_date_to=harvest_options["meeting_date_to"],
         meeting_window_past_days=harvest_options["meeting_window_past_days"],
         meeting_window_future_days=harvest_options["meeting_window_future_days"],
+        relation_max_workers=harvest_options["relation_max_workers"],
         include_organization=harvest_options["include_organization"],
         organization_batch_size=harvest_options["organization_batch_size"],
         raw_dir=args.raw_dir,

@@ -221,3 +221,4 @@ __marimo__/
 # Transactional harvest workspace and incident diagnostics
 data/.harvest-staging/
 data/diagnostics/
+data/raw/

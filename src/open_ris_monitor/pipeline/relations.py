@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 import inspect
+import threading
 from typing import Any, Literal, Protocol
 
 import requests
@@ -250,6 +252,88 @@ def fetch_meeting_sessions(
     return sessions
 
 
+def _collect_single_meeting_relations(
+    worker_connector: RelationConnector,
+    meeting_id: str,
+    *,
+    item_limit: int | None = None,
+) -> tuple[
+    list[dict[str, Any]],
+    list[dict[str, Any]],
+    list[dict[str, Any]],
+    list[dict[str, Any]],
+]:
+    """Fetch meeting documents, agenda items, and agenda-item documents for one meeting."""
+    errors: list[dict[str, Any]] = []
+    m_docs: list[dict[str, Any]] = []
+    m_items: list[dict[str, Any]] = []
+    mi_docs: list[dict[str, Any]] = []
+
+    try:
+        documents_for_meeting = worker_connector.fetch_meeting_documents(meeting_id)
+    except Exception as exc:
+        if not _is_relation_fetch_error(exc):
+            raise
+        errors.append(
+            {"scope": "meeting_documents", "meeting_id": meeting_id, "error": _short_error(exc)}
+        )
+        documents_for_meeting = []
+
+    for document in documents_for_meeting:
+        m_docs.append({"meeting_id": meeting_id, "document": document})
+
+    if item_limit is not None and item_limit <= 0:
+        return m_docs, m_items, mi_docs, errors
+
+    try:
+        items_for_meeting = worker_connector.fetch_meeting_items(meeting_id)
+    except Exception as exc:
+        if not _is_relation_fetch_error(exc):
+            raise
+        errors.append(
+            {"scope": "meeting_items", "meeting_id": meeting_id, "error": _short_error(exc)}
+        )
+        return m_docs, m_items, mi_docs, errors
+
+    if item_limit is not None:
+        items_for_meeting = items_for_meeting[:item_limit]
+
+    for item in items_for_meeting:
+        item_with_context = dict(item)
+        item_with_context.setdefault("meeting_id", meeting_id)
+        m_items.append(item_with_context)
+
+        meeting_item_id = _as_source_id(item.get("id"))
+        if meeting_item_id is None:
+            continue
+
+        try:
+            documents_for_item = worker_connector.fetch_meeting_item_documents(meeting_item_id)
+        except Exception as exc:
+            if not _is_relation_fetch_error(exc):
+                raise
+            errors.append(
+                {
+                    "scope": "meeting_item_documents",
+                    "meeting_id": meeting_id,
+                    "meeting_item_id": meeting_item_id,
+                    "error": _short_error(exc),
+                }
+            )
+            continue
+
+        for document in documents_for_item:
+            mi_docs.append(
+                {
+                    "meeting_id": meeting_id,
+                    "meeting_item_id": meeting_item_id,
+                    "document": document,
+                }
+            )
+
+    return m_docs, m_items, mi_docs, errors
+
+
 def collect_raw_relation_harvest(
     connector: RelationConnector,
     *,
@@ -260,6 +344,7 @@ def collect_raw_relation_harvest(
     meeting_scan_offset: int = 0,
     meeting_date_from: str | None = None,
     meeting_date_to: str | None = None,
+    relation_max_workers: int = 1,
 ) -> dict[str, Any]:
     """Collect raw meetings, meeting items and document relation records.
 
@@ -337,79 +422,53 @@ def collect_raw_relation_harvest(
     meeting_items: list[dict[str, Any]] = []
     meeting_documents: list[dict[str, Any]] = []
     meeting_item_documents: list[dict[str, Any]] = []
-    item_budget_remaining = meeting_item_limit
+    effective_workers = (
+        max(1, int(relation_max_workers))
+        if meeting_item_limit is None and getattr(connector, "request_delay_seconds", 0.0) == 0.0
+        else 1
+    )
 
-    for meeting_id in meeting_ids_to_scan:
-        try:
-            documents_for_meeting = connector.fetch_meeting_documents(meeting_id)
-        except Exception as exc:
-            if not _is_relation_fetch_error(exc):
-                raise
-            relation_errors.append(
-                {
-                    "scope": "meeting_documents",
-                    "meeting_id": meeting_id,
-                    "error": _short_error(exc),
-                }
+    if effective_workers > 1 and len(meeting_ids_to_scan) > 1:
+        thread_local = threading.local()
+
+        def _worker_for_thread() -> RelationConnector:
+            worker = getattr(thread_local, "connector", None)
+            if worker is None:
+                clone_fn = getattr(connector, "clone_for_worker", None)
+                worker = clone_fn() if callable(clone_fn) else connector
+                thread_local.connector = worker
+            return worker
+
+        def _task(
+            mid: str,
+        ) -> tuple[
+            list[dict[str, Any]],
+            list[dict[str, Any]],
+            list[dict[str, Any]],
+            list[dict[str, Any]],
+        ]:
+            return _collect_single_meeting_relations(_worker_for_thread(), mid)
+
+        with ThreadPoolExecutor(max_workers=effective_workers) as pool:
+            for m_docs, m_items, mi_docs, errs in pool.map(_task, meeting_ids_to_scan):
+                meeting_documents.extend(m_docs)
+                meeting_items.extend(m_items)
+                meeting_item_documents.extend(mi_docs)
+                relation_errors.extend(errs)
+    else:
+        item_budget_remaining = meeting_item_limit
+        for meeting_id in meeting_ids_to_scan:
+            m_docs, m_items, mi_docs, errs = _collect_single_meeting_relations(
+                connector,
+                meeting_id,
+                item_limit=item_budget_remaining,
             )
-            documents_for_meeting = []
-
-        for document in documents_for_meeting:
-            meeting_documents.append({"meeting_id": meeting_id, "document": document})
-
-        if item_budget_remaining is not None and item_budget_remaining <= 0:
-            continue
-
-        try:
-            items_for_meeting = connector.fetch_meeting_items(meeting_id)
-        except Exception as exc:
-            if not _is_relation_fetch_error(exc):
-                raise
-            relation_errors.append(
-                {
-                    "scope": "meeting_items",
-                    "meeting_id": meeting_id,
-                    "error": _short_error(exc),
-                }
-            )
-            continue
-
-        if item_budget_remaining is not None:
-            items_for_meeting = items_for_meeting[:item_budget_remaining]
-            item_budget_remaining -= len(items_for_meeting)
-
-        for item in items_for_meeting:
-            item_with_context = dict(item)
-            item_with_context.setdefault("meeting_id", meeting_id)
-            meeting_items.append(item_with_context)
-
-            meeting_item_id = _as_source_id(item.get("id"))
-            if meeting_item_id is None:
-                continue
-
-            try:
-                documents_for_item = connector.fetch_meeting_item_documents(meeting_item_id)
-            except Exception as exc:
-                if not _is_relation_fetch_error(exc):
-                    raise
-                relation_errors.append(
-                    {
-                        "scope": "meeting_item_documents",
-                        "meeting_id": meeting_id,
-                        "meeting_item_id": meeting_item_id,
-                        "error": _short_error(exc),
-                    }
-                )
-                continue
-
-            for document in documents_for_item:
-                meeting_item_documents.append(
-                    {
-                        "meeting_id": meeting_id,
-                        "meeting_item_id": meeting_item_id,
-                        "document": document,
-                    }
-                )
+            meeting_documents.extend(m_docs)
+            meeting_items.extend(m_items)
+            meeting_item_documents.extend(mi_docs)
+            relation_errors.extend(errs)
+            if item_budget_remaining is not None:
+                item_budget_remaining -= len(m_items)
 
     summary: dict[str, Any] = {
         "meeting_session_scan_mode": meeting_session_scan_mode,
