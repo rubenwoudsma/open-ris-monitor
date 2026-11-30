@@ -3,14 +3,20 @@ export type UnknownRecord = Record<string, unknown>;
 export interface LatestExport extends UnknownRecord {
   municipality?: string;
   municipality_id?: string;
+  harvest_run_id?: string;
   documents_seen?: number;
   documents_normalized?: number;
+  documents_recent_cutoff_year?: number;
+  documents_recent_count?: number;
+  documents_archive_count?: number;
+  documents_archive_hash?: string | null;
   generated_at?: string;
   relations_enabled?: boolean;
   relations_summary?: {
     meetings_seen?: number;
     meeting_items_seen?: number;
   };
+  outputs?: Record<string, string | null | undefined>;
 }
 
 
@@ -216,9 +222,35 @@ export interface RelationRecord extends UnknownRecord {
   document?: UnknownRecord;
 }
 
+export type PoliticalOutcome = "aangenomen" | "verworpen" | "ingetrokken" | "aangehouden";
+export type AttributionProvenance = "title_match" | "api_relation";
+
+export interface PoliticalAttributionItem extends UnknownRecord {
+  document_id: string;
+  instrument_kind: "motion" | "amendment" | "question" | "answer";
+  outcome: PoliticalOutcome | null;
+  outcome_provenance: AttributionProvenance | null;
+  group_ids: string[];
+  group_names: string[];
+  person_ids: string[];
+  person_names: string[];
+  actor_provenance: AttributionProvenance | null;
+}
+
+export interface PoliticalAttributionReport extends UnknownRecord {
+  schema_version?: string;
+  generated_at?: string;
+  source_endpoint_note?: string;
+  instruments_total?: number;
+  attributed_instruments_count?: number;
+  attributions?: PoliticalAttributionItem[];
+}
+
 export interface PublicDataSet {
   latest: LatestExport;
   dashboard: DashboardExport | null;
+  politicalAttribution?: PoliticalAttributionReport | null;
+  isArchiveHydrating?: boolean;
   documents: DocumentRecord[];
   documentVersions: DocumentVersionRecord[];
   meetings: MeetingRecord[];

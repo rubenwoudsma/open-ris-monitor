@@ -241,6 +241,50 @@ def discover_endpoints(
     return report
 
 
+def detect_unscoped_person_subcollection(
+    samples: list[dict[str, Any]],
+    *,
+    global_person_count: int | None = None,
+) -> dict[str, Any]:
+    """Detect whether `/documents/{id}/persons` leaks the global `/persons` directory.
+
+    Each item in `samples` should provide `{"document_id": str, "total_count": int | None, "person_ids": list[str]}`.
+    In GemeenteOplossingen API v2 (verified on Huizen), `/documents/{id}/persons` ignores
+    `{id}` and returns all 99 municipality persons in identical order on every document.
+    """
+    if len(samples) < 2:
+        return {
+            "is_unscoped_global_leak": False,
+            "reason": "insufficient_samples",
+            "sampled_documents": len(samples),
+        }
+    totals = [item.get("total_count") for item in samples]
+    id_tuples = [tuple(str(x) for x in (item.get("person_ids") or [])) for item in samples]
+    non_empty_identical = bool(id_tuples[0]) and len(set(id_tuples)) == 1
+    matches_global = (
+        global_person_count is not None
+        and global_person_count > 5
+        and all(t == global_person_count for t in totals if t is not None)
+    )
+    high_uniform_total = (
+        isinstance(totals[0], int)
+        and totals[0] >= 20
+        and len(set(totals)) == 1
+        and non_empty_identical
+    )
+    leaked = bool(non_empty_identical and (matches_global or high_uniform_total))
+    return {
+        "is_unscoped_global_leak": leaked,
+        "reason": (
+            "identical_unscoped_person_list_across_documents"
+            if leaked
+            else "scoped_or_distinct_responses"
+        ),
+        "sampled_documents": len(samples),
+        "uniform_total_count": totals[0] if len(set(totals)) == 1 else None,
+    }
+
+
 def parse_endpoints(value: str | None) -> list[str] | None:
     if not value:
         return None

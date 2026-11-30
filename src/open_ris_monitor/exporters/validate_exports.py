@@ -129,6 +129,8 @@ def main(argv: list[str] | None = None) -> None:
     args = parse_args(argv)
     jsonl_targets = [
         ("documents.jsonl", "document.schema.json"),
+        ("documents_recent.jsonl", "document.schema.json"),
+        ("documents_archive.jsonl", "document.schema.json"),
         ("meetings.jsonl", "meeting.schema.json"),
         ("meeting_items.jsonl", "agenda_item.schema.json"),
         ("meeting_documents.jsonl", "relation.schema.json"),
@@ -145,6 +147,7 @@ def main(argv: list[str] | None = None) -> None:
     json_targets = [
         ("quality/meetings_without_documents.json", "meetings_without_documents.schema.json"),
         ("quality/unlinked_documents.json", "unlinked_documents.schema.json"),
+        ("quality/political_attribution.json", "political_attribution.schema.json"),
     ]
     if not args.public_dir.exists():
         print(f"Opmerking: Geen public map gevonden: {args.public_dir}")

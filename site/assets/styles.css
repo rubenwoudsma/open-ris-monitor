@@ -1321,6 +1321,75 @@ tbody tr.is-selected {
   font-weight: 600;
 }
 
+/* Milestone M4: Political Provenance Badges & Organisatie Cross-Links */
+.attribution-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+}
+
+.badge--outcome-aangenomen {
+  border-color: rgba(26, 127, 55, 0.35);
+  background: #dafbe1;
+  color: #1a7f37;
+}
+
+.badge--outcome-verworpen {
+  border-color: rgba(207, 34, 46, 0.3);
+  background: #ffebe9;
+  color: #cf222e;
+}
+
+.badge--outcome-ingetrokken,
+.badge--outcome-aangehouden {
+  border-color: rgba(154, 103, 0, 0.3);
+  background: #fff8c5;
+  color: #9a6700;
+}
+
+.badge--party {
+  border-color: rgba(130, 80, 223, 0.3);
+  background: #fbefff;
+  color: #6639ba;
+}
+
+.badge--person {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.org-cross-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: 0.5rem;
+}
+
+.org-person-sub {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.84rem;
+}
+
+.active-filter-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border: 1px solid rgba(130, 80, 223, 0.3);
+  border-radius: var(--radius-sm);
+  background: #fbefff;
+  padding: 0.45rem 0.7rem;
+  color: #6639ba;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
 @media (max-width: 920px) {
   .control--wide {
     grid-column: auto;

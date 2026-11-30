@@ -1,6 +1,13 @@
 export function isPlainObject(value) {
     return typeof value === "object" && value !== null && !Array.isArray(value);
 }
+export function withVersionParam(path, versionToken) {
+    const clean = versionToken.trim();
+    if (!clean)
+        return path;
+    const separator = path.includes("?") ? "&" : "?";
+    return `${path}${separator}v=${encodeURIComponent(clean)}`;
+}
 export function parseJsonl(sourceText, source = "JSONL") {
     const records = [];
     const lines = String(sourceText || "").split(/\r?\n/);
@@ -23,8 +30,8 @@ export function parseJsonl(sourceText, source = "JSONL") {
     }
     return records;
 }
-export async function loadJson(path) {
-    const response = await fetch(path, { cache: "no-store" });
+export async function loadJson(path, cacheMode = "default") {
+    const response = await fetch(path, { cache: cacheMode });
     if (!response.ok)
         throw new Error(`Kan ${path} niet laden, status ${response.status}`);
     const parsed = await response.json();
@@ -32,24 +39,24 @@ export async function loadJson(path) {
         throw new Error(`${path} bevat geen JSON-object.`);
     return parsed;
 }
-export async function loadOptionalJson(path) {
+export async function loadOptionalJson(path, cacheMode = "default") {
     try {
-        return await loadJson(path);
+        return await loadJson(path, cacheMode);
     }
     catch (error) {
         console.warn(`Optionele JSON-export kon niet worden geladen: ${path}`, error);
         return null;
     }
 }
-export async function loadJsonl(path) {
-    const response = await fetch(path, { cache: "no-store" });
+export async function loadJsonl(path, cacheMode = "default") {
+    const response = await fetch(path, { cache: cacheMode });
     if (!response.ok)
         throw new Error(`Kan ${path} niet laden, status ${response.status}`);
     return parseJsonl(await response.text(), path);
 }
-export async function loadOptionalJsonl(path) {
+export async function loadOptionalJsonl(path, cacheMode = "default") {
     try {
-        return await loadJsonl(path);
+        return await loadJsonl(path, cacheMode);
     }
     catch (error) {
         console.warn(`Optionele export kon niet worden geladen: ${path}`, error);

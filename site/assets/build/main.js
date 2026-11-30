@@ -1,5 +1,6 @@
+import { buildAttributionIndex, outcomeLabel, personLookupKeys, provenanceBadgeText, } from "./data/attribution.js";
 import { bodyKindLabel, buildDocumentLineage, buildSubjectIndex, compareAgendaItems, getMeetingBodyKind, isAgendaHeading, } from "./data/lineage.js";
-import { DATA_BASE, loadPublicData } from "./data/loaders.js";
+import { DATA_BASE, datasetVersionToken, loadPublicDataProgressively, withVersionParam, } from "./data/loaders.js";
 import { buildRelationIndexes, getDocumentIdentifiers, getRecordId } from "./data/relations.js";
 import { formatBytes, formatDate, formatDateTime, pick, safeUrl, text, timestamp } from "./ui/format.js";
 import { buildHashRoute, extractIsoYear, foldDiacritics, matchesSearchTokens, parseHashRoute, tokenizeQuery, } from "./ui/search.js";
@@ -7,11 +8,16 @@ const state = {
     data: null,
     indexes: null,
     subjectIndex: null,
+    attributionIndex: null,
     filteredDocuments: [],
     selectedDocumentId: null,
     selectedMeetingId: null,
     documentYearFilter: "",
     documentOrganFilter: "",
+    documentPartyFilter: "",
+    documentOutcomeFilter: "",
+    documentPersonFilter: "",
+    documentPersonLabel: "",
     currentPage: 1,
     pageSize: 50,
     sortMode: "date-desc",
@@ -88,6 +94,8 @@ const elements = {
     typeFilter: byId("type-filter"),
     yearFilter: byId("year-filter"),
     organFilter: byId("organ-filter"),
+    partyFilter: byId("party-filter"),
+    outcomeFilter: byId("outcome-filter"),
     sortSelect: byId("sort-select"),
     pageSizeSelect: byId("page-size-select"),
     crossSearchResults: byId("cross-search-results"),
@@ -321,6 +329,9 @@ function currentDocumentParams() {
         type: elements.typeFilter.value,
         year: state.documentYearFilter,
         organ: state.documentOrganFilter,
+        party: state.documentPartyFilter,
+        outcome: state.documentOutcomeFilter,
+        person: state.documentPersonFilter,
     };
 }
 function documentHashFor(documentRecord) {
@@ -386,6 +397,12 @@ function ensureDocumentVisible(documentRecord) {
         elements.yearFilter.value = "";
         state.documentOrganFilter = "";
         elements.organFilter.value = "";
+        state.documentPartyFilter = "";
+        elements.partyFilter.value = "";
+        state.documentOutcomeFilter = "";
+        elements.outcomeFilter.value = "";
+        state.documentPersonFilter = "";
+        state.documentPersonLabel = "";
         state.currentPage = 1;
         applyFilters();
         index = state.filteredDocuments.findIndex((record) => documentIds(record).includes(documentId));
@@ -488,6 +505,54 @@ function createCellSpan(value) {
     span.textContent = value;
     return span;
 }
+function getDocumentAttribution(documentRecord) {
+    if (!state.attributionIndex)
+        return undefined;
+    for (const id of documentIds(documentRecord)) {
+        const found = state.attributionIndex.byDocumentId.get(id);
+        if (found)
+            return found;
+    }
+    return undefined;
+}
+function createAttributionBadges(attr, detailed = false) {
+    if (!attr)
+        return null;
+    const hasOutcome = Boolean(attr.outcome);
+    const hasGroups = attr.group_names.length > 0;
+    const hasPersons = attr.person_names.length > 0;
+    if (!hasOutcome && !hasGroups && !hasPersons)
+        return null;
+    const wrapper = document.createElement("div");
+    wrapper.className = "attribution-badges";
+    if (attr.outcome) {
+        const provText = provenanceBadgeText("outcome", attr.outcome_provenance);
+        const badge = document.createElement("span");
+        badge.className = `badge badge--outcome-${attr.outcome}`;
+        badge.title = `Herkomst: ${provText}`;
+        badge.textContent = detailed
+            ? `${provText}: ${outcomeLabel(attr.outcome)}`
+            : `${outcomeLabel(attr.outcome)} · uit titel`;
+        wrapper.appendChild(badge);
+    }
+    for (const groupName of attr.group_names) {
+        const provText = provenanceBadgeText("party", attr.actor_provenance);
+        const badge = document.createElement("span");
+        badge.className = "badge badge--party";
+        badge.title = `Herkomst: ${provText}`;
+        badge.textContent = detailed ? `${provText}: ${groupName}` : groupName;
+        wrapper.appendChild(badge);
+    }
+    for (const pName of attr.person_names) {
+        const provText = provenanceBadgeText("person", attr.actor_provenance);
+        const badge = document.createElement("span");
+        badge.className = "badge badge--person";
+        badge.title = `Herkomst: ${provText}`;
+        badge.textContent = detailed ? `${provText}: ${pName}` : pName;
+        wrapper.appendChild(badge);
+    }
+    return wrapper;
+}
 function createDocumentList(documentIdsToRender, emptyLabel) {
     const list = document.createElement("div");
     list.className = "linked-document-list";
@@ -504,6 +569,10 @@ function createDocumentList(documentIdsToRender, emptyLabel) {
         const meta = document.createElement("p");
         meta.className = "muted";
         meta.textContent = [formatDate(getDocumentDate(documentRecord)), getCompactTypeLabel(documentRecord)].filter(Boolean).join(" · ");
+        article.append(heading, meta);
+        const badges = createAttributionBadges(getDocumentAttribution(documentRecord), false);
+        if (badges)
+            article.appendChild(badges);
         const actions = document.createElement("div");
         actions.className = "document-actions";
         actions.appendChild(createDocumentAction(documentRecord, "Bekijk documentdetails", true));
@@ -516,7 +585,7 @@ function createDocumentList(documentIdsToRender, emptyLabel) {
             link.textContent = "Open";
             actions.appendChild(link);
         }
-        article.append(heading, meta, actions);
+        article.appendChild(actions);
         list.appendChild(article);
     }
     return list;
@@ -587,9 +656,18 @@ function renderSummary() {
     const organizationText = (state.data?.organizationPositions.length ?? 0) > 0
         ? ` Organisatie: ${state.data?.organizationPositions.length ?? 0} posities.`
         : "";
-    elements.statusMessage.textContent = `${state.data?.documents.length ?? 0} documenten geladen.${relationText}${organizationText}`;
+    const hydratingText = state.data?.isArchiveHydrating
+        ? " Historisch archief (vóór 2025) wordt op de achtergrond aangevuld..."
+        : "";
+    elements.statusMessage.textContent = `${state.data?.documents.length ?? 0} documenten geladen.${relationText}${organizationText}${hydratingText}`;
 }
 function populateTypeFilter() {
+    const previousValue = elements.typeFilter.value;
+    elements.typeFilter.replaceChildren();
+    const allOption = document.createElement("option");
+    allOption.value = "";
+    allOption.textContent = "Alle compacte documenttypen";
+    elements.typeFilter.appendChild(allOption);
     const options = new Map();
     for (const documentRecord of state.data?.documents ?? [])
         options.set(getCompactType(documentRecord), getCompactTypeLabel(documentRecord));
@@ -599,8 +677,20 @@ function populateTypeFilter() {
         option.textContent = label;
         elements.typeFilter.appendChild(option);
     }
+    if ([...options.keys()].includes(previousValue))
+        elements.typeFilter.value = previousValue;
 }
 function populateFilterDropdowns() {
+    const prevDocYear = state.documentYearFilter;
+    const prevDocOrgan = state.documentOrganFilter;
+    const prevDocParty = state.documentPartyFilter;
+    const prevMeetingYear = state.meetingYearFilter;
+    const prevMeetingDmu = state.meetingDmuFilter;
+    elements.yearFilter.replaceChildren();
+    const allYearOpt = document.createElement("option");
+    allYearOpt.value = "";
+    allYearOpt.textContent = "Alle jaren";
+    elements.yearFilter.appendChild(allYearOpt);
     const docYears = new Set();
     for (const documentRecord of state.data?.documents ?? []) {
         const year = extractIsoYear(getDocumentDate(documentRecord));
@@ -613,6 +703,29 @@ function populateFilterDropdowns() {
         option.textContent = year;
         elements.yearFilter.appendChild(option);
     }
+    if (docYears.has(prevDocYear))
+        elements.yearFilter.value = prevDocYear;
+    elements.organFilter.replaceChildren();
+    for (const [val, label] of [
+        ["", "Alle documenten"],
+        ["__linked__", "Alleen gekoppeld aan vergadering"],
+        ["__unlinked__", "Zonder openbare vergadering"],
+    ]) {
+        const opt = document.createElement("option");
+        opt.value = val;
+        opt.textContent = label;
+        elements.organFilter.appendChild(opt);
+    }
+    elements.meetingYearFilter.replaceChildren();
+    const allMYearOpt = document.createElement("option");
+    allMYearOpt.value = "";
+    allMYearOpt.textContent = "Alle jaren";
+    elements.meetingYearFilter.appendChild(allMYearOpt);
+    elements.meetingDmuFilter.replaceChildren();
+    const allMDmuOpt = document.createElement("option");
+    allMDmuOpt.value = "";
+    allMDmuOpt.textContent = "Alle organen";
+    elements.meetingDmuFilter.appendChild(allMDmuOpt);
     const meetingYears = new Set();
     const dmuNames = new Set();
     for (const meeting of state.data?.meetings ?? []) {
@@ -639,6 +752,35 @@ function populateFilterDropdowns() {
         meetingDmuOption.textContent = dmuName;
         elements.meetingDmuFilter.appendChild(meetingDmuOption);
     }
+    if (prevDocOrgan === "__linked__" || prevDocOrgan === "__unlinked__" || dmuNames.has(prevDocOrgan)) {
+        elements.organFilter.value = prevDocOrgan;
+    }
+    if (meetingYears.has(prevMeetingYear))
+        elements.meetingYearFilter.value = prevMeetingYear;
+    if (dmuNames.has(prevMeetingDmu))
+        elements.meetingDmuFilter.value = prevMeetingDmu;
+    elements.partyFilter.replaceChildren();
+    const allPartyOpt = document.createElement("option");
+    allPartyOpt.value = "";
+    allPartyOpt.textContent = "Alle fracties";
+    elements.partyFilter.appendChild(allPartyOpt);
+    const fracties = (state.data?.organizationGroups ?? [])
+        .filter((group) => normalizedGroupType(group) === "fractie")
+        .sort((a, b) => pick(a.name).localeCompare(pick(b.name), "nl"));
+    const fractieIds = new Set();
+    for (const fractie of fracties) {
+        const gId = pick(fractie.id, fractie.source_id);
+        if (!gId)
+            continue;
+        fractieIds.add(gId);
+        const count = state.attributionIndex?.documentIdsByGroupId.get(gId)?.length ?? 0;
+        const option = document.createElement("option");
+        option.value = gId;
+        option.textContent = count > 0 ? `${pick(fractie.name, gId)} (${count})` : pick(fractie.name, gId);
+        elements.partyFilter.appendChild(option);
+    }
+    if (fractieIds.has(prevDocParty))
+        elements.partyFilter.value = prevDocParty;
 }
 function searchBlob(documentRecord) {
     const cacheKey = getDocumentCacheKey(documentRecord);
@@ -646,6 +788,10 @@ function searchBlob(documentRecord) {
     if (cached !== undefined)
         return cached;
     const docDate = getDocumentDate(documentRecord);
+    const attr = getDocumentAttribution(documentRecord);
+    const attrText = attr
+        ? [outcomeLabel(attr.outcome), ...attr.group_names, ...attr.person_names].filter(Boolean).join(" ")
+        : "";
     const blob = foldDiacritics([
         getDocumentTitle(documentRecord),
         documentRecord.description,
@@ -657,6 +803,7 @@ function searchBlob(documentRecord) {
         documentRecord.source_object_id,
         docDate,
         formatDate(docDate),
+        attrText,
         relationLabelsForDocument(documentRecord).join(" "),
     ]
         .filter(Boolean)
@@ -703,6 +850,33 @@ function sortDocuments(records) {
         default: return sorted.sort((a, b) => byDate(b, a));
     }
 }
+function documentMatchesPoliticalFilters(documentRecord) {
+    if (!state.documentPartyFilter && !state.documentOutcomeFilter && !state.documentPersonFilter) {
+        return true;
+    }
+    const attr = getDocumentAttribution(documentRecord);
+    if (!attr)
+        return false;
+    if (state.documentPartyFilter && !attr.group_ids.includes(state.documentPartyFilter)) {
+        return false;
+    }
+    if (state.documentOutcomeFilter) {
+        if (state.documentOutcomeFilter === "__any__") {
+            if (!attr.outcome)
+                return false;
+        }
+        else if (attr.outcome !== state.documentOutcomeFilter) {
+            return false;
+        }
+    }
+    if (state.documentPersonFilter) {
+        const allowedIds = state.attributionIndex?.documentIdsByPersonKey.get(state.documentPersonFilter) ?? [];
+        if (!documentIds(documentRecord).some((id) => allowedIds.includes(id))) {
+            return false;
+        }
+    }
+    return true;
+}
 function applyFilters() {
     const rawQuery = elements.searchInput.value.trim();
     const tokens = tokenizeQuery(rawQuery);
@@ -715,6 +889,8 @@ function applyFilters() {
         if (year && extractIsoYear(getDocumentDate(documentRecord)) !== year)
             return false;
         if (!documentMatchesOrganFilter(documentRecord, organ))
+            return false;
+        if (!documentMatchesPoliticalFilters(documentRecord))
             return false;
         return matchesSearchTokens(searchBlob(documentRecord), tokens);
     });
@@ -750,6 +926,9 @@ function createDocumentTitleCell(documentRecord) {
     button.textContent = getDocumentTitle(documentRecord);
     button.addEventListener("click", () => focusDocumentFromDocumentList(documentRecord));
     cell.appendChild(button);
+    const badges = createAttributionBadges(getDocumentAttribution(documentRecord), false);
+    if (badges)
+        cell.appendChild(badges);
     const labels = relationLabelsForDocument(documentRecord).slice(0, 3);
     if (labels.length > 0) {
         const list = document.createElement("ul");
@@ -851,6 +1030,16 @@ function renderDocumentDetail(documentRecord) {
     appendDefinition(meta, "Document ID", text(primaryId, unavailable("Geen document-ID")));
     appendDefinition(meta, "Bron-ID", text(pick(documentRecord.source_id, documentRecord.source_object_id), unavailable()));
     appendDefinition(meta, "Schema", text(documentRecord.schema_version, unavailable()));
+    const docAttribution = getDocumentAttribution(documentRecord);
+    if (docAttribution?.outcome) {
+        appendDefinition(meta, provenanceBadgeText("outcome", docAttribution.outcome_provenance), outcomeLabel(docAttribution.outcome));
+    }
+    if (docAttribution && docAttribution.group_names.length > 0) {
+        appendDefinition(meta, provenanceBadgeText("party", docAttribution.actor_provenance), docAttribution.group_names.join(", "));
+    }
+    if (docAttribution && docAttribution.person_names.length > 0) {
+        appendDefinition(meta, provenanceBadgeText("person", docAttribution.actor_provenance), docAttribution.person_names.join(", "));
+    }
     grid.appendChild(meta);
     const actions = document.createElement("div");
     actions.className = "document-detail-actions";
@@ -866,6 +1055,30 @@ function renderDocumentDetail(documentRecord) {
     }
     else {
         actions.appendChild(renderEmptyRelation("Geen veilige documentlink beschikbaar in de metadata."));
+    }
+    const detailBadges = createAttributionBadges(docAttribution, true);
+    if (detailBadges)
+        actions.appendChild(detailBadges);
+    if (docAttribution && docAttribution.group_ids.length > 0) {
+        for (let i = 0; i < docAttribution.group_ids.length; i += 1) {
+            const gId = docAttribution.group_ids[i] ?? "";
+            const gName = docAttribution.group_names[i] ?? gId;
+            if (!gId)
+                continue;
+            const partyBtn = document.createElement("button");
+            partyBtn.type = "button";
+            partyBtn.className = "secondary-button";
+            partyBtn.textContent = `Bekijk fractie ${gName}`;
+            partyBtn.addEventListener("click", () => {
+                state.organizationGroupTypeFilter = "fractie";
+                state.organizationGroupFilter = gId;
+                state.organizationStatusFilter = "active";
+                elements.organizationStatusFilter.value = "active";
+                setActiveView("organization", true, true);
+                renderOrganization();
+            });
+            actions.appendChild(partyBtn);
+        }
     }
     grid.appendChild(actions);
     elements.documentDetailBody.appendChild(grid);
@@ -1682,8 +1895,9 @@ function renderTableFallbackRow(tbody, colSpan, message) {
 async function renderFindingTables() {
     const unlinkedBody = elements.unlinkedDocumentsBody;
     const meetingsBody = elements.meetingsWithoutDocumentsBody;
+    const v = datasetVersionToken(state.data?.latest);
     try {
-        const unlinkedResponse = await fetch(`${DATA_BASE}/quality/unlinked_documents.json`, { cache: "no-store" });
+        const unlinkedResponse = await fetch(withVersionParam(`${DATA_BASE}/quality/unlinked_documents.json`, v));
         if (unlinkedResponse.ok) {
             const unlinkedReport = (await unlinkedResponse.json());
             const findings = Array.isArray(unlinkedReport.findings) ? unlinkedReport.findings : [];
@@ -1705,7 +1919,7 @@ async function renderFindingTables() {
         else {
             renderTableFallbackRow(unlinkedBody, 4, "Rapport nog niet beschikbaar in deze export.");
         }
-        const meetingsResponse = await fetch(`${DATA_BASE}/quality/meetings_without_documents.json`, { cache: "no-store" });
+        const meetingsResponse = await fetch(withVersionParam(`${DATA_BASE}/quality/meetings_without_documents.json`, v));
         if (meetingsResponse.ok) {
             const meetingsReport = (await meetingsResponse.json());
             const findings = Array.isArray(meetingsReport.findings) ? meetingsReport.findings : [];
@@ -1846,6 +2060,7 @@ function renderOrganizationGroups(groups, memberships) {
     list.className = "organization-compact-list";
     for (const group of visibleGroups) {
         const item = document.createElement("li");
+        const groupId = pick(group.id, group.source_id);
         const title = document.createElement("strong");
         title.textContent = pick(group.name) || getOrganizationId(group);
         const memberCount = memberships.filter((membership) => pick(membership.group_id) === pick(group.id) || pick(membership.group_source_id) === pick(group.source_id)).length;
@@ -1853,6 +2068,59 @@ function renderOrganizationGroups(groups, memberships) {
         meta.className = "muted";
         meta.textContent = ` ${groupTypeLabel(normalizedGroupType(group)).replace(/s$/, "").toLowerCase()} · ${memberCount} gekoppelde persoon/personen`;
         item.append(title, meta);
+        const crossLinks = document.createElement("span");
+        crossLinks.className = "org-cross-links";
+        const instrumentIds = groupId ? state.attributionIndex?.documentIdsByGroupId.get(groupId) ?? [] : [];
+        if (instrumentIds.length > 0) {
+            const docsBtn = document.createElement("button");
+            docsBtn.type = "button";
+            docsBtn.className = "link-button";
+            docsBtn.textContent = `Bekijk ${instrumentIds.length} moties/vragen`;
+            docsBtn.addEventListener("click", () => {
+                elements.searchInput.value = "";
+                elements.typeFilter.value = "";
+                state.documentYearFilter = "";
+                elements.yearFilter.value = "";
+                state.documentOrganFilter = "";
+                elements.organFilter.value = "";
+                state.documentOutcomeFilter = "";
+                elements.outcomeFilter.value = "";
+                state.documentPersonFilter = "";
+                state.documentPersonLabel = "";
+                state.documentPartyFilter = groupId;
+                elements.partyFilter.value = groupId;
+                state.currentPage = 1;
+                applyFilters();
+                setActiveView("documents", true, true);
+            });
+            crossLinks.appendChild(docsBtn);
+        }
+        const matchedDmu = groupId ? state.attributionIndex?.dmuNameByGroupId.get(groupId) : "";
+        const meetingCount = groupId ? state.attributionIndex?.meetingCountByGroupId.get(groupId) ?? 0 : 0;
+        if (matchedDmu && meetingCount > 0) {
+            const meetBtn = document.createElement("button");
+            meetBtn.type = "button";
+            meetBtn.className = "link-button";
+            meetBtn.textContent = `Bekijk ${meetingCount} vergaderingen`;
+            meetBtn.addEventListener("click", () => {
+                state.meetingQuery = "";
+                elements.meetingSearchInput.value = "";
+                state.meetingScopeFilter = "all";
+                elements.meetingScopeFilter.value = "all";
+                state.meetingYearFilter = "";
+                elements.meetingYearFilter.value = "";
+                state.meetingDateFilter = "all";
+                elements.meetingDateFilter.value = "all";
+                state.meetingDmuFilter = matchedDmu;
+                elements.meetingDmuFilter.value = matchedDmu;
+                state.meetingCurrentPage = 1;
+                setActiveView("meetings", true, true);
+                renderMeetings();
+            });
+            crossLinks.appendChild(meetBtn);
+        }
+        if (crossLinks.childElementCount > 0)
+            item.appendChild(crossLinks);
         list.appendChild(item);
     }
     elements.organizationGroupsList.appendChild(list);
@@ -1944,7 +2212,48 @@ function renderOrganizationPositions(positions) {
     }
     for (const personRow of visibleRows) {
         const row = document.createElement("tr");
-        row.appendChild(createCell(personRow.displayName));
+        const nameCell = document.createElement("td");
+        const nameStrong = document.createElement("span");
+        nameStrong.textContent = personRow.displayName;
+        nameCell.appendChild(nameStrong);
+        const lookupKeys = personLookupKeys(personRow.personKey, personRow.displayName);
+        let matchedPersonKey = "";
+        let personDocCount = 0;
+        for (const key of lookupKeys) {
+            const ids = state.attributionIndex?.documentIdsByPersonKey.get(key) ?? [];
+            if (ids.length > personDocCount) {
+                personDocCount = ids.length;
+                matchedPersonKey = key;
+            }
+        }
+        if (personDocCount > 0 && matchedPersonKey) {
+            const sub = document.createElement("span");
+            sub.className = "org-person-sub";
+            const personDocsBtn = document.createElement("button");
+            personDocsBtn.type = "button";
+            personDocsBtn.className = "link-button";
+            personDocsBtn.textContent = `Bekijk ${personDocCount} vermelde vragen/moties`;
+            personDocsBtn.addEventListener("click", () => {
+                elements.searchInput.value = "";
+                elements.typeFilter.value = "";
+                state.documentYearFilter = "";
+                elements.yearFilter.value = "";
+                state.documentOrganFilter = "";
+                elements.organFilter.value = "";
+                state.documentPartyFilter = "";
+                elements.partyFilter.value = "";
+                state.documentOutcomeFilter = "";
+                elements.outcomeFilter.value = "";
+                state.documentPersonFilter = matchedPersonKey;
+                state.documentPersonLabel = personRow.displayName;
+                state.currentPage = 1;
+                applyFilters();
+                setActiveView("documents", true, true);
+            });
+            sub.appendChild(personDocsBtn);
+            nameCell.appendChild(sub);
+        }
+        row.appendChild(nameCell);
         row.appendChild(createCell(roleSummaryForRow(personRow)));
         row.appendChild(createCell(personRow.groupNames.length > 0 ? personRow.groupNames.join(", ") : "-"));
         row.appendChild(createCell(dateRangeForRow(personRow)));
@@ -1956,10 +2265,35 @@ function renderOrganizationPositions(positions) {
 function renderCrossSearchResults(rawQuery, container, includeDocuments) {
     const trimmed = rawQuery.trim();
     const tokens = tokenizeQuery(trimmed);
-    if (tokens.length === 0) {
+    const showPersonBanner = !includeDocuments && Boolean(state.documentPersonFilter);
+    if (tokens.length === 0 && !showPersonBanner) {
         container.hidden = true;
         container.replaceChildren();
         return;
+    }
+    container.replaceChildren();
+    if (showPersonBanner) {
+        const banner = document.createElement("div");
+        banner.className = "active-filter-banner";
+        const labelSpan = document.createElement("span");
+        labelSpan.textContent = `Indiener vermeld in titel: ${state.documentPersonLabel || state.documentPersonFilter}`;
+        const clearBtn = document.createElement("button");
+        clearBtn.type = "button";
+        clearBtn.className = "secondary-button";
+        clearBtn.textContent = "Wis indienerfilter";
+        clearBtn.addEventListener("click", () => {
+            state.documentPersonFilter = "";
+            state.documentPersonLabel = "";
+            state.currentPage = 1;
+            applyFilters();
+            syncHashQueryState();
+        });
+        banner.append(labelSpan, clearBtn);
+        container.appendChild(banner);
+        if (tokens.length === 0) {
+            container.hidden = false;
+            return;
+        }
     }
     const matchedDocuments = includeDocuments
         ? sortDocuments((state.data?.documents ?? []).filter((doc) => matchesSearchTokens(searchBlob(doc), tokens)))
@@ -1978,7 +2312,10 @@ function renderCrossSearchResults(rawQuery, container, includeDocuments) {
         matchedMeetings.length === 0 &&
         matchedGroups.length === 0 &&
         matchedPersons.length === 0) {
-        if (includeDocuments) {
+        if (!includeDocuments && showPersonBanner) {
+            container.hidden = false;
+        }
+        else if (includeDocuments) {
             container.hidden = false;
             container.replaceChildren(renderEmptyRelation("Geen resultaten gevonden in documenten, vergaderingen of organisatie."));
         }
@@ -1989,7 +2326,8 @@ function renderCrossSearchResults(rawQuery, container, includeDocuments) {
         return;
     }
     container.hidden = false;
-    container.replaceChildren();
+    if (!showPersonBanner)
+        container.replaceChildren();
     if (includeDocuments && matchedDocuments.length > 0) {
         const groupEl = document.createElement("div");
         groupEl.className = "cross-search-group";
@@ -2284,6 +2622,11 @@ function applyHashState(scrollDocumentDetail = false) {
             elements.yearFilter.value = state.documentYearFilter;
             state.documentOrganFilter = parsed.params.organ ?? "";
             elements.organFilter.value = state.documentOrganFilter;
+            state.documentPartyFilter = parsed.params.party ?? "";
+            elements.partyFilter.value = state.documentPartyFilter;
+            state.documentOutcomeFilter = parsed.params.outcome ?? "";
+            elements.outcomeFilter.value = state.documentOutcomeFilter;
+            state.documentPersonFilter = parsed.params.person ?? "";
             state.currentPage = 1;
             applyFilters();
         }
@@ -2424,6 +2767,18 @@ function attachEvents() {
         applyFilters();
         syncHashQueryState();
     });
+    elements.partyFilter.addEventListener("change", () => {
+        state.documentPartyFilter = elements.partyFilter.value;
+        state.currentPage = 1;
+        applyFilters();
+        syncHashQueryState();
+    });
+    elements.outcomeFilter.addEventListener("change", () => {
+        state.documentOutcomeFilter = elements.outcomeFilter.value;
+        state.currentPage = 1;
+        applyFilters();
+        syncHashQueryState();
+    });
     elements.sortSelect.addEventListener("change", () => { state.sortMode = elements.sortSelect.value; applyFilters(); });
     elements.pageSizeSelect.addEventListener("change", () => { state.pageSize = Number(elements.pageSizeSelect.value) || 50; state.currentPage = 1; applyFilters(); });
     elements.clearDocumentSelection.addEventListener("click", () => {
@@ -2503,20 +2858,34 @@ function attachEvents() {
     for (const button of [elements.nextMeetingTop, elements.nextMeetingBottom])
         button.addEventListener("click", () => { state.meetingCurrentPage += 1; renderMeetings(); });
 }
-async function init() {
-    attachEvents();
-    state.data = await loadPublicData();
-    state.indexes = buildRelationIndexes(state.data.documents, state.data.meetings, state.data.agendaItems, state.data.meetingDocumentRelations, state.data.meetingItemDocumentRelations);
-    state.subjectIndex = buildSubjectIndex(state.data.agendaItems);
+function hydrateViewerFromDataset(dataset, isInitialPaint) {
+    state.data = dataset;
+    state.indexes = buildRelationIndexes(dataset.documents, dataset.meetings, dataset.agendaItems, dataset.meetingDocumentRelations, dataset.meetingItemDocumentRelations);
+    state.subjectIndex = buildSubjectIndex(dataset.agendaItems);
+    state.attributionIndex = buildAttributionIndex(dataset.documents, dataset.organizationGroups, dataset.organizationPersons, dataset.organizationGroupMemberships, dataset.meetings, dataset.politicalAttribution, pick(dataset.latest?.municipality) || "huizen");
     clearDerivedCaches();
     populateTypeFilter();
     populateFilterDropdowns();
     renderSummary();
     renderOverview();
-    renderDashboard();
+    if (isInitialPaint) {
+        renderDashboard();
+    }
     applyFilters();
     renderMeetings();
     renderOrganization();
+    if (!isInitialPaint) {
+        if (state.selectedDocumentId) {
+            const selectedDoc = findDocumentById(state.selectedDocumentId);
+            if (selectedDoc)
+                renderDocumentDetail(selectedDoc);
+        }
+        if (state.selectedMeetingId) {
+            const selectedMeeting = findMeetingById(state.selectedMeetingId);
+            if (selectedMeeting)
+                renderMeetingDetail(selectedMeeting);
+        }
+    }
     applyHashState(false);
     window.OpenRISMonitor = {
         indexes: state.indexes,
@@ -2537,6 +2906,15 @@ async function init() {
             }
         },
     };
+}
+async function init() {
+    attachEvents();
+    const fullData = await loadPublicDataProgressively((initialData) => {
+        hydrateViewerFromDataset(initialData, true);
+    });
+    if (fullData !== state.data) {
+        hydrateViewerFromDataset(fullData, false);
+    }
 }
 init().catch((error) => {
     console.error(error);

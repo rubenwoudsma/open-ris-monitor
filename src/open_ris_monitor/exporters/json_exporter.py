@@ -142,7 +142,8 @@ def write_jsonl(path: Path, records: Iterable[Any]) -> None:
         for record in records:
             payload = (
                 _public_document_record(record)
-                if path.name == "documents.jsonl"
+                if path.name
+                in {"documents.jsonl", "documents_recent.jsonl", "documents_archive.jsonl"}
                 else _to_jsonable(record)
             )
             file.write(_jsonl_dumps(payload))

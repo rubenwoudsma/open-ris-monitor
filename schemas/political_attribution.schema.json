@@ -1,0 +1,124 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/rubenwoudsma/open-ris-monitor/schemas/political_attribution.schema.json",
+  "title": "Political Instrument Attribution Report Schema",
+  "description": "Schema for conservative outcome, party (Fractie), and council-member attribution on public political instruments.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at",
+    "source_endpoint_note",
+    "instruments_total",
+    "attributed_instruments_count",
+    "summary",
+    "attributions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_endpoint_note": {
+      "type": "string"
+    },
+    "instruments_total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "attributed_instruments_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "by_instrument_kind",
+        "by_outcome",
+        "by_fractie",
+        "with_party_count",
+        "with_person_count"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "by_instrument_kind": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "by_outcome": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "by_fractie": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "with_party_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "with_person_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "attributions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "document_id",
+          "instrument_kind",
+          "outcome",
+          "outcome_provenance",
+          "group_ids",
+          "group_names",
+          "person_ids",
+          "person_names",
+          "actor_provenance"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "document_id": { "type": "string", "minLength": 1 },
+          "instrument_kind": {
+            "type": "string",
+            "enum": ["motion", "amendment", "question", "answer"]
+          },
+          "outcome": {
+            "type": ["string", "null"],
+            "enum": ["aangenomen", "verworpen", "ingetrokken", "aangehouden", null]
+          },
+          "outcome_provenance": {
+            "type": ["string", "null"],
+            "enum": ["title_match", "api_relation", null]
+          },
+          "group_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "group_names": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "person_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "person_names": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "actor_provenance": {
+            "type": ["string", "null"],
+            "enum": ["title_match", "api_relation", null]
+          }
+        }
+      }
+    }
+  }
+}
