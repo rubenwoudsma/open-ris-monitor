@@ -5,7 +5,9 @@ from open_ris_monitor.models.document import Document
 
 
 def test_sha256_bytes_returns_expected_digest() -> None:
-    assert sha256_bytes(b"abc") == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    assert (
+        sha256_bytes(b"abc") == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    )
 
 
 def test_build_document_version_detects_changed_content() -> None:

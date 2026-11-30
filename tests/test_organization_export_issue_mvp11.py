@@ -31,20 +31,69 @@ class FakeSession:
     def __init__(self) -> None:
         self.calls: list[tuple[str, dict[str, Any]]] = []
 
-    def get(self, url: str, params: dict[str, Any] | None = None, timeout: int = 30) -> FakeResponse:
+    def get(
+        self, url: str, params: dict[str, Any] | None = None, timeout: int = 30
+    ) -> FakeResponse:
         params = params or {}
         self.calls.append((url, params))
         path = url.rstrip("/").split("/")[-1]
         if url.rstrip("/").endswith("groups/10/persons"):
-            return FakeResponse({"result": {"persons": [{"id": 1, "firstName": "Ada", "lastName": "Lovelace"}]}})
+            return FakeResponse(
+                {"result": {"persons": [{"id": 1, "firstName": "Ada", "lastName": "Lovelace"}]}}
+            )
         if path == "groups":
-            return FakeResponse({"result": {"totalCount": 1, "groups": [{"id": 10, "name": "Fractie A", "type": "fractie"}]}})
+            return FakeResponse(
+                {
+                    "result": {
+                        "totalCount": 1,
+                        "groups": [{"id": 10, "name": "Fractie A", "type": "fractie"}],
+                    }
+                }
+            )
         if path == "persons":
-            return FakeResponse({"result": {"totalCount": 1, "persons": [{"id": 1, "firstName": "Ada", "lastName": "Lovelace", "email": "ada@example.test", "user": {"usermanagementId": 999}}]}})
+            return FakeResponse(
+                {
+                    "result": {
+                        "totalCount": 1,
+                        "persons": [
+                            {
+                                "id": 1,
+                                "firstName": "Ada",
+                                "lastName": "Lovelace",
+                                "email": "ada@example.test",
+                                "user": {"usermanagementId": 999},
+                            }
+                        ],
+                    }
+                }
+            )
         if path == "roles":
-            return FakeResponse({"result": {"totalCount": 1, "roles": [{"id": 2, "name": "Raadslid"}]}})
+            return FakeResponse(
+                {"result": {"totalCount": 1, "roles": [{"id": 2, "name": "Raadslid"}]}}
+            )
         if path == "positions":
-            return FakeResponse({"result": {"totalCount": 1, "positions": [{"id": 3, "personId": 1, "roleId": 2, "role": {"id": 2, "name": "Raadslid"}, "person": {"id": 1, "firstName": "Ada", "lastName": "Lovelace", "active": True}, "start_date": "2026-01-01"}]}})
+            return FakeResponse(
+                {
+                    "result": {
+                        "totalCount": 1,
+                        "positions": [
+                            {
+                                "id": 3,
+                                "personId": 1,
+                                "roleId": 2,
+                                "role": {"id": 2, "name": "Raadslid"},
+                                "person": {
+                                    "id": 1,
+                                    "firstName": "Ada",
+                                    "lastName": "Lovelace",
+                                    "active": True,
+                                },
+                                "start_date": "2026-01-01",
+                            }
+                        ],
+                    }
+                }
+            )
         return FakeResponse({"result": {}})
 
 
@@ -83,12 +132,20 @@ def test_organization_normalization_keeps_public_fields_and_excludes_user_metada
                     "id": 3,
                     "personId": 1,
                     "roleId": 2,
-                    "person": {"id": 1, "firstName": "Ada", "preposition": "van", "lastName": "Lovelace", "active": True},
+                    "person": {
+                        "id": 1,
+                        "firstName": "Ada",
+                        "preposition": "van",
+                        "lastName": "Lovelace",
+                        "active": True,
+                    },
                     "role": {"id": 2, "name": "Fractievoorzitter"},
                     "start_date": "2026-01-01",
                 }
             ],
-            "group_memberships": {"10": [{"id": 1, "firstName": "Ada", "lastName": "Lovelace", "active": True}]},
+            "group_memberships": {
+                "10": [{"id": 1, "firstName": "Ada", "lastName": "Lovelace", "active": True}]
+            },
         },
         municipality_slug="huizen",
         source_system_id="go-huizen",

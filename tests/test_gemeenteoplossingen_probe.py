@@ -124,7 +124,9 @@ def test_probe_compares_project_and_browser_user_agents_without_harvest_fallback
     assert all(call["headers"]["Accept"] == "application/json" for call in session.calls)
 
 
-def test_core_scope_is_bounded_and_skips_object_relation_probes(tmp_path: Path, monkeypatch) -> None:
+def test_core_scope_is_bounded_and_skips_object_relation_probes(
+    tmp_path: Path, monkeypatch
+) -> None:
     _write_jsonl(tmp_path / "documents.jsonl", [{"source_id": "26380"}])
     _write_jsonl(tmp_path / "meetings.jsonl", [{"source_id": "1220"}])
     _write_jsonl(tmp_path / "meeting_items.jsonl", [{"source_id": "14668"}])

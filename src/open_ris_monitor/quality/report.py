@@ -85,7 +85,11 @@ def build_quality_report(public_dir: Path) -> dict[str, Any]:
         if (public_dir / "harvest_runs.jsonl").exists()
         else []
     )
-    meetings = read_jsonl(public_dir / "meetings.jsonl") if (public_dir / "meetings.jsonl").exists() else []
+    meetings = (
+        read_jsonl(public_dir / "meetings.jsonl")
+        if (public_dir / "meetings.jsonl").exists()
+        else []
+    )
     meeting_items = (
         read_jsonl(public_dir / "meeting_items.jsonl")
         if (public_dir / "meeting_items.jsonl").exists()
@@ -125,7 +129,8 @@ def build_quality_report(public_dir: Path) -> dict[str, Any]:
     orphan_meeting_item_document_relations = sum(
         1
         for rel in meeting_item_documents
-        if rel.get("meeting_item_id") not in meeting_item_ids or rel.get("document_id") not in document_ids
+        if rel.get("meeting_item_id") not in meeting_item_ids
+        or rel.get("document_id") not in document_ids
     )
 
     meetings_with_items: defaultdict[str, int] = defaultdict(int)
@@ -139,8 +144,12 @@ def build_quality_report(public_dir: Path) -> dict[str, Any]:
         if isinstance(item_id, str) and item_id:
             items_with_documents[item_id] += 1
 
-    meetings_without_items = sum(1 for meeting in meetings if meetings_with_items.get(meeting.get("id"), 0) == 0)
-    items_without_documents = sum(1 for item in meeting_items if items_with_documents.get(item.get("id"), 0) == 0)
+    meetings_without_items = sum(
+        meeting.get("id") not in meetings_with_items for meeting in meetings
+    )
+    items_without_documents = sum(
+        item.get("id") not in items_with_documents for item in meeting_items
+    )
 
     source_document_type_counter: Counter[str] = Counter()
     normalized_document_type_counter: Counter[str] = Counter()
@@ -224,8 +233,12 @@ def build_quality_report(public_dir: Path) -> dict[str, Any]:
 
     total_documents = len(documents)
     documents_with_relations = len(related_document_ids)
-    coverage_pct = round((documents_with_relations / total_documents) * 100, 2) if total_documents else 0.0
-    documents_seen = _as_int(latest.get("documents_seen") or (latest_run or {}).get("documents_seen"))
+    coverage_pct = (
+        round((documents_with_relations / total_documents) * 100, 2) if total_documents else 0.0
+    )
+    documents_seen = _as_int(
+        latest.get("documents_seen") or (latest_run or {}).get("documents_seen")
+    )
 
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(),

@@ -206,9 +206,7 @@ def validate_required_public_outputs(generated_public_dir: Path) -> None:
     if not isinstance(payload, dict):
         raise RuntimeError("latest.json must contain a JSON object.")
     if int(payload.get("dataset_documents_total", -1)) not in {-1, document_count}:
-        raise RuntimeError(
-            "latest.json dataset_documents_total does not match documents.jsonl."
-        )
+        raise RuntimeError("latest.json dataset_documents_total does not match documents.jsonl.")
 
 
 def refresh_latest_dataset_totals(public_dir: Path) -> dict[str, int]:

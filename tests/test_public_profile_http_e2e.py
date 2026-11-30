@@ -69,9 +69,7 @@ class ApiHandler(BaseHTTPRequestHandler):
             "/api/v2/documents": _envelope("documents", [DOCUMENT], counted=True),
             "/api/v2/meetings": _envelope("meetings", [MEETING], counted=True),
             "/api/v2/meetings/19/documents": _envelope("documents", [DOCUMENT]),
-            "/api/v2/meetings/19/meetingitems": _envelope(
-                "meetingitems", [MEETING_ITEM]
-            ),
+            "/api/v2/meetings/19/meetingitems": _envelope("meetingitems", [MEETING_ITEM]),
             "/api/v2/meetingitems/142/documents": _envelope("documents", [DOCUMENT]),
         }
         body = routes.get(path)

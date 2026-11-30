@@ -1,4 +1,7 @@
-from open_ris_monitor.analysis.gemeenteoplossingen_relation_discovery import classify_payload, list_from_result
+from open_ris_monitor.analysis.gemeenteoplossingen_relation_discovery import (
+    classify_payload,
+    list_from_result,
+)
 
 
 def test_classify_payload_with_result_collection() -> None:

@@ -181,7 +181,7 @@ def analyze_document_types(documents: list[dict[str, Any]]) -> dict[str, Any]:
         for source_type, count in source_counter.most_common()
         if _normalize_with_label(source_type).value == "unknown"
     ]
-    unknown_count = sum(item["count"] for item in unknown_source_types)
+    unknown_count = normalized_counter.get("unknown", 0)
 
     return {
         "generated_at": _utc_now(),

@@ -60,7 +60,9 @@ class Session:
         return response
 
 
-def connector_for(*responses: Response | BaseException, retry_attempts: int = 0) -> GemeenteOplossingenConnector:
+def connector_for(
+    *responses: Response | BaseException, retry_attempts: int = 0
+) -> GemeenteOplossingenConnector:
     return GemeenteOplossingenConnector(
         "https://example.test/api/v2/",
         session=Session(list(responses)),  # type: ignore[arg-type]
@@ -71,9 +73,7 @@ def connector_for(*responses: Response | BaseException, retry_attempts: int = 0)
 
 
 def test_normal_200_json_response_and_headers() -> None:
-    session = Session(
-        [Response(payload={"result": {"documents": [{"id": 1}]}})]
-    )
+    session = Session([Response(payload={"result": {"documents": [{"id": 1}]}})])
     connector = GemeenteOplossingenConnector(
         "https://example.test/api/v2/",
         session=session,  # type: ignore[arg-type]
@@ -136,8 +136,6 @@ def test_html_block_page_is_classified() -> None:
     assert "Toegang geweigerd" in str(captured.value)
 
 
-
-
 def test_404_html_block_page_is_not_treated_as_missing_resource() -> None:
     connector = connector_for(
         Response(
@@ -156,9 +154,7 @@ def test_404_html_block_page_is_not_treated_as_missing_resource() -> None:
 
 
 def test_missing_result_envelope_keeps_endpoint_context() -> None:
-    connector = connector_for(
-        Response(payload={"status": "OK", "code": 200, "messages": []})
-    )
+    connector = connector_for(Response(payload={"status": "OK", "code": 200, "messages": []}))
 
     with pytest.raises(GemeenteOplossingenError) as captured:
         connector.fetch_document_count()
@@ -168,9 +164,7 @@ def test_missing_result_envelope_keeps_endpoint_context() -> None:
 
 
 def test_200_wrong_content_type_is_rejected() -> None:
-    connector = connector_for(
-        Response(payload={"result": {}}, content_type="text/plain")
-    )
+    connector = connector_for(Response(payload={"result": {}}, content_type="text/plain"))
 
     with pytest.raises(GemeenteOplossingenError) as captured:
         connector.fetch_document_count()
@@ -262,7 +256,9 @@ def test_url_and_body_preview_sanitizing() -> None:
 class PipelineConnector:
     request_delay_seconds = 0.0
 
-    def __init__(self, documents: list[dict[str, Any]], preflight_error: Exception | None = None) -> None:
+    def __init__(
+        self, documents: list[dict[str, Any]], preflight_error: Exception | None = None
+    ) -> None:
         self.documents = documents
         self.preflight_error = preflight_error
         self.fetch_called = False
@@ -290,7 +286,11 @@ class PipelineConnector:
 def pipeline_config() -> dict[str, Any]:
     return {
         "municipality": {"id": "gm0406"},
-        "source_system": {"id": "test-go", "connector": "gemeenteoplossingen", "base_url": "https://example.test/api/v2/"},
+        "source_system": {
+            "id": "test-go",
+            "connector": "gemeenteoplossingen",
+            "base_url": "https://example.test/api/v2/",
+        },
     }
 
 
@@ -342,7 +342,9 @@ def test_preflight_failure_leaves_existing_output_untouched(tmp_path: Path, monk
     assert not raw_dir.exists()
 
 
-def test_zero_upstream_result_does_not_overwrite_existing_output(tmp_path: Path, monkeypatch) -> None:
+def test_zero_upstream_result_does_not_overwrite_existing_output(
+    tmp_path: Path, monkeypatch
+) -> None:
     raw_dir = tmp_path / "raw"
     public_dir = tmp_path / "public"
     public_dir.mkdir()

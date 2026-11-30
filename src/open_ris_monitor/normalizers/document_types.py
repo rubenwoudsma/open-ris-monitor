@@ -161,9 +161,10 @@ def normalize_document_type(source_type: str | None) -> NormalizedDocumentType:
     if cleaned is None:
         value = UNKNOWN_DOCUMENT_TYPE_VALUE
     else:
-        value = EXPLICIT_TYPE_MAPPING.get(cleaned)
-        if value is None:
-            value = _infer_type_from_text(cleaned.casefold())
+        mapped_value = EXPLICIT_TYPE_MAPPING.get(cleaned)
+        value = (
+            mapped_value if mapped_value is not None else _infer_type_from_text(cleaned.casefold())
+        )
 
     return NormalizedDocumentType(value=value, label=TYPE_LABELS[value])
 

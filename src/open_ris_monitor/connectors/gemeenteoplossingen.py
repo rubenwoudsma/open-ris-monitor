@@ -6,7 +6,7 @@ import re
 import time
 from collections.abc import Callable, Iterable
 from email.utils import parsedate_to_datetime
-from typing import Any
+from typing import Any, TypedDict
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 import requests
@@ -16,8 +16,26 @@ LOGGER = logging.getLogger(__name__)
 DEFAULT_RETRY_STATUS_CODES = frozenset({408, 429, 500, 502, 503, 504})
 DEFAULT_USER_AGENT = "OpenRISMonitor/0.1 (+https://github.com/rubenwoudsma/open-ris-monitor)"
 SENSITIVE_QUERY_KEYS = frozenset(
-    {"access_token", "api_key", "apikey", "authorization", "key", "password", "secret", "signature", "token"}
+    {
+        "access_token",
+        "api_key",
+        "apikey",
+        "authorization",
+        "key",
+        "password",
+        "secret",
+        "signature",
+        "token",
+    }
 )
+
+
+class _ResponseContext(TypedDict):
+    url: str
+    status_code: int
+    content_type: str | None
+    redirect_history: tuple[str, ...]
+    body_preview: str
 
 
 class GemeenteOplossingenError(RuntimeError):
@@ -81,7 +99,9 @@ def sanitize_url(url: str) -> str:
     safe_query = []
     for key, value in parse_qsl(parsed.query, keep_blank_values=True):
         safe_query.append((key, "[REDACTED]" if key.lower() in SENSITIVE_QUERY_KEYS else value))
-    return urlunparse((parsed.scheme, netloc, parsed.path, parsed.params, urlencode(safe_query), ""))
+    return urlunparse(
+        (parsed.scheme, netloc, parsed.path, parsed.params, urlencode(safe_query), "")
+    )
 
 
 def _safe_body_preview(response: requests.Response, limit: int = 320) -> str:
@@ -179,7 +199,7 @@ class GemeenteOplossingenConnector:
         retry_after = _parse_retry_after_seconds(response)
         if retry_after is not None:
             return min(retry_after, self.max_retry_delay_seconds)
-        delay = self.retry_backoff_seconds * (2 ** max(0, attempt - 1))
+        delay: float = self.retry_backoff_seconds * (2 ** max(0, attempt - 1))
         return min(delay, self.max_retry_delay_seconds)
 
     def _request(self, path: str, params: dict[str, Any] | None = None) -> requests.Response:
@@ -272,8 +292,7 @@ class GemeenteOplossingenConnector:
                 preview = _safe_body_preview(response)
                 if _is_html_response(content_type, preview):
                     raise GemeenteOplossingenError(
-                        "Received an HTML error or access-control page where API JSON "
-                        "was expected",
+                        "Received an HTML error or access-control page where API JSON was expected",
                         category="html_response",
                         url=final_url,
                         status_code=response.status_code,
@@ -302,7 +321,7 @@ class GemeenteOplossingenConnector:
         response = self._request(path, params=params)
         content_type = getattr(response, "headers", {}).get("Content-Type")
         preview = _safe_body_preview(response)
-        context = {
+        context: _ResponseContext = {
             "url": sanitize_url(getattr(response, "url", self.base_url + path.lstrip("/"))),
             "status_code": response.status_code,
             "content_type": content_type,
@@ -312,7 +331,9 @@ class GemeenteOplossingenConnector:
         if not _is_json_content_type(content_type):
             is_html = _is_html_response(content_type, preview)
             raise GemeenteOplossingenError(
-                "Received HTML where JSON was expected" if is_html else "Unexpected response Content-Type",
+                "Received HTML where JSON was expected"
+                if is_html
+                else "Unexpected response Content-Type",
                 category="html_response" if is_html else "unexpected_content_type",
                 **context,
             )
@@ -712,8 +733,9 @@ class GemeenteOplossingenConnector:
 
     def fetch_meeting_item_documents(self, meeting_item_id: int | str) -> list[dict[str, Any]]:
         """Fetch all pages from /meetingitems/{meeting_item_id}/documents."""
-        return self._fetch_paged_result_list(f"meetingitems/{meeting_item_id}/documents", "documents")
-
+        return self._fetch_paged_result_list(
+            f"meetingitems/{meeting_item_id}/documents", "documents"
+        )
 
     def _fetch_counted_collection(
         self,
@@ -743,7 +765,11 @@ class GemeenteOplossingenConnector:
             while True:
                 if max_records is not None and len(records) >= max_records:
                     return records[:max_records]
-                limit = batch_size if max_records is None else min(batch_size, max_records - len(records))
+                limit = (
+                    batch_size
+                    if max_records is None
+                    else min(batch_size, max_records - len(records))
+                )
                 page = self._result_list(
                     self._get_json(path, params={**base_params, "limit": limit, "offset": offset}),
                     field_name,
@@ -760,7 +786,7 @@ class GemeenteOplossingenConnector:
         target_count = (
             min(declared_count, max_records) if max_records is not None else declared_count
         )
-        records: list[dict[str, Any]] = []
+        records = []
         offset = 0
         while offset < target_count:
             limit = min(batch_size, target_count - offset)

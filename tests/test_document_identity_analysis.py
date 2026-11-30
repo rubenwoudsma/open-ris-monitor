@@ -19,7 +19,10 @@ def test_analyze_document_identity_detects_unique_composite_keys() -> None:
     assert report["source_id"]["duplicate_count"] == 0
     assert report["source_object_id"]["duplicate_count"] == 0
     assert report["composite_source_key"]["duplicate_count"] == 0
-    assert report["recommended_identity_key"] == "municipality_id + source_system_id + source_id + source_object_id"
+    assert (
+        report["recommended_identity_key"]
+        == "municipality_id + source_system_id + source_id + source_object_id"
+    )
 
 
 def test_normalize_document_type_maps_known_source_values() -> None:
@@ -46,4 +49,7 @@ def test_analyze_document_types_reports_unknown_count() -> None:
     assert report["documents_total"] == 3
     assert report["unknown_document_type_count"] == 1
     assert report["unknown_document_type_percentage"] == 33.33
-    assert report["mapping"]["Document ter kennisname (Inkomend)"]["normalized_document_type"] == "notice"
+    assert (
+        report["mapping"]["Document ter kennisname (Inkomend)"]["normalized_document_type"]
+        == "notice"
+    )

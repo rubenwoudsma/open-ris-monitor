@@ -259,7 +259,12 @@ def _linked_document_count(
     meeting_documents: list[dict[str, Any]],
     meeting_item_documents: list[dict[str, Any]],
 ) -> int:
-    relation_groups = {"id": set(), "source_id": set(), "object_id": set(), "url": set()}
+    relation_groups: dict[str, set[str]] = {
+        "id": set(),
+        "source_id": set(),
+        "object_id": set(),
+        "url": set(),
+    }
     for relation in [*meeting_documents, *meeting_item_documents]:
         for key, values in _clean_identifier_groups(
             _relation_document_identifier_groups(relation)

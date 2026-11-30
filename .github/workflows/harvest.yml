@@ -7,6 +7,13 @@ on:
     paths:
       # Run checks on code, dependency or workflow changes.
       - "src/**/*.py"
+      - "tests/**/*.py"
+      - "pyproject.toml"
+      - ".github/workflows/harvest.yml"
+  pull_request:
+    paths:
+      - "src/**/*.py"
+      - "tests/**/*.py"
       - "pyproject.toml"
       - ".github/workflows/harvest.yml"
   schedule:
@@ -82,7 +89,7 @@ jobs:
   lint-and-format:
     name: Lint and format
     runs-on: ubuntu-latest
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -109,8 +116,8 @@ jobs:
   check-schemas:
     name: Check schemas
     runs-on: ubuntu-latest
-    # Run this check on pushes, but not on scheduled or dispatched runs.
-    if: github.event_name == 'push'
+    # Validate code changes before merging and after pushes to main.
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -408,7 +415,8 @@ jobs:
     name: Publish quality summary
     runs-on: ubuntu-latest
     needs: harvest
-    if: always()
+    # A push or PR has no harvest output; a failed harvest reports its own outcome.
+    if: needs.harvest.result == 'success'
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -428,7 +436,6 @@ jobs:
         with:
           name: public-export-${{ needs.harvest.outputs.municipality }}
           path: data/public
-        continue-on-error: true
 
       - name: Add quality report to job summary
         run: |

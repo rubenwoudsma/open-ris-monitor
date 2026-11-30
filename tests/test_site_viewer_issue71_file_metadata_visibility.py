@@ -41,5 +41,8 @@ def test_document_detail_omits_empty_file_metadata_rows() -> None:
     assert "const filename = getDocumentFilename(documentRecord)" in function
     assert 'if (filename) appendDefinition(meta, "Bestand", filename)' in function
     assert "const size = formatDocumentSize(documentRecord)" in function
-    assert 'if (size !== "Geen bestandsgrootte beschikbaar") appendDefinition(meta, "Grootte", size)' in function
+    assert (
+        'if (size !== "Geen bestandsgrootte beschikbaar") appendDefinition(meta, "Grootte", size)'
+        in function
+    )
     assert 'appendDefinition(meta, "Bestand", text(getDocumentFilename' not in function

@@ -59,9 +59,7 @@ def test_relation_harvest_uses_documented_meetings_endpoint_not_meetingsessions(
     assert result["meeting_sessions"] == []
     assert result["candidate_meeting_ids"] == ["10"]
     assert result["meetings"] == [{"id": 10, "description": "Raadsvergadering"}]
-    assert result["meeting_items"] == [
-        {"id": 100, "title": "Opening", "meeting_id": "10"}
-    ]
+    assert result["meeting_items"] == [{"id": 100, "title": "Opening", "meeting_id": "10"}]
     assert result["meeting_documents"] == [
         {"meeting_id": "10", "document": {"id": 1000, "fileName": "agenda.pdf"}}
     ]
@@ -118,7 +116,7 @@ class FakeSession:
     ) -> FakeResponse:
         self.calls.append((url, params))
         return FakeResponse(
-            {"result": {"totalCount": 917, "meetings": [{"id": 1}] }},
+            {"result": {"totalCount": 917, "meetings": [{"id": 1}]}},
             url=url,
         )
 
@@ -137,6 +135,7 @@ def test_gemeenteoplossingen_connector_fetches_documented_meetings_page() -> Non
             {"limit": 100, "offset": 300},
         )
     ]
+
 
 class LegacyOnlyRelationConnector:
     def __init__(self) -> None:

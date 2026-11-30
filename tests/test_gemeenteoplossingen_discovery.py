@@ -12,7 +12,9 @@ def test_classify_documents_response_shape() -> None:
 
 def test_summarize_payload_extracts_sample_keys() -> None:
     payload = {"result": {"totalCount": 1, "documents": [{"id": 1, "fileName": "x.pdf"}]}}
-    shape, top_level_keys, result_keys, sample_keys, sample_count = summarize_payload(payload, limit=3)
+    shape, top_level_keys, result_keys, sample_keys, sample_count = summarize_payload(
+        payload, limit=3
+    )
     assert shape == "object.result.object_with_list"
     assert "result" in top_level_keys
     assert "documents" in result_keys

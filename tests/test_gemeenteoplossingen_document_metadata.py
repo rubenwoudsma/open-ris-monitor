@@ -31,7 +31,9 @@ def test_gemeenteoplossingen_document_metadata_is_preserved_from_source_payload(
         municipality_slug="huizen",
         source_system_id="huizen-gemeenteoplossingen",
         retrieved_at=_retrieved_at(),
-        build_download_url=lambda source_id: f"https://ris.gemeenteraadhuizen.nl/api/v2/documents/{source_id}/download",
+        build_download_url=lambda source_id: (
+            f"https://ris.gemeenteraadhuizen.nl/api/v2/documents/{source_id}/download"
+        ),
     )
 
     assert document.id == "huizen-document-25892"
@@ -47,7 +49,10 @@ def test_gemeenteoplossingen_document_metadata_is_preserved_from_source_payload(
     assert document.publication_datetime is not None
     assert document.publication_datetime.isoformat() == "2026-05-19T10:15:30"
     assert document.publication_timezone == "Europe/Amsterdam"
-    assert str(document.download_url) == "https://ris.gemeenteraadhuizen.nl/api/v2/documents/25892/download"
+    assert (
+        str(document.download_url)
+        == "https://ris.gemeenteraadhuizen.nl/api/v2/documents/25892/download"
+    )
     assert document.raw["documentTypeLabel"] == "Overig"
     assert document.raw["fileName"] == "Verzoek commissiebehandeling.pdf"
     assert document.raw["fileSize"] == 62118
@@ -81,7 +86,9 @@ def test_gemeenteoplossingen_document_type_label_drives_human_label_not_technica
     assert document.file_size_bytes == 245760
 
 
-def test_normalize_documents_skips_records_without_source_identifier_but_keeps_metadata_for_valid_records() -> None:
+def test_normalize_documents_skips_records_without_source_identifier_but_keeps_metadata_for_valid_records() -> (
+    None
+):
     documents = normalize_documents(
         [
             {

@@ -25,12 +25,16 @@ def test_latest_document_merge_preserves_existing_dataset_records() -> None:
     assert merged[2]["title"] == "New"
 
 
-def test_dataset_totals_use_existing_relation_exports_when_relations_not_harvested(tmp_path: Path) -> None:
+def test_dataset_totals_use_existing_relation_exports_when_relations_not_harvested(
+    tmp_path: Path,
+) -> None:
     public_dir = tmp_path
     (public_dir / "meetings.jsonl").write_text('{"id":"m1"}\n{"id":"m2"}\n', encoding="utf-8")
     (public_dir / "meeting_items.jsonl").write_text('{"id":"a1"}\n', encoding="utf-8")
     (public_dir / "meeting_documents.jsonl").write_text('{"id":"r1"}\n', encoding="utf-8")
-    (public_dir / "meeting_item_documents.jsonl").write_text('{"id":"r2"}\n{"id":"r3"}\n', encoding="utf-8")
+    (public_dir / "meeting_item_documents.jsonl").write_text(
+        '{"id":"r2"}\n{"id":"r3"}\n', encoding="utf-8"
+    )
 
     totals = _dataset_totals(
         public_dir=public_dir,
@@ -52,16 +56,22 @@ def test_latest_mode_preserves_previous_full_backfill_timestamp() -> None:
         "generated_at": "2026-06-21T18:40:00+00:00",
     }
 
-    assert _latest_full_backfill_at(
-        mode="latest",
-        generated_at="2026-06-22T11:30:00+00:00",
-        previous_latest=previous_latest,
-    ) == "2026-06-21T18:40:00+00:00"
+    assert (
+        _latest_full_backfill_at(
+            mode="latest",
+            generated_at="2026-06-22T11:30:00+00:00",
+            previous_latest=previous_latest,
+        )
+        == "2026-06-21T18:40:00+00:00"
+    )
 
 
 def test_full_mode_sets_current_run_as_full_backfill_timestamp() -> None:
-    assert _latest_full_backfill_at(
-        mode="full",
-        generated_at="2026-06-22T11:30:00+00:00",
-        previous_latest={},
-    ) == "2026-06-22T11:30:00+00:00"
+    assert (
+        _latest_full_backfill_at(
+            mode="full",
+            generated_at="2026-06-22T11:30:00+00:00",
+            previous_latest={},
+        )
+        == "2026-06-22T11:30:00+00:00"
+    )

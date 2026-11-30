@@ -48,7 +48,7 @@ def test_write_jsonl_escapes_quotes_and_control_characters_in_generic_exports(tm
                 "id": "rel-1",
                 "meeting_id": "huizen-meeting-1",
                 "document_id": "huizen-document-1",
-                "label": "Bijlage \"A\"\nmet toelichting\u2028extra",
+                "label": 'Bijlage "A"\nmet toelichting\u2028extra',
             }
         ],
     )
@@ -56,4 +56,4 @@ def test_write_jsonl_escapes_quotes_and_control_characters_in_generic_exports(tm
     lines = path.read_text(encoding="utf-8").splitlines()
     assert len(lines) == 1
     parsed = json.loads(lines[0])
-    assert parsed["label"] == "Bijlage \"A\"\nmet toelichting\u2028extra"
+    assert parsed["label"] == 'Bijlage "A"\nmet toelichting\u2028extra'

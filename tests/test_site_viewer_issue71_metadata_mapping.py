@@ -42,5 +42,7 @@ def test_document_size_prefers_public_file_size_bytes() -> None:
 
     assert "documentRecord.file_size_bytes" in function
     assert "documentRecord.size_bytes" in function
-    assert function.index("documentRecord.file_size_bytes") < function.index("documentRecord.size_bytes")
+    assert function.index("documentRecord.file_size_bytes") < function.index(
+        "documentRecord.size_bytes"
+    )
     assert "fileSize" in function

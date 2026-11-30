@@ -64,7 +64,9 @@ def select_checksum_candidates(
         return []
 
     def sort_key(document: Document) -> tuple[str, str]:
-        publication = document.publication_datetime.isoformat() if document.publication_datetime else ""
+        publication = (
+            document.publication_datetime.isoformat() if document.publication_datetime else ""
+        )
         return (publication, document.source_id)
 
     return sorted(documents, key=sort_key, reverse=True)[:max_documents]
@@ -148,10 +150,10 @@ def merge_document_versions(
 ) -> list[Any]:
     """Merge existing and new versions, deduplicating by version id."""
     merged: dict[str, Any] = {}
-    for version in existing_versions:
-        version_id = str(version.get("id", ""))
+    for existing_version in existing_versions:
+        version_id = str(existing_version.get("id", ""))
         if version_id:
-            merged[version_id] = version
+            merged[version_id] = existing_version
     for version in new_versions:
         merged[version.id] = version
     return list(merged.values())

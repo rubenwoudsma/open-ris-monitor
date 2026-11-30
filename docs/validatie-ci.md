@@ -28,7 +28,16 @@ Main workflows:
 
 `validate.yml` is expected to run on pushes and pull requests. It installs the project, runs tests, runs Ruff and validates exports.
 
-`harvest.yml` runs scheduled and manual harvests. It generates public output, generates quality reports, validates the generated public data, uploads artifacts and commits `data/public/` only when configured to do so.
+`harvest.yml` checks formatting, linting, type hints and generated report schemas
+on code pushes and pull requests. The harvest itself runs only on a schedule or
+through **Run workflow**. It generates public output, generates quality reports,
+validates the generated public data, uploads artifacts and commits `data/public/`
+only when configured to do so.
+
+The separate quality summary runs only after a successful harvest and requires
+that run's public export artifact. A code-only check has no harvest artifact and
+skips the summary. Failed harvests report their outcome in the harvest job;
+checked-in reports must not be presented as output from a failed run.
 
 ## Local validation commands
 
@@ -38,10 +47,12 @@ Run tests:
 python -m pytest
 ```
 
-Run Ruff:
+Run formatting, lint and type checks with the development dependencies installed:
 
 ```bash
+ruff format --check .
 ruff check .
+mypy src
 ```
 
 Validate exports:

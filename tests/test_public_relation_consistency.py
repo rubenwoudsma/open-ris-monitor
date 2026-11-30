@@ -85,10 +85,14 @@ def test_public_relations_are_canonicalized_and_referentially_complete() -> None
         ],
     }
 
-    public_relations, summary = filter_relation_exports_for_documents(normalized_relations, documents)
+    public_relations, summary = filter_relation_exports_for_documents(
+        normalized_relations, documents
+    )
 
     assert [record["id"] for record in public_relations["meetings"]] == ["huizen-meeting-M1"]
-    assert [record["id"] for record in public_relations["meeting_items"]] == ["huizen-meeting-item-I1"]
+    assert [record["id"] for record in public_relations["meeting_items"]] == [
+        "huizen-meeting-item-I1"
+    ]
 
     meeting_document = public_relations["meeting_documents"][0]
     assert meeting_document["document_id"] == "huizen-document-canonical-1"
@@ -110,8 +114,14 @@ def test_public_relations_are_canonicalized_and_referentially_complete() -> None
     assert "dropped_meeting_document_relations" not in summary
     assert "dropped_meeting_item_document_relations" not in summary
 
-    assert _jsonl_roundtrip(public_relations["meeting_documents"]) == public_relations["meeting_documents"]
-    assert _jsonl_roundtrip(public_relations["meeting_item_documents"]) == public_relations["meeting_item_documents"]
+    assert (
+        _jsonl_roundtrip(public_relations["meeting_documents"])
+        == public_relations["meeting_documents"]
+    )
+    assert (
+        _jsonl_roundtrip(public_relations["meeting_item_documents"])
+        == public_relations["meeting_item_documents"]
+    )
 
 
 def test_public_relation_filter_tolerates_empty_or_missing_source_fields() -> None:
@@ -119,8 +129,12 @@ def test_public_relation_filter_tolerates_empty_or_missing_source_fields() -> No
         {
             "meetings": [{"id": "huizen-meeting-M1", "source_id": "M1"}],
             "meeting_items": [{"id": "huizen-meeting-item-I1", "meeting_id": "huizen-meeting-M1"}],
-            "meeting_documents": [{"id": "broken", "document_id": None, "meeting_id": "huizen-meeting-M1"}],
-            "meeting_item_documents": [{"id": "broken-item", "document": {}, "meeting_item_id": None}],
+            "meeting_documents": [
+                {"id": "broken", "document_id": None, "meeting_id": "huizen-meeting-M1"}
+            ],
+            "meeting_item_documents": [
+                {"id": "broken-item", "document": {}, "meeting_item_id": None}
+            ],
         },
         [{"id": "huizen-document-D1", "source_id": "D1"}],
     )
@@ -154,7 +168,9 @@ def test_documents_without_relations_remain_in_public_document_scope() -> None:
         "meeting_item_documents": [],
     }
 
-    public_relations, summary = filter_relation_exports_for_documents(normalized_relations, documents)
+    public_relations, summary = filter_relation_exports_for_documents(
+        normalized_relations, documents
+    )
 
     assert summary["documents_published"] == 2
     assert summary["documents_with_published_relations"] == 1
@@ -196,7 +212,9 @@ def test_broken_relations_are_dropped_without_dropping_documents_from_scope() ->
         "meeting_item_documents": [],
     }
 
-    public_relations, summary = filter_relation_exports_for_documents(normalized_relations, documents)
+    public_relations, summary = filter_relation_exports_for_documents(
+        normalized_relations, documents
+    )
 
     assert public_relations["meeting_documents"] == []
     assert summary["documents_published"] == 2

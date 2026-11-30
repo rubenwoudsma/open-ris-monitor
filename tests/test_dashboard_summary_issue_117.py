@@ -46,8 +46,14 @@ def test_dashboard_summary_counts_years_types_coverage_and_freshness(tmp_path: P
     _write_jsonl(public_dir / "document_versions.jsonl", [{"id": "version-1"}])
     _write_jsonl(public_dir / "meetings.jsonl", [{"id": "meeting-1", "date": "2026-01-15"}])
     _write_jsonl(public_dir / "meeting_items.jsonl", [{"id": "item-1", "meeting_id": "meeting-1"}])
-    _write_jsonl(public_dir / "meeting_documents.jsonl", [{"id": "rel-1", "meeting_id": "meeting-1", "document_id": "doc-1"}])
-    _write_jsonl(public_dir / "meeting_item_documents.jsonl", [{"id": "rel-2", "meeting_item_id": "item-1", "document_id": "doc-2"}])
+    _write_jsonl(
+        public_dir / "meeting_documents.jsonl",
+        [{"id": "rel-1", "meeting_id": "meeting-1", "document_id": "doc-1"}],
+    )
+    _write_jsonl(
+        public_dir / "meeting_item_documents.jsonl",
+        [{"id": "rel-2", "meeting_item_id": "item-1", "document_id": "doc-2"}],
+    )
     _write_jsonl(public_dir / "organization_groups.jsonl", [{"id": "group-1"}])
     _write_jsonl(public_dir / "organization_persons.jsonl", [{"id": "person-1"}])
     _write_jsonl(public_dir / "organization_roles.jsonl", [{"id": "role-1"}])
@@ -80,8 +86,12 @@ def test_dashboard_summary_counts_years_types_coverage_and_freshness(tmp_path: P
 def test_dashboard_summary_handles_missing_optional_exports(tmp_path: Path) -> None:
     public_dir = tmp_path / "data" / "public"
     public_dir.mkdir(parents=True)
-    (public_dir / "latest.json").write_text(json.dumps({"generated_at": "2026-06-01T00:00:00+00:00"}), encoding="utf-8")
-    _write_jsonl(public_dir / "documents.jsonl", [{"id": "doc-1", "publication_date": "2026-01-01"}])
+    (public_dir / "latest.json").write_text(
+        json.dumps({"generated_at": "2026-06-01T00:00:00+00:00"}), encoding="utf-8"
+    )
+    _write_jsonl(
+        public_dir / "documents.jsonl", [{"id": "doc-1", "publication_date": "2026-01-01"}]
+    )
 
     dashboard = build_dashboard_summary(public_dir, now=datetime(2026, 6, 20, tzinfo=timezone.utc))
 
@@ -94,9 +104,17 @@ def test_dashboard_summary_handles_missing_optional_exports(tmp_path: Path) -> N
 def test_write_dashboard_summary_and_generate_reports_update_latest(tmp_path: Path) -> None:
     public_dir = tmp_path / "data" / "public"
     public_dir.mkdir(parents=True)
-    (public_dir / "latest.json").write_text(json.dumps({"outputs": {}, "generated_at": "2026-06-01T00:00:00+00:00"}), encoding="utf-8")
-    _write_jsonl(public_dir / "documents.jsonl", [{"id": "doc-1", "publication_date": "2026-01-01", "document_type": "Motie"}])
-    _write_jsonl(public_dir / "harvest_runs.jsonl", [{"id": "run-1", "status": "success", "started_at": "2026-06-01T00:00:00+00:00"}])
+    (public_dir / "latest.json").write_text(
+        json.dumps({"outputs": {}, "generated_at": "2026-06-01T00:00:00+00:00"}), encoding="utf-8"
+    )
+    _write_jsonl(
+        public_dir / "documents.jsonl",
+        [{"id": "doc-1", "publication_date": "2026-01-01", "document_type": "Motie"}],
+    )
+    _write_jsonl(
+        public_dir / "harvest_runs.jsonl",
+        [{"id": "run-1", "status": "success", "started_at": "2026-06-01T00:00:00+00:00"}],
+    )
 
     dashboard = write_dashboard_summary(public_dir)
     result = generate_reports(public_dir)

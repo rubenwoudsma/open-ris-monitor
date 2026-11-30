@@ -56,7 +56,7 @@ def _replace_fields(record: Any, updates: dict[str, Any]) -> Any:
         updated = dict(record)
         updated.update(updates)
         return updated
-    if is_dataclass(record):
+    if is_dataclass(record) and not isinstance(record, type):
         allowed = {name for name in getattr(record, "__dataclass_fields__", {})}
         safe_updates = {key: value for key, value in updates.items() if key in allowed}
         if safe_updates:
@@ -90,11 +90,23 @@ def document_identifiers(document: Any) -> set[str]:
     if source_id is not None and isinstance(document_id, str) and "-document-" in document_id:
         prefix = document_id.rsplit("-document-", 1)[0]
         _add_identifier(result, f"{prefix}-document-{source_id}")
-    if source_object_id is not None and isinstance(document_id, str) and "-document-" in document_id:
+    if (
+        source_object_id is not None
+        and isinstance(document_id, str)
+        and "-document-" in document_id
+    ):
         prefix = document_id.rsplit("-document-", 1)[0]
         _add_identifier(result, f"{prefix}-document-{source_object_id}")
-    _add_identifier(result, _prefixed_identifier(source_id, municipality_slug=municipality_slug, entity="document"))
-    _add_identifier(result, _prefixed_identifier(source_object_id, municipality_slug=municipality_slug, entity="document"))
+    _add_identifier(
+        result,
+        _prefixed_identifier(source_id, municipality_slug=municipality_slug, entity="document"),
+    )
+    _add_identifier(
+        result,
+        _prefixed_identifier(
+            source_object_id, municipality_slug=municipality_slug, entity="document"
+        ),
+    )
     return result
 
 
@@ -123,11 +135,19 @@ def relation_document_identifiers(relation: Any) -> set[str]:
 
     _add_identifier(
         result,
-        _prefixed_identifier(_field(relation, "document_source_id"), municipality_slug=municipality_slug, entity="document"),
+        _prefixed_identifier(
+            _field(relation, "document_source_id"),
+            municipality_slug=municipality_slug,
+            entity="document",
+        ),
     )
     _add_identifier(
         result,
-        _prefixed_identifier(_field(relation, "document_object_id"), municipality_slug=municipality_slug, entity="document"),
+        _prefixed_identifier(
+            _field(relation, "document_object_id"),
+            municipality_slug=municipality_slug,
+            entity="document",
+        ),
     )
     return result
 
@@ -137,7 +157,12 @@ def _meeting_identifiers(meeting: Any) -> set[str]:
     municipality_slug = _record_municipality_slug(meeting)
     _add_identifier(result, _field(meeting, "id"))
     _add_identifier(result, _field(meeting, "source_id"))
-    _add_identifier(result, _prefixed_identifier(_field(meeting, "source_id"), municipality_slug=municipality_slug, entity="meeting"))
+    _add_identifier(
+        result,
+        _prefixed_identifier(
+            _field(meeting, "source_id"), municipality_slug=municipality_slug, entity="meeting"
+        ),
+    )
     return result
 
 
@@ -146,7 +171,14 @@ def _relation_meeting_identifiers(relation: Any) -> set[str]:
     municipality_slug = _record_municipality_slug(relation)
     _add_identifier(result, _field(relation, "meeting_id"))
     _add_identifier(result, _field(relation, "meeting_source_id"))
-    _add_identifier(result, _prefixed_identifier(_field(relation, "meeting_source_id"), municipality_slug=municipality_slug, entity="meeting"))
+    _add_identifier(
+        result,
+        _prefixed_identifier(
+            _field(relation, "meeting_source_id"),
+            municipality_slug=municipality_slug,
+            entity="meeting",
+        ),
+    )
     return result
 
 
@@ -155,7 +187,12 @@ def _meeting_item_identifiers(item: Any) -> set[str]:
     municipality_slug = _record_municipality_slug(item)
     _add_identifier(result, _field(item, "id"))
     _add_identifier(result, _field(item, "source_id"))
-    _add_identifier(result, _prefixed_identifier(_field(item, "source_id"), municipality_slug=municipality_slug, entity="meeting-item"))
+    _add_identifier(
+        result,
+        _prefixed_identifier(
+            _field(item, "source_id"), municipality_slug=municipality_slug, entity="meeting-item"
+        ),
+    )
     return result
 
 
@@ -166,7 +203,11 @@ def _relation_item_identifiers(relation: Any) -> set[str]:
     _add_identifier(result, _field(relation, "meeting_item_source_id"))
     _add_identifier(
         result,
-        _prefixed_identifier(_field(relation, "meeting_item_source_id"), municipality_slug=municipality_slug, entity="meeting-item"),
+        _prefixed_identifier(
+            _field(relation, "meeting_item_source_id"),
+            municipality_slug=municipality_slug,
+            entity="meeting-item",
+        ),
     )
     return result
 
@@ -368,7 +409,9 @@ def filter_relation_exports_for_documents(
         if (item_id := _field(relation, "meeting_item_id")) is not None
     }
 
-    meetings = [meeting for meeting in raw_meetings if str(_field(meeting, "id")) in used_meeting_ids]
+    meetings = [
+        meeting for meeting in raw_meetings if str(_field(meeting, "id")) in used_meeting_ids
+    ]
     meeting_items = [item for item in valid_items if str(_field(item, "id")) in used_item_ids]
 
     related_document_keys: set[str] = set()

@@ -18,9 +18,10 @@ class ExportableRecord:
 
 
 def test_to_public_dicts_accepts_model_records_and_dicts() -> None:
-    assert pipeline_run._to_public_dicts(
-        [ExportableRecord("model-1"), {"id": "dict-1"}]
-    ) == [{"id": "model-1"}, {"id": "dict-1"}]
+    assert pipeline_run._to_public_dicts([ExportableRecord("model-1"), {"id": "dict-1"}]) == [
+        {"id": "model-1"},
+        {"id": "dict-1"},
+    ]
 
 
 def test_to_public_dicts_rejects_unknown_record_type() -> None:
@@ -45,9 +46,7 @@ def test_write_public_relation_exports_writes_expected_jsonl_files(
             "meetings": [ExportableRecord("huizen-meeting-19")],
             "meeting_items": [ExportableRecord("huizen-meeting-item-142")],
             "meeting_documents": [ExportableRecord("huizen-meeting-19-document-3127")],
-            "meeting_item_documents": [
-                ExportableRecord("huizen-meeting-item-142-document-158")
-            ],
+            "meeting_item_documents": [ExportableRecord("huizen-meeting-item-142-document-158")],
         },
     )
 
@@ -61,9 +60,7 @@ def test_write_public_relation_exports_writes_expected_jsonl_files(
         "meetings.jsonl": [{"id": "huizen-meeting-19"}],
         "meeting_items.jsonl": [{"id": "huizen-meeting-item-142"}],
         "meeting_documents.jsonl": [{"id": "huizen-meeting-19-document-3127"}],
-        "meeting_item_documents.jsonl": [
-            {"id": "huizen-meeting-item-142-document-158"}
-        ],
+        "meeting_item_documents.jsonl": [{"id": "huizen-meeting-item-142-document-158"}],
     }
 
 

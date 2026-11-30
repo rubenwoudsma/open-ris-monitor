@@ -33,7 +33,11 @@ class FakeRelationConnector:
 
     def fetch_latest_meeting_sessions(self, limit: int) -> list[dict[str, Any]]:
         self.calls.append(("latest_sessions", {"limit": limit}))
-        all_sessions = [session for offset in sorted(self.session_pages) for session in self.session_pages[offset]]
+        all_sessions = [
+            session
+            for offset in sorted(self.session_pages)
+            for session in self.session_pages[offset]
+        ]
         return all_sessions[-limit:]
 
     def fetch_meeting(self, meeting_id: int | str) -> dict[str, Any] | None:

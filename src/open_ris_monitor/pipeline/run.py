@@ -166,10 +166,9 @@ def _latest_full_backfill_at(
     previous_full_backfill = previous_latest.get("last_full_backfill_at")
     if isinstance(previous_full_backfill, str) and previous_full_backfill:
         return previous_full_backfill
-    if previous_latest.get("mode") == "full" and isinstance(
-        previous_latest.get("generated_at"), str
-    ):
-        return previous_latest["generated_at"]
+    previous_generated_at = previous_latest.get("generated_at")
+    if previous_latest.get("mode") == "full" and isinstance(previous_generated_at, str):
+        return previous_generated_at
     return None
 
 

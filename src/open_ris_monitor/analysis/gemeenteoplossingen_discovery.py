@@ -47,7 +47,9 @@ class EndpointProbe:
     sample_count: int | None
 
 
-def load_config(municipality: str, config_dir: Path = Path("config/municipalities")) -> dict[str, Any]:
+def load_config(
+    municipality: str, config_dir: Path = Path("config/municipalities")
+) -> dict[str, Any]:
     config_path = config_dir / f"{municipality}.yml"
     if not config_path.exists():
         raise FileNotFoundError(f"Municipality config not found: {config_path}")
@@ -116,7 +118,9 @@ def _list_from_payload(payload: Any) -> list[Any]:
     return []
 
 
-def summarize_payload(payload: Any, limit: int) -> tuple[str, list[str], list[str], list[str], int | None]:
+def summarize_payload(
+    payload: Any, limit: int
+) -> tuple[str, list[str], list[str], list[str], int | None]:
     response_shape = classify_response_shape(payload)
     top_level_keys = list(payload.keys()) if isinstance(payload, dict) else []
     result = payload.get("result") if isinstance(payload, dict) else None
@@ -131,7 +135,9 @@ def summarize_payload(payload: Any, limit: int) -> tuple[str, list[str], list[st
     return response_shape, top_level_keys, result_keys, sample_keys, sample_count
 
 
-def probe_endpoint(base_url: str, endpoint: str, *, limit: int = 3, timeout_seconds: int = 30) -> EndpointProbe:
+def probe_endpoint(
+    base_url: str, endpoint: str, *, limit: int = 3, timeout_seconds: int = 30
+) -> EndpointProbe:
     url = base_url.rstrip("/") + "/" + endpoint.lstrip("/")
     params = {"limit": limit, "offset": 0}
     try:
@@ -151,7 +157,9 @@ def probe_endpoint(base_url: str, endpoint: str, *, limit: int = 3, timeout_seco
                 sample_count=None,
             )
         payload = response.json()
-        response_shape, top_level_keys, result_keys, sample_keys, sample_count = summarize_payload(payload, limit)
+        response_shape, top_level_keys, result_keys, sample_keys, sample_count = summarize_payload(
+            payload, limit
+        )
         return EndpointProbe(
             endpoint=endpoint,
             url=response.url,
@@ -244,7 +252,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Discover GemeenteOplossingen RIS API endpoints")
     parser.add_argument("--municipality", default="huizen")
     parser.add_argument("--limit", type=int, default=3)
-    parser.add_argument("--endpoints", default="", help="Comma-separated endpoint candidates. Leave empty for defaults.")
+    parser.add_argument(
+        "--endpoints",
+        default="",
+        help="Comma-separated endpoint candidates. Leave empty for defaults.",
+    )
     parser.add_argument(
         "--output",
         default="data/public/quality/gemeenteoplossingen_endpoint_discovery.json",

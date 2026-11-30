@@ -24,10 +24,16 @@ def test_quality_report_exposes_relation_and_metadata_diagnostics(tmp_path: Path
             {"id": "doc-2", "normalized_document_type": "unknown"},
         ],
     )
-    _write_jsonl(public_dir / "harvest_runs.jsonl", [{"id": "run-1", "status": "success", "documents_seen": 2}])
+    _write_jsonl(
+        public_dir / "harvest_runs.jsonl",
+        [{"id": "run-1", "status": "success", "documents_seen": 2}],
+    )
     _write_jsonl(public_dir / "meetings.jsonl", [{"id": "meeting-1"}])
     _write_jsonl(public_dir / "meeting_items.jsonl", [{"id": "item-1", "meeting_id": "meeting-1"}])
-    _write_jsonl(public_dir / "meeting_documents.jsonl", [{"meeting_id": "meeting-1", "document_id": "doc-1"}])
+    _write_jsonl(
+        public_dir / "meeting_documents.jsonl",
+        [{"meeting_id": "meeting-1", "document_id": "doc-1"}],
+    )
     _write_jsonl(
         public_dir / "meeting_item_documents.jsonl",
         [{"meeting_item_id": "item-1", "document_id": "doc-1"}],

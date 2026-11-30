@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from datetime import date
 from html import unescape
 import re
@@ -61,7 +62,7 @@ def _as_bool_or_none(value: Any) -> bool | None:
     return bool(value)
 
 
-def _stable_unique(records: Iterable[T], key_fn: callable) -> list[T]:
+def _stable_unique(records: Iterable[T], key_fn: Callable[[T], object]) -> list[T]:
     seen: set[str] = set()
     result: list[T] = []
     for record in records:
@@ -180,8 +181,10 @@ def normalize_position(
     source_id = _as_text(raw.get("id") or raw.get("source_id"))
     if not source_id:
         return None
-    person = raw.get("person") if isinstance(raw.get("person"), dict) else {}
-    role = raw.get("role") if isinstance(raw.get("role"), dict) else {}
+    person_value = raw.get("person")
+    person = person_value if isinstance(person_value, dict) else {}
+    role_value = raw.get("role")
+    role = role_value if isinstance(role_value, dict) else {}
     person_source_id = _as_text(raw.get("personId") or raw.get("person_id") or person.get("id"))
     role_source_id = _as_text(raw.get("roleId") or raw.get("role_id") or role.get("id"))
     role_name = _strip_html(role.get("name") or raw.get("role_name"))
@@ -195,7 +198,9 @@ def normalize_position(
         source_system_id=source_system_id,
         person_id=f"{municipality_slug}-person-{person_source_id}" if person_source_id else None,
         person_source_id=person_source_id,
-        person_display_name=_display_name(person) if person else _strip_html(raw.get("person_display_name")),
+        person_display_name=_display_name(person)
+        if person
+        else _strip_html(raw.get("person_display_name")),
         role_id=f"{municipality_slug}-role-{role_source_id}" if role_source_id else None,
         role_source_id=role_source_id,
         role_name=role_name,
@@ -241,44 +246,74 @@ def normalize_organization_harvest(
 ) -> dict[str, list[Any]]:
     groups = _stable_unique(
         [
-            record
+            group_record
             for raw in organization_harvest.get("groups", [])
-            if (record := normalize_group(raw, municipality_slug=municipality_slug, source_system_id=source_system_id)) is not None
+            if (
+                group_record := normalize_group(
+                    raw, municipality_slug=municipality_slug, source_system_id=source_system_id
+                )
+            )
+            is not None
         ],
         lambda record: record.id,
     )
     persons = _stable_unique(
         [
-            record
+            person_record
             for raw in organization_harvest.get("persons", [])
-            if (record := normalize_person(raw, municipality_slug=municipality_slug, source_system_id=source_system_id)) is not None
+            if (
+                person_record := normalize_person(
+                    raw, municipality_slug=municipality_slug, source_system_id=source_system_id
+                )
+            )
+            is not None
         ],
         lambda record: record.id,
     )
     roles = _stable_unique(
         [
-            record
+            role_record
             for raw in organization_harvest.get("roles", [])
-            if (record := normalize_role(raw, municipality_slug=municipality_slug, source_system_id=source_system_id)) is not None
+            if (
+                role_record := normalize_role(
+                    raw, municipality_slug=municipality_slug, source_system_id=source_system_id
+                )
+            )
+            is not None
         ],
         lambda record: record.id,
     )
     positions = _stable_unique(
         [
-            record
+            position_record
             for raw in organization_harvest.get("positions", [])
-            if (record := normalize_position(raw, municipality_slug=municipality_slug, source_system_id=source_system_id)) is not None
+            if (
+                position_record := normalize_position(
+                    raw, municipality_slug=municipality_slug, source_system_id=source_system_id
+                )
+            )
+            is not None
         ],
         lambda record: record.id,
     )
     groups_by_source_id = {group.source_id: group for group in groups}
     memberships = _stable_unique(
         [
-            record
-            for group_source_id, raw_members in organization_harvest.get("group_memberships", {}).items()
+            membership_record
+            for group_source_id, raw_members in organization_harvest.get(
+                "group_memberships", {}
+            ).items()
             for raw in raw_members
             if (group := groups_by_source_id.get(str(group_source_id))) is not None
-            if (record := normalize_group_membership(raw, group=group, municipality_slug=municipality_slug, source_system_id=source_system_id)) is not None
+            if (
+                membership_record := normalize_group_membership(
+                    raw,
+                    group=group,
+                    municipality_slug=municipality_slug,
+                    source_system_id=source_system_id,
+                )
+            )
+            is not None
         ],
         lambda record: record.id,
     )

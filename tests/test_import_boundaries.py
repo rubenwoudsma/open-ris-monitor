@@ -62,11 +62,10 @@ def test_model_sources_only_depend_on_other_model_modules() -> None:
         (
             ("models",),
             """
+            import pkgutil
             from open_ris_monitor import models
-            import open_ris_monitor.models.document_version
-            import open_ris_monitor.models.harvest_run
-            import open_ris_monitor.models.organization
-            import open_ris_monitor.models.reports
+            for module in pkgutil.walk_packages(models.__path__, models.__name__ + '.'):
+                importlib.import_module(module.name)
             """,
         ),
         (

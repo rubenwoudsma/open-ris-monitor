@@ -13,12 +13,19 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     result = write_quality_report(Path(args.public_dir))
-    print(json.dumps({
-        "documents_total": result["counts"]["documents"],
-        "quality_output": "quality/summary.json",
-        "issues_output": "quality/issues.jsonl",
-        "latest_run_status": result["harvest"]["latest_run_status"],
-    }, ensure_ascii=False, indent=2, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "documents_total": result["counts"]["documents"],
+                "quality_output": "quality/summary.json",
+                "issues_output": "quality/issues.jsonl",
+                "latest_run_status": result["harvest"]["latest_run_status"],
+            },
+            ensure_ascii=False,
+            indent=2,
+            sort_keys=True,
+        )
+    )
     return 0
 
 

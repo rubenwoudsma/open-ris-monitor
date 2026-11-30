@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from html import unescape
 from typing import Any, Iterable, TypeVar
 
@@ -54,7 +55,7 @@ def _strip_html(value: Any) -> str | None:
     return text or None
 
 
-def _stable_unique(records: Iterable[T], key_fn: callable) -> list[T]:
+def _stable_unique(records: Iterable[T], key_fn: Callable[[T], object]) -> list[T]:
     seen = set()
     result = []
     for r in records:
