@@ -107,6 +107,7 @@ def test_imports_respect_layer_boundaries(allowed: tuple[str, ...], imports: str
         "analysis.generate_public_reports",
         "exporters.generate_schemas",
         "ci.publish_summary",
+        "ci.sync_issues",
     ],
 )
 def test_workflow_entry_points_start_without_network_access(module: str) -> None:

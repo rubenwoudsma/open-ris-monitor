@@ -1,0 +1,310 @@
+schema_version: 1
+repository: rubenwoudsma/open-ris-monitor
+
+labels:
+  - name: "phase:1-stabilization"
+    color: "d73a4a"
+    description: "Milestone 1: Live P0 fixes, CI build parity, and harvest health"
+  - name: "phase:2-data-lineage"
+    color: "0969da"
+    description: "Milestone 2: Historical relation backfill, contracts, and data governance"
+  - name: "phase:3-civic-ux"
+    color: "1a7f37"
+    description: "Milestone 3: Citizen overview, multi-word search, dossiers, and lineage UI"
+  - name: "phase:4-parties-scaling"
+    color: "8250df"
+    description: "Milestone 4: Party/member attribution and static performance scaling"
+  - name: "priority:p0"
+    color: "b60205"
+    description: "Critical live bug, broken contract, or operational harvest blocker"
+  - name: "priority:p1"
+    color: "fbca04"
+    description: "High-impact data completeness, governance, or UX improvement"
+  - name: "priority:p2"
+    color: "0e8a16"
+    description: "Planned enhancement or static scalability optimization"
+  - name: "area:pipeline"
+    color: "1d76db"
+    description: "Harvesting, connectors, normalizers, and safety guards"
+  - name: "area:viewer"
+    color: "5319e7"
+    description: "Static TypeScript/HTML/CSS frontend under site/"
+  - name: "area:contracts"
+    color: "006b75"
+    description: "Public JSONL/JSON schemas, export validation, and quality reports"
+  - name: "area:operations"
+    color: "e99695"
+    description: "GitHub Actions workflows, diagnostics, and repository governance"
+
+milestones:
+  - id: M1
+    title: "M1: Stabilization & Operational Health"
+    description: "Fix live viewer bundle/fetch/freshness bugs, enforce TypeScript CI parity, complete MIT licensing, and verify upstream Huizen harvest health."
+  - id: M2
+    title: "M2: Full Historical Lineage & Contract Integrity"
+    description: "Unlock 2018-2025 meeting-document correlation via chunked backfills, decouple organisation refreshes from shrink deadlocks, eliminate orphan relations, and enforce strict JSON Schemas."
+  - id: M3
+    title: "M3: Civic Overview, Search & Dossier Lineage"
+    description: "Separate citizen-first Overzicht from Datakwaliteit, default to Raad + Commissies, add multi-word unified search + URL state, and surface bidirectional Dossier & Commissie->Raad Lineage timelines."
+  - id: M4
+    title: "M4: Party Attribution & Static Scaling"
+    description: "Link parties and council members to motions, amendments, and questions with honest provenance badges, and optimize browser caching & progressive loading."
+
+issues:
+  - key: ORM-01
+    title: "[ORM-01] Fix dashboard finding-table fetch paths, bound unlinked_documents.json, and rebuild viewer bundle"
+    milestone: M1
+    status: completed_in_phase_1
+    labels: ["phase:1-stabilization", "priority:p0", "area:viewer", "area:contracts"]
+    summary: >
+      Fix the two empty findings tables on the Dashboard view by aligning relative fetch paths with DATA_BASE
+      (../data/public/quality/...), bounding and sorting unlinked_documents.json newest-first, generating the
+      missing report files, and recompiling site/assets/build/main.js.
+    evidence:
+      - "site/src/main.ts fetched 'data/public/quality/...' without '../', causing 404s from /site/index.html."
+      - "site/assets/build/main.js was out of sync with site/src/main.ts and lacked renderFindingTables()."
+      - "Unbounded unlinked_documents.json serialized all 15,422 historical findings (~4 MB) in ascending 2018 order."
+    acceptance_criteria:
+      - "renderFindingTables() uses DATA_BASE ('../data/public') and renders graceful empty states."
+      - "analyze_unlinked_documents() sorts findings newest-first and supports max_findings=200 while keeping full summary counts."
+      - "quality/unlinked_documents.json and quality/meetings_without_documents.json are generated and validated."
+      - "site/assets/build/main.js is recompiled and matches site/src/main.ts."
+
+  - key: ORM-02
+    title: "[ORM-02] Compute dataset freshness dynamically in the browser and surface staleness notices"
+    milestone: M1
+    status: completed_in_phase_1
+    labels: ["phase:1-stabilization", "priority:p0", "area:viewer"]
+    summary: >
+      Prevent stale static datasets from displaying 'Vers, 0 dagen oud' indefinitely during fail-closed harvest stalls
+      by calculating age_days and freshness status dynamically in the browser against latest.generated_at.
+    evidence:
+      - "quality/dashboard.json computes age_days=0 at pipeline write time; fail-closed outages leave dashboard.json untouched."
+      - "site/src/main.ts rendered dashboard.freshness verbatim instead of comparing latest.generated_at to Date.now()."
+    acceptance_criteria:
+      - "Viewer computes live age_days and fresh/aging/stale status from latest.generated_at at page load."
+      - "A visible notice is shown in #data-quality-notice when dataset freshness is aging (>2 days) or stale (>14 days)."
+
+  - key: ORM-03
+    title: "[ORM-03] Enforce TypeScript compilation parity in CI and remove dead legacy JS scripts"
+    milestone: M1
+    status: completed_in_phase_1
+    labels: ["phase:1-stabilization", "priority:p0", "area:operations", "area:viewer"]
+    summary: >
+      Prevent uncompiled TypeScript changes in site/src/ from diverging from committed site/assets/build/ artifacts,
+      and remove unused pre-TypeScript scripts (site/assets/app.js and site/assets/agenda-browser.js).
+    evidence:
+      - ".github/workflows/publish.yml checked legacy site/assets/app.js instead of site/assets/build/main.js."
+      - "Neither validate.yml nor publish.yml ran tsc or checked git diff on site/assets/build/."
+    acceptance_criteria:
+      - "validate.yml and publish.yml run TypeScript compilation and fail if site/assets/build/ has uncommitted diffs."
+      - "Unused legacy files site/assets/app.js and site/assets/agenda-browser.js are deleted."
+
+  - key: ORM-04
+    title: "[ORM-04] Repair discover-ris-api.yml workflow and complete MIT LICENSE text"
+    milestone: M1
+    status: completed_in_phase_1
+    labels: ["phase:1-stabilization", "priority:p1", "area:operations"]
+    summary: >
+      Restore .github/workflows/discover-ris-api.yml to run gemeenteoplossingen_discovery with valid CLI arguments,
+      and replace the placeholder LICENSE text with the complete MIT License.
+    evidence:
+      - "discover-ris-api.yml duplicated 'name: Discover RIS Relations' and passed invalid '--output' to relation discovery."
+      - "LICENSE contained a placeholder note instructing replacement before publication."
+    acceptance_criteria:
+      - "discover-ris-api.yml is named 'Discover RIS API' and invokes open_ris_monitor.analysis.gemeenteoplossingen_discovery."
+      - "LICENSE contains the complete standard MIT License text and README.md reflects this."
+
+  - key: ORM-05
+    title: "[ORM-05] Diagnose and restore scheduled Huizen harvest stalled since November 18, 2026"
+    milestone: M1
+    status: open
+    labels: ["phase:1-stabilization", "priority:p0", "area:operations", "area:pipeline"]
+    summary: >
+      Investigate why data/public/latest.json has remained at 2026-11-18T12:06:19Z, run bounded preflight and incident
+      probes against ris.gemeenteraadhuizen.nl, and restore daily scheduled public refreshes.
+    evidence:
+      - "data/public/latest.json and harvest_runs.jsonl show the last committed public harvest ran on 2026-11-18."
+      - "Fail-closed staging preserved the Nov 18 dataset; GitHub Actions logs and api-preflight artifacts need inspection."
+    acceptance_criteria:
+      - "Run Harvest workflow manually with profile=quick and commit_public=false to inspect preflight/probe artifacts."
+      - "Classify root cause (upstream WAF/403/404, runner timeout, or workflow failure) using incident probe guidelines."
+      - "Restore green daily public runs or document upstream block if vendor intervention is required."
+
+  - key: ORM-06
+    title: "[ORM-06] Implement windowed historical meeting backfill (2018-2025) and date-bounded daily relation window"
+    milestone: M2
+    status: open
+    labels: ["phase:2-data-lineage", "priority:p0", "area:pipeline"]
+    summary: >
+      Unlock full 2018-2026 meeting-to-document correlation (lifting overall coverage from 12.7% toward ~90%+) by
+      adding date-windowed / offset-chunked relation backfills merged incrementally into data/public/, and bounding
+      daily public runs to a recent/upcoming date window (-60d to +60d) without truncating agenda items.
+    evidence:
+      - "2026 document linkage is already 91.3% (96%-100% for council documents), proving the API exposes historical links."
+      - "2025 drops to 19.7% because meeting_item_limit=1000 cuts off after 21 of 131 meetings (leaving 189 of 320 meetings without items)."
+      - "2018-2024 is 0.0%-0.6% because meeting_scan_limit=250 never visits meetings 251..911+."
+      - "Monolithic full backfill fires ~14,000 sequential requests in one job, risking timeouts and WAF rate limits."
+    acceptance_criteria:
+      - "Support --meeting-date-from / --meeting-date-to (and/or --meeting-offset) on relation harvesting and workflow_dispatch."
+      - "Allow chunked backfill runs (e.g. per year 2018..2025) to merge incrementally into meetings.jsonl, meeting_items.jsonl, meeting_documents.jsonl, and meeting_item_documents.jsonl."
+      - "Configure daily public profile to scan meetings within [-60 days, +60 days] with meeting_item_limit=None so active meetings never lose agenda items."
+      - "Execute chunked historical backfills for Huizen and verify 2018-2025 coverage reaches parity with 2026."
+
+  - key: ORM-07
+    title: "[ORM-07] Decouple monthly organisation refresh from full backfill and add smart retraction handling"
+    milestone: M2
+    status: open
+    labels: ["phase:2-data-lineage", "priority:p1", "area:pipeline", "area:operations"]
+    summary: >
+      Prevent scheduled organisation refreshes and monthly maintenance runs from deadlocking when the municipal griffie
+      deletes or replaces a small number of draft or anonymized documents upstream.
+    evidence:
+      - "last_full_backfill_at in latest.json has been stuck at 2026-06-24 because scheduled backfills force allow_output_shrink=false."
+      - "Any single deleted draft or replaced '(Geanonimiseerd)' PDF causes guard_against_output_shrink() to abort the entire run."
+      - "Organisation exports (organization_*.jsonl) only run in the backfill profile, starving council membership updates."
+    acceptance_criteria:
+      - "Add a dedicated lightweight 'organization' harvest profile or flag in scheduled workflows that refreshes organization_*.jsonl incrementally without requiring a full 17,655-document replacement."
+      - "Distinguish catastrophic upstream shrink (outage/truncation) from bounded upstream retractions, or record retracted IDs explicitly with audit logging."
+      - "Document privacy/AVG retraction recovery procedure in docs/harvesting.md."
+
+  - key: ORM-08
+    title: "[ORM-08] Reconcile relation-discovered orphan documents and enforce is_confidential filtering"
+    milestone: M2
+    status: open
+    labels: ["phase:2-data-lineage", "priority:p1", "area:pipeline", "area:contracts"]
+    summary: >
+      Eliminate orphan_meeting_item_document_relations by reconciling documents returned on relation endpoints with
+      documents.jsonl (and wiring public_relations.py), and strictly exclude confidential records across all normalizers.
+    evidence:
+      - "quality/summary.json reports 7 orphan_meeting_item_document_relations (referencing docs 26186, 26765, 26742, 27214)."
+      - "open_ris_monitor/pipeline/public_relations.py exists with tests but is never invoked in pipeline/run.py."
+      - "normalize_documents(), normalize_meetings(), and normalize_meeting_items() do not filter out is_confidential=True records."
+    acceptance_criteria:
+      - "Filter out records where confidential / is_confidential is truthy in document, meeting, and meeting-item normalizers (with unit tests)."
+      - "Upsert non-confidential document metadata discovered via /meetings/{id}/documents and /meetingitems/{id}/documents or canonicalize/filter via filter_relation_exports_for_documents()."
+      - "Populate relations_publication_summary in latest.json and verify orphan relation count drops to 0."
+
+  - key: ORM-09
+    title: "[ORM-09] Align JSON Schemas with canonical exports and fail validate_exports.py on contract violations"
+    milestone: M2
+    status: open
+    labels: ["phase:2-data-lineage", "priority:p1", "area:contracts"]
+    summary: >
+      Resolve schema drift across meetings.jsonl, meeting_items.jsonl, meeting_documents.jsonl, and
+      meeting_item_documents.jsonl, populate Meeting.title and absolute Meeting.url, and enforce strict schema failure in CI.
+    evidence:
+      - "All 320 rows in meetings.jsonl have title=null and relative url='/Vergaderingen/...', failing meeting.schema.json."
+      - "All rows in meeting_item_documents.jsonl have source_id=null and target_id=null, failing relation.schema.json."
+      - "validate_exports.py logs 'Waarschuwing [Contract Afwijking]' and returns True even when thousands of schema errors occur."
+    acceptance_criteria:
+      - "Populate Meeting.title (from cleaned description or dmu_name + date), resolve Meeting.url against municipality ris_url, and populate Relation.source_id and target_id."
+      - "Align schemas/meeting.schema.json, agenda_item.schema.json, and relation.schema.json with canonical v1.x public fields."
+      - "Change validate_exports.py to return False (non-zero exit code) on any JSON Schema validation error."
+
+  - key: ORM-10
+    title: "[ORM-10] Fix role/group categories, separate DMU vs Group IDs, and add 'Overig' document-type fallbacks"
+    milestone: M2
+    status: open
+    labels: ["phase:2-data-lineage", "priority:p1", "area:pipeline", "area:viewer"]
+    summary: >
+      Improve domain normalization accuracy for council roles, organisational bodies, decision-making units (/dmus),
+      and generic 'Overig' document labels.
+    evidence:
+      - "normalizers/organization.py matches 'raads' in name, misclassifying civil-servant 'Raadsadviseur' as elected 'raadslid', while leaving 'Voorzitter van de gemeenteraad' as null."
+      - "site/src/main.ts checks group.type === 'orgaan', leaving the 'Organen' filter empty because Huizen uses 'Bestuur & Organisatie'."
+      - "Meeting.dmu_id=22 (Commissie ABM) collides numerically with OrganizationGroup.source_id=22 (Commissie Fysiek Domein)."
+      - "2,191 documents have source type 'Overig', including clear 'Besluitenlijst', 'Conformbesluiten', and 'Ingekomen stukken' titles."
+    acceptance_criteria:
+      - "Classify 'Raadsadviseur' under 'griffie' and 'Voorzitter / Vicevoorzitter van de gemeenteraad' under 'burgemeester' / council-chair category."
+      - "Map 'Bestuur & Organisatie' to 'orgaan' so Gemeenteraad, Presidium, and Griffie appear under Organen."
+      - "Classify Meeting.body_kind ('raad', 'commissie', 'college', 'overig') from DMU metadata and never join dmu_id directly to group.source_id."
+      - "Add conservative title/filename fallback classification in document_types.py ONLY when source document_type is missing or 'Overig'."
+
+  - key: ORM-11
+    title: "[ORM-11] Introduce citizen-first Overzicht landing page, dedicated Datakwaliteit tab, and Raad/College scope toggle"
+    milestone: M3
+    status: open
+    labels: ["phase:3-civic-ux", "priority:p1", "area:viewer"]
+    summary: >
+      Make the default landing page a clear civic overview of what the city council is doing (upcoming/recent council
+      and committee meetings, recent proposals, motions/amendments, and council questions), move dataset health charts
+      and findings to a dedicated Datakwaliteit tab, and default views to Raad + Commissies.
+    evidence:
+      - "Landing on #dashboard currently shows technical pipeline metrics rather than council decisions, agendas, and proposals."
+      - "In 2026, 58% of harvested meetings (63 of 108) are B&W 'Collegevergadering' and 'Conformbesluiten openbaar', burying Raadsvergaderingen."
+    acceptance_criteria:
+      - "Add #overzicht as default landing view with global search bar, upcoming/recent Raad + Commissie meetings, and latest Raadsvoorstellen, Moties/Amendementen, and Raadsvragen."
+      - "Move dataset coverage charts, size buckets, and quality finding tables to #datakwaliteit."
+      - "Default Overzicht and Vergaderingen to Raad + Commissies with a clear 1-click toggle to include College / Conformbesluiten."
+
+  - key: ORM-12
+    title: "[ORM-12] Add tokenized multi-word unified search, Year & Orgaan filters, and shareable URL state (#89)"
+    milestone: M3
+    status: open
+    labels: ["phase:3-civic-ux", "priority:p1", "area:viewer"]
+    summary: >
+      Replace contiguous substring matching with multi-word tokenized search (with diacritic normalization) across
+      documents, meetings, agenda items, and organisation actors, add Year and Orgaan/Commissie filters, and sync state to the URL.
+    evidence:
+      - "searchBlob.includes(query) fails on multi-word queries like 'begroting 2026' or 'motie sgp parkeren'."
+      - "Users cannot filter Documenten or Vergaderingen by Year or specific Commission (dmu_name)."
+      - "URL hash routing only supports #documents/{id}, preventing sharing links to meetings, filters, or search queries."
+    acceptance_criteria:
+      - "Tokenize queries on whitespace with diacritic folding so all query terms match in any order."
+      - "Surface cross-entity search results (matching Documents, Meetings/Agenda Items, and Fracties/Raadsleden)."
+      - "Add Year filter to Documenten & Vergaderingen and Orgaan/Commissie (dmu_name) filter to Vergaderingen."
+      - "Sync view, selected document/meeting ID, query, and active filters to URL hash/parameters without adding a router dependency (updating test_site_viewer_static.py accordingly)."
+
+  - key: ORM-13
+    title: "[ORM-13] Build bidirectional Agendapunt Dossier view and cross-meeting Commissie -> Raad Lineage timeline"
+    milestone: M3
+    status: open
+    labels: ["phase:3-civic-ux", "priority:p1", "area:viewer"]
+    summary: >
+      Turn Agenda Items into true Dossier hubs: enable clicking from Document Detail to Meetings, sort agenda items
+      properly, display sibling dossier documents on the same agenda item, and visualize cross-meeting lineage chains.
+    evidence:
+      - "Document Detail renders static cards for linked meetings/agenda items with no click handler to open the meeting."
+      - "createAgendaItemsTable() renders items in raw JSONL order (e.g. 5, 4, 8, 3, 10, 7, 2, 1) instead of sort_order and treats is_heading=true as empty items."
+      - "416+ documents already link across both a Commissie agenda item and a Raadsvergadering agenda item (e.g. De Wolfskamer, Erfgooiers College), enabling exact API-grounded lineage."
+    acceptance_criteria:
+      - "Make linked Meeting and Agenda Item cards in Document Detail clickable, navigating directly to the Meeting & highlighted Agenda Item, plus external link to official Huizen RIS URL."
+      - "Sort agenda items by sort_order (with number fallback) and style is_heading=true rows as section headers."
+      - "Show 'Dossier bij dit agendapunt' inside Document Detail (listing sibling Voorstel, Bijlagen, Moties, Amendementen, Besluit on the same meeting_item_id)."
+      - "Render a chronological 'Behandelhistorie (Lineage)' timeline whenever a document or dossier spans multiple meetings (e.g. College -> Commissie -> Raadsvergadering), and group identical multi-committee file uploads cleanly."
+
+  - key: ORM-14
+    title: "[ORM-14] Probe /documents/{id}/persons and add badged party, member, and outcome tags on political instruments"
+    milestone: M4
+    status: open
+    labels: ["phase:4-parties-scaling", "priority:p2", "area:pipeline", "area:viewer"]
+    summary: >
+      Connect Fracties and Raadsleden to council activity without PDF/OCR inference by probing /documents/{id}/persons
+      and extracting clearly badged outcome (Aangenomen/Verworpen/Ingetrokken/Aangehouden) and party/member mentions
+      from official Motie, Amendement, and Raadsvraag titles.
+    evidence:
+      - "/documents/{documentId}/persons is documented in GemeenteOplossingen API v2 but has not yet been probed on Huizen."
+      - "Huizen titles systematically encode outcomes and submitters (e.g. 'Motie M 1 2026-11-5 PIT ... VERWORPEN', 'Commissievragen mevrouw Van den Berge (PRO Huizen) over ...')."
+      - "Organisatie view currently has zero links to Vergaderingen or Documenten."
+    acceptance_criteria:
+      - "Run a bounded discovery probe on /documents/{id}/persons across sample Moties, Amendementen, and Raadsvragen and document findings."
+      - "Extract conservative outcome status and matched OrganizationGroup (Fractie) / OrganizationPerson references on political instruments, storing provenance ('api_relation' vs 'title_match')."
+      - "Display clear provenance badges ('Status uit titel', 'Partij vermeld in titel') in the UI and enable filtering Moties, Amendementen, and Raadsvragen by Fractie and Status."
+      - "Cross-link Organisatie Fracties, Raadsleden, and Commissies to their corresponding meetings and political instruments."
+
+  - key: ORM-15
+    title: "[ORM-15] Enable manifest-versioned HTTP caching, progressive loading, and year-sharded exports (#56 / #58)"
+    milestone: M4
+    status: open
+    labels: ["phase:4-parties-scaling", "priority:p2", "area:viewer", "area:contracts"]
+    summary: >
+      Eliminate the 14 MB blocking upfront download and cache: 'no-store' penalty so Overzicht, Vergaderingen, and
+      Datakwaliteit render near-instantly and repeat visits leverage GitHub Pages CDN caching.
+    evidence:
+      - "site/src/data/loaders.ts awaits Promise.all across all 13 files (including 11.45 MB documents.jsonl) before first paint."
+      - "site/src/data/jsonl.ts sets cache: 'no-store' on every fetch, bypassing ETag / 304 caching on every reload."
+    acceptance_criteria:
+      - "Fetch latest.json first (with no-cache revalidation) and append ?v={harvest_run_id} to immutable/revalidated data URLs so browsers cache unchanged JSONL files across visits."
+      - "Render Overzicht, Datakwaliteit, Vergaderingen, and Organisatie progressively before historical document shards finish loading."
+      - "Evaluate and implement year-partitioned or recent-vs-archive document exports if total JSONL payload exceeds target first-load budget."

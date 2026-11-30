@@ -1,96 +1,70 @@
 # Roadmap
 
-## Completed
+Open RIS Monitor evolves conservatively around one non-negotiable architectural principle: **a forkable, zero-backend, zero-database static data pipeline and viewer published on GitHub Pages**.
 
-- Document-first harvest for Huizen
-- Canonical document exports
-- GitHub Pages viewer
-- Automatic `data/public` updates after harvest
-- Paginated full document harvest with `latest` and `full` modes
-- Document versions and checksum metadata
-- #14 Research meetings and agenda-items endpoints
-- #15 Step 1: GemeenteOplossingen meeting relation endpoints
-- #15 Step 2: Optional raw meeting relation harvest
-- #15 Step 3: Canonical meeting relation normalization
-- #15 Step 4: Public meeting relation exports
-- Daily scheduled public harvest cadence
-- Monthly scheduled public backfill cadence
+## Architectural Guardrails
 
-## Current MVP focus
+All future milestones preserve these constraints:
 
-The project is moving from working reference implementation to MVP 1.0 readiness.
+- static site only (no runtime server, no database);
+- compact, schema-validated JSONL and JSON public contracts under `data/public/`;
+- no PDF storage in Git and no OCR / PDF text-extraction dependencies;
+- fail-closed transactional staging (`data/.harvest-staging`) before promotion;
+- honest provenance: never invent unsupported relations or political voting behavior;
+- municipality-specific, easily forkable GitHub Actions deployments.
 
-The remaining MVP work should stay small and conservative:
+## Key Baseline Insight: Relation Coverage (November 2026)
 
-- preserve the static GitHub Pages architecture;
-- keep public exports compact and stable;
-- avoid generated PDF storage, OCR, backend services or databases;
-- prefer bounded operational improvements before heavier frontend or export changes.
+Analysis of the Huizen public dataset (`17,655` documents across `2018–2026`) proved that the overall `12.65%` meeting-relation coverage is caused by **harvest windowing**, not missing links in the GemeenteOplossingen API:
 
-## Upcoming
+- **2026 (`1,981` documents):** **91.3% overall linkage**, and **96%–100% linkage** across council and committee document types (*Moties*, *Amendementen*, *Raadsvoorstellen*, *Collegevoorstellen*, *Besluiten*, *Vragen van raadsleden*, *Bijlagen*, *Agenda's*, *Resumés*, *Toezeggingen*, *Besluitenlijsten*).
+- **2025 (`2,100` documents):** **19.7% linkage** (`meeting_item_limit=1000` exhausted after scanning 21 of 131 meetings).
+- **2018–2024 (`13,574` documents):** **0.0%–0.6% linkage** (`meeting_scan_limit=250` never reached meetings 251–911+, and monthly `backfill` deadlocked on `allow_output_shrink=false`).
 
-### #89 URL state for search and filters
+Unlocking full historical correlation and lineage therefore requires bounded, incremental relation backfills rather than a new backend architecture.
 
-Useful for sharing exact search and filter views. Keep this small and frontend-only:
+---
 
-- restore search state from URL parameters;
-- update the URL without a full page reload;
-- do not introduce a router framework.
+## Milestones & Issue Backlog (`ORM-01` – `ORM-15`)
 
-### #98 Optional PDF preview
+Structured issue definitions live in [`docs/backlog/roadmap_issues.yml`](backlog/roadmap_issues.yml) and can be synchronized idempotently to GitHub Milestones, Labels, and Issues via `.github/workflows/sync-issues.yml` or:
 
-Useful but optional. It must remain a viewer convenience only:
+```bash
+python -m open_ris_monitor.ci.sync_issues --dry-run
+GITHUB_TOKEN=... python -m open_ris_monitor.ci.sync_issues --apply
+```
 
-- use existing external document URLs;
-- do not store PDFs in Git;
-- do not add OCR or text extraction;
-- preserve direct open/download links.
+### Milestone 1 — Stabilization & Operational Health (`M1`)
 
-## MVP 1.2
+Focus: eliminate live frontend/bundle desyncs, fix static freshness reporting, enforce CI TypeScript build parity, and verify upstream Huizen harvest health.
 
-- #117 Add a focused dataset dashboard for civic transparency.
-- Publish `data/public/quality/dashboard.json` as a compact aggregate summary.
-- Show static charts for documents by year, document type, meeting counts, agenda-item counts and file-size metadata.
-- Keep the dashboard descriptive only, without political analysis or person ranking.
+- **ORM-01** *(Completed in Phase 1)* — Fix broken dashboard finding-table fetch URLs (`../data/public/quality/...`), bound/sort `unlinked_documents.json` newest-first, and rebuild `site/assets/build/main.js`.
+- **ORM-02** *(Completed in Phase 1)* — Compute dataset freshness (`age_days` and `Vers / Veroudert / Verouderd`) dynamically in the browser from `latest.generated_at` and surface staleness warnings.
+- **ORM-03** *(Completed in Phase 1)* — Enforce TypeScript compilation & bundle-drift checks in CI (`validate.yml`, `publish.yml`) and remove unused legacy `site/assets/app.js` and `agenda-browser.js`.
+- **ORM-04** *(Completed in Phase 1)* — Repair `discover-ris-api.yml` workflow target/CLI flags and replace placeholder `LICENSE` with full MIT License text.
+- **ORM-05** — Diagnose and restore scheduled Huizen harvests stalled since `2026-11-18` using preflight and bounded diagnostic probes.
 
-## Post-MVP candidates
+### Milestone 2 — Full Historical Lineage & Contract Integrity (`M2`)
 
-### #56 Export Partitioning Strategy
+Focus: lift total `2018–2026` document-to-meeting correlation from `12.7%` toward `~90%+` safely, decouple routine maintenance from shrink-guard deadlocks, and enforce strict JSON Schema contracts.
 
-Can wait until measured file sizes or browser performance show a concrete need. Do not introduce sharding or a manifest system before the current export contract requires it.
+- **ORM-06** — Implement date-windowed / chunked historical meeting backfill (`date_from`/`date_to` or `--meeting-offset`, merged incrementally) and a date-bounded daily `public` relation window (`-60d` to `+60d`, uncapped agenda items per scanned meeting).
+- **ORM-07** — Decouple monthly council organisation harvesting from full document replacement and add threshold-aware upstream retraction handling to `harvest_safety.py`.
+- **ORM-08** — Reconcile relation-discovered documents (`orphan_meeting_item_document_relations`) via `public_relations.py` / document upsert and filter `is_confidential=True` records across all public exports.
+- **ORM-09** — Populate `Meeting.title` and absolute `Meeting.url`, populate `Relation.source_id`/`target_id`, align `schemas/*.schema.json` with canonical exports, and make `validate_exports.py` fail CI on schema violations.
+- **ORM-10** — Fix `Raadsadviseur` and council-chair role categories, map `Bestuur & Organisatie` groups to `orgaan`, keep `/dmus` and `/groups` IDs separated, and add conservative title/filename type fallbacks when `document_type` is `"Overig"`.
 
-### #58 Search Index Strategy
+### Milestone 3 — Civic Overview, Search & Dossier Lineage (`M3`)
 
-Can wait while native client-side filtering remains fast enough. If search becomes slow, prefer a small static client-side approach before adding generated indexes or heavier dependencies.
+Focus: shift the user experience from raw file tables and dataset telemetry to clear council activity, multi-word search, agenda-item dossiers, and cross-meeting lineage.
 
-### Voting and decision outcome research
+- **ORM-11** — Introduce a citizen-first **`Overzicht`** landing view (unified search, upcoming/recent council & committee meetings, latest *Voorstellen*, *Moties/Amendementen*, and *Raadsvragen*), move telemetry/findings to a **`Datakwaliteit`** tab, and classify `body_kind` so `Raad + Commissies` are shown by default with a 1-click toggle to include *Collegevergaderingen* / *Conformbesluiten*.
+- **ORM-12** — Upgrade client-side search to tokenized multi-word matching with diacritic folding across documents, meetings, agenda items, and organisation actors; add Year and Orgaan/Commissie (`dmu_name`) filters; sync shareable URL state (`#89`).
+- **ORM-13** — Build bidirectional `Document <-> Agendapunt <-> Vergadering` navigation, sort agenda items by `sort_order` with styled `is_heading` section rows, show sibling **"Dossier bij dit agendapunt"** documents, and render a **"Behandelhistorie (Lineage)"** timeline across `Commissie -> Raadsvergadering`.
 
-Keep this as research until the source API exposes machine-readable vote or decision-outcome data. The current feasibility note is in `docs/voting-and-decision-outcome-research.md`. Do not add OCR, PDF text extraction or unsupported per-person or per-party voting inference.
+### Milestone 4 — Party Attribution & Static Performance Scaling (`M4`)
 
-## Operational harvest strategy
+Focus: connect political parties and council members to their motions, amendments, and questions with honest provenance, and keep initial page loads fast as multi-year exports grow.
 
-Build toward full historical coverage through bounded, resumable harvests:
-
-- scheduled daily public harvests;
-- scheduled monthly backfills;
-- manual backfill for recovery or first seeding;
-- no raw or PDF archive in Git;
-- compact public JSONL exports only.
-
-See `docs/harvesting.md`.
-
-## Multi-source support
-
-After the GemeenteOplossingen implementation stabilizes:
-
-- document a connector interface for other RIS suppliers;
-- add supplier capability flags;
-- distinguish source endpoints from canonical output;
-- keep public exports stable across suppliers.
-
-## MVP 1.1
-
-- Add a small static `Organisatie` page for council organisation context.
-- Export groups, persons, roles, positions and grounded group memberships from public RIS organisation endpoints.
-- Keep organisation harvesting low-cadence through the monthly backfill profile.
-- Keep the feature civic-context focused, without profiles, photos, social media links or enrichment outside the RIS API.
+- **ORM-14** — Run a bounded discovery probe on `/documents/{documentId}/persons` and extract explicitly badged outcome (`Aangenomen`, `Verworpen`, `Ingetrokken`, `Aangehouden`) and party/member mentions from official `Motie`, `Amendement`, and `Raadsvraag` titles matched against `OrganizationGroup` and `OrganizationPerson`, cross-linking `Organisatie` to council instruments.
+- **ORM-15** — Replace `fetch(..., { cache: "no-store" })` with manifest-versioned / ETag-friendly caching, render `Overzicht`, `Vergaderingen`, and `Datakwaliteit` progressively before the full historical `documents.jsonl` finishes loading, and prepare year-sharded document exports (`#56`, `#58`).
