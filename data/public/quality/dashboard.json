@@ -1,15 +1,15 @@
 {
   "coverage": {
-    "documents_with_any_meeting_context": 2233,
-    "documents_with_any_meeting_context_ratio": 0.1265,
-    "documents_without_meeting_context": 15422
+    "documents_with_any_meeting_context": 2321,
+    "documents_with_any_meeting_context_ratio": 0.1307,
+    "documents_without_meeting_context": 15432
   },
-  "dataset_generated_at": "2026-11-18T12:06:19.376019+00:00",
+  "dataset_generated_at": "2026-11-30T14:11:34.182184+00:00",
   "document_file_size": {
-    "average_bytes": 1130390,
-    "known_count": 17655,
+    "average_bytes": 1125714,
+    "known_count": 17753,
     "largest_bytes": 162614430,
-    "total_bytes": 19957037208,
+    "total_bytes": 19984794662,
     "unknown_count": 0
   },
   "documents_by_size_bucket": [
@@ -19,15 +19,15 @@
     },
     {
       "bucket": "0-100 KB",
-      "count": 6117
+      "count": 6159
     },
     {
       "bucket": "100 KB-1 MB",
-      "count": 8471
+      "count": 8519
     },
     {
       "bucket": "1-5 MB",
-      "count": 2349
+      "count": 2357
     },
     {
       "bucket": "> 5 MB",
@@ -36,27 +36,27 @@
   ],
   "documents_by_type": [
     {
-      "count": 4561,
+      "count": 4566,
       "document_type": "Voorstel"
     },
     {
-      "count": 2454,
+      "count": 2460,
       "document_type": "Bijlage"
     },
     {
-      "count": 2191,
+      "count": 2238,
       "document_type": "Overig"
     },
     {
-      "count": 1744,
+      "count": 1747,
       "document_type": "Besluit"
     },
     {
-      "count": 1681,
+      "count": 1708,
       "document_type": "Ingekomen stuk"
     },
     {
-      "count": 1336,
+      "count": 1340,
       "document_type": "Mededeling"
     },
     {
@@ -64,7 +64,7 @@
       "document_type": "Notulen, verslag of samenvatting"
     },
     {
-      "count": 419,
+      "count": 422,
       "document_type": "Vraag"
     },
     {
@@ -118,27 +118,27 @@
       "year": "2025"
     },
     {
-      "count": 1981,
+      "count": 2079,
       "year": "2026"
     }
   ],
   "freshness": {
-    "age_days": 12,
-    "generated_at": "2026-11-18T12:06:19.376019+00:00",
-    "status": "aging"
+    "age_days": 0,
+    "generated_at": "2026-11-30T14:11:34.182184+00:00",
+    "status": "fresh"
   },
-  "generated_at": "2026-11-30T16:48:27.237904+00:00",
+  "generated_at": "2026-11-30T17:13:45.771287+00:00",
   "meeting_items_by_year": [
     {
       "count": 242,
       "year": "2025"
     },
     {
-      "count": 1188,
+      "count": 1211,
       "year": "2026"
     },
     {
-      "count": 12,
+      "count": 18,
       "year": "2027"
     },
     {
@@ -156,7 +156,7 @@
       "year": "2025"
     },
     {
-      "count": 108,
+      "count": 110,
       "year": "2026"
     },
     {
@@ -173,16 +173,16 @@
   "schema_version": 1,
   "totals": {
     "document_versions": 25,
-    "documents": 17655,
-    "linked_documents": 2233,
+    "documents": 17753,
+    "linked_documents": 2321,
     "meeting_documents": 100,
-    "meeting_item_documents": 2650,
-    "meeting_items": 1447,
-    "meetings": 320,
+    "meeting_item_documents": 2767,
+    "meeting_items": 1476,
+    "meetings": 322,
     "organization_groups": 24,
     "organization_persons": 95,
     "organization_positions": 306,
     "organization_roles": 32,
-    "unlinked_documents": 15422
+    "unlinked_documents": 15432
   }
 }
