@@ -28,13 +28,15 @@
     "meeting_item_documents": "meeting_item_documents.jsonl",
     "meeting_items": "meeting_items.jsonl",
     "meetings": "meetings.jsonl",
+    "meetings_without_documents": "quality/meetings_without_documents.json",
     "organization_group_memberships": "organization_group_memberships.jsonl",
     "organization_groups": "organization_groups.jsonl",
     "organization_persons": "organization_persons.jsonl",
     "organization_positions": "organization_positions.jsonl",
     "organization_roles": "organization_roles.jsonl",
     "quality_issues": "quality/issues.jsonl",
-    "quality_summary": "quality/summary.json"
+    "quality_summary": "quality/summary.json",
+    "unlinked_documents": "quality/unlinked_documents.json"
   },
   "relations_enabled": true,
   "relations_summary": {

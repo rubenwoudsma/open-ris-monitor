@@ -72,7 +72,9 @@ def generate_reports(public_dir: Path) -> dict[str, Any]:
         meetings, meeting_documents, meeting_item_documents
     )
     unlinked_docs_report = analyze_unlinked_documents(
-        documents, [meeting_documents, meeting_item_documents]
+        documents,
+        [meeting_documents, meeting_item_documents],
+        max_findings=200,
     )
 
     identity_path = quality_dir / "id_stability.json"

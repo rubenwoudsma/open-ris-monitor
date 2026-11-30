@@ -155,17 +155,23 @@ def analyze_unlinked_documents(
     relation_groups: Iterable[Iterable[Any]],
     *,
     reference_date: date | None = None,
+    max_findings: int | None = None,
 ) -> UnlinkedDocumentsReport:
     """Generate a report of documents without any meeting relations."""
     findings = classify_unlinked_documents(
         documents, relation_groups, reference_date=reference_date
     )
+    findings.sort(
+        key=lambda f: (f.meeting_date or f.publication_date or "", f.document_id or ""),
+        reverse=True,
+    )
     summary = summarize_unlinked_documents(findings)
+    exported_findings = findings[:max_findings] if max_findings is not None else findings
 
     return UnlinkedDocumentsReport(
         generated_at=datetime.now(timezone.utc),
         documents_total=len(documents),
         unlinked_documents_count=len(findings),
         summary=summary,
-        findings=findings,
+        findings=exported_findings,
     )

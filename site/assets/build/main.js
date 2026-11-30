@@ -1,4 +1,4 @@
-import { loadPublicData } from "./data/loaders.js";
+import { DATA_BASE, loadPublicData } from "./data/loaders.js";
 import { buildRelationIndexes, getDocumentIdentifiers, getRecordId } from "./data/relations.js";
 import { formatBytes, formatDate, formatDateTime, pick, safeUrl, text, timestamp } from "./ui/format.js";
 const state = {
@@ -19,7 +19,7 @@ const state = {
     organizationStatusFilter: "active",
     organizationGroupFilter: "",
     organizationGroupTypeFilter: "fractie",
-    activeView: "documents",
+    activeView: "dashboard",
 };
 const derivedCaches = {
     documentRelationLabelsByKey: new Map(),
@@ -109,6 +109,8 @@ const elements = {
     dashboardSummaryCards: byId("dashboard-summary-cards"),
     dashboardCharts: byId("dashboard-charts"),
     dashboardFreshness: byId("dashboard-freshness"),
+    unlinkedDocumentsBody: byId("unlinked-documents-body"),
+    meetingsWithoutDocumentsBody: byId("meetings-without-documents-body"),
     dashboardExplanation: byId("dashboard-explanation"),
 };
 function unavailable(reason = "Niet beschikbaar in export") {
@@ -501,6 +503,13 @@ function renderSummary() {
     elements.linkedDocumentsCount.textContent = text(linkedDocumentCount);
     elements.organizationPositionsCount.textContent = text(state.data?.organizationPositions.length ?? 0);
     const notices = [];
+    const liveFreshness = computeLiveFreshness(latest.generated_at ?? state.data?.dashboard?.dataset_generated_at, state.data?.dashboard?.freshness);
+    if (liveFreshness.status === "stale" && typeof liveFreshness.ageDays === "number") {
+        notices.push(`Dataset is verouderd (${liveFreshness.ageDays} dagen oud; laatste export: ${generatedAt}).`);
+    }
+    else if (liveFreshness.status === "aging" && typeof liveFreshness.ageDays === "number") {
+        notices.push(`Dataset veroudert (${liveFreshness.ageDays} dagen oud; laatste export: ${generatedAt}).`);
+    }
     if (documents.length > 0 && linkedDocumentCount === 0 && relationCount > 0) {
         notices.push(`${relationCount} relationele records geladen, maar Geen bruikbare documentkoppelingen in deze export.`);
     }
@@ -1123,6 +1132,32 @@ function statusLabelForFreshness(status) {
         default: return "Onbekend";
     }
 }
+function computeLiveFreshness(generatedAtRaw, fallback) {
+    const raw = pick(generatedAtRaw);
+    const parsedMs = raw ? Date.parse(raw) : Number.NaN;
+    if (!Number.isNaN(parsedMs)) {
+        const ageDays = Math.max(Math.floor((Date.now() - parsedMs) / 86400000), 0);
+        const status = ageDays <= 2 ? "fresh" : ageDays <= 14 ? "aging" : "stale";
+        return { status, ageDays };
+    }
+    return {
+        status: fallback?.status ?? "unknown",
+        ageDays: typeof fallback?.age_days === "number" ? fallback.age_days : null,
+    };
+}
+function formatUnlinkedReason(reason) {
+    const code = pick(reason);
+    switch (code) {
+        case "no_exposed_relation_in_current_relation_exports":
+            return "Geen koppeling in huidige relatie-export";
+        case "near_current_or_future_meeting_relations_may_not_be_final_upstream":
+            return "Recente of toekomstige vergadering (nog niet definitief)";
+        case "missing_date_metadata_prevents_relation_window_classification":
+            return "Datummetadata ontbreekt";
+        default:
+            return text(reason, "-");
+    }
+}
 function dashboardYearData(source, records, ...dateKeys) {
     if (source && source.length > 0)
         return source;
@@ -1345,6 +1380,68 @@ function renderLineChart(title, description, items) {
     section.append(heading, descriptionElement, svg, summary);
     return section;
 }
+function renderTableFallbackRow(tbody, colSpan, message) {
+    tbody.replaceChildren();
+    const row = document.createElement("tr");
+    const cell = createCell(message);
+    cell.colSpan = colSpan;
+    row.appendChild(cell);
+    tbody.appendChild(row);
+}
+async function renderFindingTables() {
+    const unlinkedBody = elements.unlinkedDocumentsBody;
+    const meetingsBody = elements.meetingsWithoutDocumentsBody;
+    try {
+        const unlinkedResponse = await fetch(`${DATA_BASE}/quality/unlinked_documents.json`, { cache: "no-store" });
+        if (unlinkedResponse.ok) {
+            const unlinkedReport = (await unlinkedResponse.json());
+            const findings = Array.isArray(unlinkedReport.findings) ? unlinkedReport.findings : [];
+            unlinkedBody.replaceChildren();
+            if (findings.length > 0) {
+                for (const finding of findings.slice(0, 50)) {
+                    const row = document.createElement("tr");
+                    row.appendChild(createCell(formatDate(finding.publication_date ?? finding.meeting_date)));
+                    row.appendChild(createCell(text(finding.title, "-")));
+                    row.appendChild(createCell(text(finding.document_type, "-")));
+                    row.appendChild(createCell(formatUnlinkedReason(finding.suspected_reason)));
+                    unlinkedBody.appendChild(row);
+                }
+            }
+            else {
+                renderTableFallbackRow(unlinkedBody, 4, "Geen niet-gekoppelde documenten gevonden.");
+            }
+        }
+        else {
+            renderTableFallbackRow(unlinkedBody, 4, "Rapport nog niet beschikbaar in deze export.");
+        }
+        const meetingsResponse = await fetch(`${DATA_BASE}/quality/meetings_without_documents.json`, { cache: "no-store" });
+        if (meetingsResponse.ok) {
+            const meetingsReport = (await meetingsResponse.json());
+            const findings = Array.isArray(meetingsReport.findings) ? meetingsReport.findings : [];
+            meetingsBody.replaceChildren();
+            if (findings.length > 0) {
+                for (const finding of findings.slice(0, 50)) {
+                    const row = document.createElement("tr");
+                    row.appendChild(createCell(formatDate(finding.date)));
+                    row.appendChild(createCell(text(finding.title, "-")));
+                    row.appendChild(createCell(text(finding.dmu_name, "-")));
+                    meetingsBody.appendChild(row);
+                }
+            }
+            else {
+                renderTableFallbackRow(meetingsBody, 3, "Geen vergaderingen zonder documenten gevonden.");
+            }
+        }
+        else {
+            renderTableFallbackRow(meetingsBody, 3, "Rapport nog niet beschikbaar in deze export.");
+        }
+    }
+    catch (error) {
+        console.error("Failed to render finding tables", error);
+        renderTableFallbackRow(unlinkedBody, 4, "Kon rapport niet laden.");
+        renderTableFallbackRow(meetingsBody, 3, "Kon rapport niet laden.");
+    }
+}
 function renderDashboard() {
     const data = state.data;
     if (!data)
@@ -1354,8 +1451,9 @@ function renderDashboard() {
     const documents = dashboardTotal("documents", data.documents.length);
     const linkedDocuments = dashboardLinkedDocuments();
     const coverageRatio = dashboardCoverageRatio();
-    const freshnessStatus = dashboard?.freshness?.status ?? "unknown";
-    const ageDays = dashboard?.freshness?.age_days;
+    const liveFreshness = computeLiveFreshness(data.latest?.generated_at ?? dashboard?.dataset_generated_at ?? dashboard?.freshness?.generated_at, dashboard?.freshness);
+    const freshnessStatus = liveFreshness.status;
+    const ageDays = liveFreshness.ageDays;
     elements.dashboardFreshness.textContent = `${statusLabelForFreshness(freshnessStatus)}${typeof ageDays === "number" ? `, ${ageDays} dagen oud` : ""}`;
     elements.dashboardExplanation.textContent = "Het dashboard is gebaseerd op gegenereerde statische JSON en JSONL exports. Het telt publieke metadata, relaties en organisatie-aantallen, zonder PDF-inhoud, persoonsranking of politieke analyse.";
     clearElement(elements.dashboardSummaryCards);
@@ -1374,6 +1472,7 @@ function renderDashboard() {
     const documentsBySize = dashboardSizeBucketData(dashboard?.documents_by_size_bucket);
     clearElement(elements.dashboardCharts);
     elements.dashboardCharts.append(renderBarChart("Documenten per jaar", "Verdeling van documentmetadata over publicatie- of documentjaar.", documentsByYear.map((item) => ({ label: text(item.year), value: Number(item.count) || 0 }))), renderLineChart("Trend documenten per jaar", "Zelfde data als de staafgrafiek, maar als eenvoudige trendlijn.", documentsByYear.map((item) => ({ label: text(item.year), value: Number(item.count) || 0 }))), renderBarChart("Top documenttypen", "Meest voorkomende typen in de publieke documentexport.", documentsByType.map((item) => ({ label: text(item.document_type), value: Number(item.count) || 0 }))), renderBarChart("Vergaderingen per jaar", "Jaarverdeling van de vergaderexport.", meetingsByYear.map((item) => ({ label: text(item.year), value: Number(item.count) || 0 }))), renderBarChart("Agendapunten per jaar", "Jaarverdeling van de agenda-item export.", itemsByYear.map((item) => ({ label: text(item.year), value: Number(item.count) || 0 }))), renderBarChart("Documentgrootte", "Verdeling op basis van bekende file-size metadata, onbekend blijft zichtbaar.", documentsBySize.map((item) => ({ label: text(item.bucket), value: Number(item.count) || 0 }))));
+    renderFindingTables();
 }
 function renderSummaryCard(label, value, description) {
     const card = document.createElement("article");
@@ -1589,13 +1688,14 @@ function updateHashForView(view) {
     updateHash(view === "meetings" ? "#meetings" : view === "organization" ? "#organization" : view === "documents" ? "#documents" : "#dashboard");
 }
 function viewFromHash() {
-    if (window.location.hash === "#dashboard")
-        return "dashboard";
+    if (window.location.hash.startsWith("#documents"))
+        return "documents";
     if (window.location.hash === "#meetings")
         return "meetings";
     if (window.location.hash === "#organization")
         return "organization";
-    return "documents";
+    // Default to dashboard for empty hash or #dashboard
+    return "dashboard";
 }
 function applyHashState(scrollDocumentDetail = false) {
     const documentId = documentIdFromHash();

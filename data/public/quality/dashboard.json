@@ -123,11 +123,11 @@
     }
   ],
   "freshness": {
-    "age_days": 0,
+    "age_days": 12,
     "generated_at": "2026-11-18T12:06:19.376019+00:00",
-    "status": "fresh"
+    "status": "aging"
   },
-  "generated_at": "2026-11-18T12:06:20.949855+00:00",
+  "generated_at": "2026-11-30T16:48:27.237904+00:00",
   "meeting_items_by_year": [
     {
       "count": 242,

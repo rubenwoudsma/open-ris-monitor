@@ -1,4 +1,4 @@
-import { loadPublicData } from "./data/loaders.js";
+import { DATA_BASE, loadPublicData } from "./data/loaders.js";
 import { buildRelationIndexes, getDocumentIdentifiers, getRecordId } from "./data/relations.js";
 import type {
   AgendaItemRecord,
@@ -683,6 +683,15 @@ function renderSummary(): void {
   elements.linkedDocumentsCount.textContent = text(linkedDocumentCount);
   elements.organizationPositionsCount.textContent = text(state.data?.organizationPositions.length ?? 0);
   const notices: string[] = [];
+  const liveFreshness = computeLiveFreshness(
+    latest.generated_at ?? state.data?.dashboard?.dataset_generated_at,
+    state.data?.dashboard?.freshness,
+  );
+  if (liveFreshness.status === "stale" && typeof liveFreshness.ageDays === "number") {
+    notices.push(`Dataset is verouderd (${liveFreshness.ageDays} dagen oud; laatste export: ${generatedAt}).`);
+  } else if (liveFreshness.status === "aging" && typeof liveFreshness.ageDays === "number") {
+    notices.push(`Dataset veroudert (${liveFreshness.ageDays} dagen oud; laatste export: ${generatedAt}).`);
+  }
   if (documents.length > 0 && linkedDocumentCount === 0 && relationCount > 0) {
     notices.push(`${relationCount} relationele records geladen, maar Geen bruikbare documentkoppelingen in deze export.`);
   }
@@ -1325,6 +1334,37 @@ function statusLabelForFreshness(status: string): string {
   }
 }
 
+function computeLiveFreshness(
+  generatedAtRaw: unknown,
+  fallback?: { status?: string; age_days?: number | null },
+): { status: string; ageDays: number | null } {
+  const raw = pick(generatedAtRaw);
+  const parsedMs = raw ? Date.parse(raw) : Number.NaN;
+  if (!Number.isNaN(parsedMs)) {
+    const ageDays = Math.max(Math.floor((Date.now() - parsedMs) / 86_400_000), 0);
+    const status = ageDays <= 2 ? "fresh" : ageDays <= 14 ? "aging" : "stale";
+    return { status, ageDays };
+  }
+  return {
+    status: fallback?.status ?? "unknown",
+    ageDays: typeof fallback?.age_days === "number" ? fallback.age_days : null,
+  };
+}
+
+function formatUnlinkedReason(reason: unknown): string {
+  const code = pick(reason);
+  switch (code) {
+    case "no_exposed_relation_in_current_relation_exports":
+      return "Geen koppeling in huidige relatie-export";
+    case "near_current_or_future_meeting_relations_may_not_be_final_upstream":
+      return "Recente of toekomstige vergadering (nog niet definitief)";
+    case "missing_date_metadata_prevents_relation_window_classification":
+      return "Datummetadata ontbreekt";
+    default:
+      return text(reason, "-");
+  }
+}
+
 function dashboardYearData(source: DashboardYearCount[] | undefined, records: UnknownRecord[], ...dateKeys: string[]): DashboardYearCount[] {
   if (source && source.length > 0) return source;
   const counts = new Map<string, number>();
@@ -1558,41 +1598,86 @@ function renderLineChart(
   return section;
 }
 
+interface UnlinkedFindingRow {
+  publication_date?: string | null;
+  meeting_date?: string | null;
+  title?: string | null;
+  document_type?: string | null;
+  suspected_reason?: string | null;
+}
+
+interface UnlinkedFindingsReport {
+  findings?: UnlinkedFindingRow[];
+}
+
+interface EmptyMeetingFindingRow {
+  date?: string | null;
+  title?: string | null;
+  dmu_name?: string | null;
+}
+
+interface EmptyMeetingsReport {
+  findings?: EmptyMeetingFindingRow[];
+}
+
+function renderTableFallbackRow(tbody: HTMLElement, colSpan: number, message: string): void {
+  tbody.replaceChildren();
+  const row = document.createElement("tr");
+  const cell = createCell(message);
+  cell.colSpan = colSpan;
+  row.appendChild(cell);
+  tbody.appendChild(row);
+}
+
 async function renderFindingTables(): Promise<void> {
+  const unlinkedBody = elements.unlinkedDocumentsBody;
+  const meetingsBody = elements.meetingsWithoutDocumentsBody;
   try {
-    const unlinkedResponse = await fetch("data/public/quality/unlinked_documents.json");
+    const unlinkedResponse = await fetch(`${DATA_BASE}/quality/unlinked_documents.json`, { cache: "no-store" });
     if (unlinkedResponse.ok) {
-      const unlinkedReport = await unlinkedResponse.json();
-      const unlinkedBody = elements.unlinkedDocumentsBody;
-      unlinkedBody.innerHTML = "";
-      if (unlinkedReport.findings?.length > 0) {
-        for (const finding of unlinkedReport.findings.slice(0, 50)) {
+      const unlinkedReport = (await unlinkedResponse.json()) as UnlinkedFindingsReport;
+      const findings = Array.isArray(unlinkedReport.findings) ? unlinkedReport.findings : [];
+      unlinkedBody.replaceChildren();
+      if (findings.length > 0) {
+        for (const finding of findings.slice(0, 50)) {
           const row = document.createElement("tr");
-          row.appendChild(createCell(formatDate(finding.publication_date)));
+          row.appendChild(createCell(formatDate(finding.publication_date ?? finding.meeting_date)));
           row.appendChild(createCell(text(finding.title, "-")));
           row.appendChild(createCell(text(finding.document_type, "-")));
-          row.appendChild(createCell(text(finding.suspected_reason, "-")));
+          row.appendChild(createCell(formatUnlinkedReason(finding.suspected_reason)));
           unlinkedBody.appendChild(row);
         }
       } else {
-        unlinkedBody.innerHTML = '<tr><td colspan="4">Geen niet-gekoppelde documenten gevonden.</td></tr>';
+        renderTableFallbackRow(unlinkedBody, 4, "Geen niet-gekoppelde documenten gevonden.");
       }
+    } else {
+      renderTableFallbackRow(unlinkedBody, 4, "Rapport nog niet beschikbaar in deze export.");
     }
 
-    const meetingsResponse = await fetch("data/public/quality/meetings_without_documents.json");
+    const meetingsResponse = await fetch(`${DATA_BASE}/quality/meetings_without_documents.json`, { cache: "no-store" });
     if (meetingsResponse.ok) {
-      const meetingsReport = await meetingsResponse.json();
-      const meetingsBody = elements.meetingsWithoutDocumentsBody;
-      meetingsBody.innerHTML = "";
-      for (const finding of meetingsReport.findings.slice(0, 50)) {
-        const row = document.createElement("tr");
-        row.appendChild(createCell(formatDate(finding.date)));
-        row.appendChild(createCell(text(finding.title, "-")));
-        row.appendChild(createCell(text(finding.dmu_name, "-")));
-        meetingsBody.appendChild(row);
+      const meetingsReport = (await meetingsResponse.json()) as EmptyMeetingsReport;
+      const findings = Array.isArray(meetingsReport.findings) ? meetingsReport.findings : [];
+      meetingsBody.replaceChildren();
+      if (findings.length > 0) {
+        for (const finding of findings.slice(0, 50)) {
+          const row = document.createElement("tr");
+          row.appendChild(createCell(formatDate(finding.date)));
+          row.appendChild(createCell(text(finding.title, "-")));
+          row.appendChild(createCell(text(finding.dmu_name, "-")));
+          meetingsBody.appendChild(row);
+        }
+      } else {
+        renderTableFallbackRow(meetingsBody, 3, "Geen vergaderingen zonder documenten gevonden.");
       }
+    } else {
+      renderTableFallbackRow(meetingsBody, 3, "Rapport nog niet beschikbaar in deze export.");
     }
-  } catch (error) { console.error("Failed to render finding tables", error); }
+  } catch (error) {
+    console.error("Failed to render finding tables", error);
+    renderTableFallbackRow(unlinkedBody, 4, "Kon rapport niet laden.");
+    renderTableFallbackRow(meetingsBody, 3, "Kon rapport niet laden.");
+  }
 }
 
 function renderDashboard(): void {
@@ -1603,8 +1688,12 @@ function renderDashboard(): void {
   const documents = dashboardTotal("documents", data.documents.length);
   const linkedDocuments = dashboardLinkedDocuments();
   const coverageRatio = dashboardCoverageRatio();
-  const freshnessStatus = dashboard?.freshness?.status ?? "unknown";
-  const ageDays = dashboard?.freshness?.age_days;
+  const liveFreshness = computeLiveFreshness(
+    data.latest?.generated_at ?? dashboard?.dataset_generated_at ?? dashboard?.freshness?.generated_at,
+    dashboard?.freshness,
+  );
+  const freshnessStatus = liveFreshness.status;
+  const ageDays = liveFreshness.ageDays;
   elements.dashboardFreshness.textContent = `${statusLabelForFreshness(freshnessStatus)}${typeof ageDays === "number" ? `, ${ageDays} dagen oud` : ""}`;
   elements.dashboardExplanation.textContent = "Het dashboard is gebaseerd op gegenereerde statische JSON en JSONL exports. Het telt publieke metadata, relaties en organisatie-aantallen, zonder PDF-inhoud, persoonsranking of politieke analyse.";
 

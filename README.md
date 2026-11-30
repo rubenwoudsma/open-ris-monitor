@@ -330,4 +330,4 @@ Future work should remain conservative and should protect the small static archi
 
 ## License
 
-This repository declares an MIT license. Verify that the `LICENSE` file contains the complete final license text before depending on the license statement for redistribution.
+This project is licensed under the MIT License — see [LICENSE](LICENSE) for the complete license text.

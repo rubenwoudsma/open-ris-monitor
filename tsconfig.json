@@ -8,7 +8,8 @@
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "skipLibCheck": true,
-    "sourceMap": true
+    "sourceMap": true,
+    "newLine": "lf"
   },
   "include": ["site/src/**/*.ts"]
 }

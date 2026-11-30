@@ -153,3 +153,19 @@ def test_hidden_views_are_not_overridden_by_main_column_layout() -> None:
     styles = Path("site/assets/styles.css").read_text(encoding="utf-8")
     assert "[hidden]" in styles
     assert "display: none !important" in styles
+
+
+def test_dashboard_findings_and_live_freshness_are_synced_to_compiled_bundle() -> None:
+    source = Path("site/src/main.ts").read_text(encoding="utf-8")
+    build = Path("site/assets/build/main.js").read_text(encoding="utf-8")
+
+    for content in (source, build):
+        assert "computeLiveFreshness" in content
+        assert "renderFindingTables" in content
+        assert "${DATA_BASE}/quality/unlinked_documents.json" in content
+        assert "${DATA_BASE}/quality/meetings_without_documents.json" in content
+        assert '"data/public/quality/unlinked_documents.json"' not in content
+        assert '"data/public/quality/meetings_without_documents.json"' not in content
+
+    assert not Path("site/assets/app.js").exists()
+    assert not Path("site/assets/agenda-browser.js").exists()

@@ -7,11 +7,15 @@ on:
     paths:
       - "site/**"
       - "data/public/**"
+      - "package.json"
+      - "tsconfig.json"
       - ".github/workflows/publish.yml"
   pull_request:
     paths:
       - "site/**"
       - "data/public/**"
+      - "package.json"
+      - "tsconfig.json"
       - ".github/workflows/publish.yml"
   workflow_dispatch:
 
@@ -23,15 +27,26 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify TypeScript build matches committed bundle
+        run: |
+          npm install --no-package-lock
+          npm run build
+          git diff --exit-code site/assets/build/
+
       - name: Verify site and public data files
         run: |
           test -f site/index.html
-          test -f site/assets/app.js
+          test -f site/assets/build/main.js
           test -f site/assets/styles.css
           test -f data/public/latest.json
           test -f data/public/documents.jsonl
-          python -m json.tool data/public/latest.json > /tmp/latest.json
-          python - <<'PY'
+          python3 -m json.tool data/public/latest.json > /tmp/latest.json
+          python3 - <<'PY'
           import json
           from pathlib import Path
 

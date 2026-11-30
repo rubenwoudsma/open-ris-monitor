@@ -1,4 +1,4 @@
-name: Discover RIS Relations
+name: Discover RIS API
 
 on:
   workflow_dispatch:
@@ -7,16 +7,16 @@ on:
         description: Municipality config slug
         required: true
         default: huizen
-      meeting_limit:
-        description: Number of meetings to sample
+      limit:
+        description: Number of sample records to inspect per endpoint
         required: true
         default: "3"
-      item_limit:
-        description: Number of meeting items or documents to sample per endpoint
-        required: true
-        default: "5"
+      endpoints:
+        description: Optional comma-separated endpoint candidates (leave empty for defaults)
+        required: false
+        default: ""
       commit_report:
-        description: Commit relation discovery report to data/public/quality
+        description: Commit endpoint discovery report to data/public/quality
         required: true
         type: boolean
         default: false
@@ -30,7 +30,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  discover-relations:
+  discover-api:
     runs-on: ubuntu-latest
 
     steps:
@@ -49,36 +49,32 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -e .
 
-      - name: Run targeted relation discovery
+      - name: Run RIS API endpoint discovery
         run: |
-          python -m open_ris_monitor.analysis.gemeenteoplossingen_relation_discovery \
+          python -m open_ris_monitor.analysis.gemeenteoplossingen_discovery \
             --municipality "${{ inputs.municipality }}" \
-            --meeting-limit "${{ inputs.meeting_limit }}" \
-            --item-limit "${{ inputs.item_limit }}" \
-            --output data/public/quality/gemeenteoplossingen_relation_discovery.json
+            --limit "${{ inputs.limit }}" \
+            --endpoints "${{ inputs.endpoints }}" \
+            --output data/public/quality/gemeenteoplossingen_endpoint_discovery.json
 
-      - name: Show relation discovery summary
-        run: |
-          cat data/public/quality/gemeenteoplossingen_relation_discovery.json
-
-      - name: Upload relation discovery report
+      - name: Upload endpoint discovery report
         uses: actions/upload-artifact@v4
         with:
-          name: ris-relation-discovery-${{ inputs.municipality }}
-          path: data/public/quality/gemeenteoplossingen_relation_discovery.json
+          name: ris-endpoint-discovery-${{ inputs.municipality }}
+          path: data/public/quality/gemeenteoplossingen_endpoint_discovery.json
           if-no-files-found: error
           retention-days: 7
 
-      - name: Commit relation discovery report
+      - name: Commit endpoint discovery report
         if: ${{ inputs.commit_report }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/public/quality/gemeenteoplossingen_relation_discovery.json
+          git add data/public/quality/gemeenteoplossingen_endpoint_discovery.json
           if git diff --cached --quiet; then
-            echo "No relation discovery report changes to commit."
+            echo "No endpoint discovery report changes to commit."
           else
-            git commit -m "Update GemeenteOplossingen relation discovery report"
+            git commit -m "Update GemeenteOplossingen endpoint discovery report"
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
             for attempt in 1 2; do
               if git push origin "HEAD:${GITHUB_REF_NAME}"; then
