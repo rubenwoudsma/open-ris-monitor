@@ -15,6 +15,7 @@ import {
   type LineageStep,
   type SubjectIndex,
 } from "./data/lineage.js";
+import { parseJsonl } from "./data/jsonl.js";
 import {
   DATA_BASE,
   datasetVersionToken,
@@ -43,11 +44,15 @@ import type {
 import { formatBytes, formatDate, formatDateTime, pick, safeUrl, text, timestamp } from "./ui/format.js";
 import {
   type ActiveViewName,
+  COUNCIL_TERMS,
   buildHashRoute,
   extractIsoYear,
   foldDiacritics,
+  formatOverviewTitle,
+  matchesPeriodOrYear,
   matchesSearchTokens,
   parseHashRoute,
+  periodOrYearLabel,
   tokenizeQuery,
 } from "./ui/search.js";
 
@@ -82,6 +87,8 @@ interface ViewerState {
   organizationStatusFilter: "active" | "inactive" | "all";
   organizationGroupFilter: string;
   organizationGroupTypeFilter: string;
+  showFilenameColumn: boolean;
+  findingTablesLoadedVersion: string;
   activeView: ActiveViewName;
 }
 
@@ -122,12 +129,19 @@ type RequiredElements = {
   overviewScopePill: HTMLElement;
   overviewSearchResults: HTMLElement;
   overviewMeetingsList: HTMLElement;
+  overviewMoreMeetings: HTMLButtonElement;
   overviewProposalsList: HTMLElement;
+  overviewMoreProposals: HTMLButtonElement;
   overviewMotionsList: HTMLElement;
+  overviewMoreMotions: HTMLButtonElement;
   overviewQuestionsList: HTMLElement;
+  overviewMoreQuestions: HTMLButtonElement;
   searchInput: HTMLInputElement;
   typeFilter: HTMLSelectElement;
   yearFilter: HTMLSelectElement;
+  toggleDocumentFilters: HTMLButtonElement;
+  documentFiltersDrawer: HTMLElement;
+  activeDocumentFilters: HTMLElement;
   organFilter: HTMLSelectElement;
   partyFilter: HTMLSelectElement;
   outcomeFilter: HTMLSelectElement;
@@ -151,6 +165,9 @@ type RequiredElements = {
   meetingScopeFilter: HTMLSelectElement;
   meetingYearFilter: HTMLSelectElement;
   meetingDmuFilter: HTMLSelectElement;
+  toggleMeetingFilters: HTMLButtonElement;
+  meetingFiltersDrawer: HTMLElement;
+  activeMeetingFilters: HTMLElement;
   meetingSortSelect: HTMLSelectElement;
   meetingDateFilter: HTMLSelectElement;
   meetingPageSizeSelect: HTMLSelectElement;
@@ -180,6 +197,7 @@ type RequiredElements = {
   dashboardFreshness: HTMLElement;
   unlinkedDocumentsBody: HTMLElement;
   meetingsWithoutDocumentsBody: HTMLElement;
+  harvestRunsBody: HTMLElement;
   dashboardExplanation: HTMLElement;
 };
 
@@ -214,6 +232,8 @@ const state: ViewerState = {
   organizationStatusFilter: "active",
   organizationGroupFilter: "",
   organizationGroupTypeFilter: "fractie",
+  showFilenameColumn: false,
+  findingTablesLoadedVersion: "",
   activeView: "documents",
 };
 
@@ -269,12 +289,19 @@ const elements: RequiredElements = {
   overviewScopePill: byId("overview-scope-pill"),
   overviewSearchResults: byId("overview-search-results"),
   overviewMeetingsList: byId("overview-meetings-list"),
+  overviewMoreMeetings: byId("overview-more-meetings"),
   overviewProposalsList: byId("overview-proposals-list"),
+  overviewMoreProposals: byId("overview-more-proposals"),
   overviewMotionsList: byId("overview-motions-list"),
+  overviewMoreMotions: byId("overview-more-motions"),
   overviewQuestionsList: byId("overview-questions-list"),
+  overviewMoreQuestions: byId("overview-more-questions"),
   searchInput: byId("search-input"),
   typeFilter: byId("type-filter"),
   yearFilter: byId("year-filter"),
+  toggleDocumentFilters: byId("toggle-document-filters"),
+  documentFiltersDrawer: byId("document-filters-drawer"),
+  activeDocumentFilters: byId("active-document-filters"),
   organFilter: byId("organ-filter"),
   partyFilter: byId("party-filter"),
   outcomeFilter: byId("outcome-filter"),
@@ -298,6 +325,9 @@ const elements: RequiredElements = {
   meetingScopeFilter: byId("meeting-scope-filter"),
   meetingYearFilter: byId("meeting-year-filter"),
   meetingDmuFilter: byId("meeting-dmu-filter"),
+  toggleMeetingFilters: byId("toggle-meeting-filters"),
+  meetingFiltersDrawer: byId("meeting-filters-drawer"),
+  activeMeetingFilters: byId("active-meeting-filters"),
   meetingSortSelect: byId("meeting-sort-select"),
   meetingDateFilter: byId("meeting-date-filter"),
   meetingPageSizeSelect: byId("meeting-page-size-select"),
@@ -327,6 +357,7 @@ const elements: RequiredElements = {
   dashboardFreshness: byId("dashboard-freshness"),
   unlinkedDocumentsBody: byId("unlinked-documents-body"),
   meetingsWithoutDocumentsBody: byId("meetings-without-documents-body"),
+  harvestRunsBody: byId("harvest-runs-body"),
   dashboardExplanation: byId("dashboard-explanation"),
 };
 
@@ -833,6 +864,54 @@ function createDocumentList(documentIdsToRender: string[], emptyLabel: string): 
   return list;
 }
 
+function createCompactStreamList(documentIdsToRender: string[], emptyLabel: string): HTMLElement {
+  const documents = uniqueValues(documentIdsToRender)
+    .map((id) => findDocumentById(id))
+    .filter((record): record is DocumentRecord => Boolean(record));
+  if (documents.length === 0) return renderEmptyRelation(emptyLabel);
+
+  const list = document.createElement("ul");
+  list.className = "compact-stream-list";
+  for (const documentRecord of documents) {
+    const item = document.createElement("li");
+    item.className = "compact-stream-row";
+
+    const fullTitle = getDocumentTitle(documentRecord);
+    const titleButton = document.createElement("button");
+    titleButton.type = "button";
+    titleButton.className = "link-button compact-stream-row__title";
+    titleButton.textContent = formatOverviewTitle(fullTitle);
+    titleButton.title = fullTitle;
+    titleButton.addEventListener("click", () => focusDocumentFromMeetingDetail(documentRecord));
+    item.appendChild(titleButton);
+
+    const meta = document.createElement("div");
+    meta.className = "compact-stream-row__meta";
+    const dateSpan = document.createElement("span");
+    dateSpan.textContent = formatDate(getDocumentDate(documentRecord));
+    meta.appendChild(dateSpan);
+
+    const attr = getDocumentAttribution(documentRecord);
+    if (attr?.outcome) {
+      const outcomeBadge = document.createElement("span");
+      outcomeBadge.className = `badge badge--outcome-${attr.outcome}`;
+      outcomeBadge.title = `Herkomst: ${provenanceBadgeText("outcome", attr.outcome_provenance)}`;
+      outcomeBadge.textContent = outcomeLabel(attr.outcome);
+      meta.appendChild(outcomeBadge);
+    }
+    for (const groupName of (attr?.group_names ?? []).slice(0, 2)) {
+      const partyBadge = document.createElement("span");
+      partyBadge.className = "badge badge--party";
+      partyBadge.title = `Herkomst: ${provenanceBadgeText("party", attr?.actor_provenance ?? "title_match")}`;
+      partyBadge.textContent = groupName;
+      meta.appendChild(partyBadge);
+    }
+    item.appendChild(meta);
+    list.appendChild(item);
+  }
+  return list;
+}
+
 function createRelationCard(title: string, meta: string, body?: string): HTMLElement {
   const article = document.createElement("article");
   article.className = "relation-card";
@@ -914,7 +993,7 @@ function populateTypeFilter(): void {
   elements.typeFilter.replaceChildren();
   const allOption = document.createElement("option");
   allOption.value = "";
-  allOption.textContent = "Alle compacte documenttypen";
+  allOption.textContent = "Alle documenttypen";
   elements.typeFilter.appendChild(allOption);
 
   const options = new Map<string, string>();
@@ -928,6 +1007,44 @@ function populateTypeFilter(): void {
   if ([...options.keys()].includes(previousValue)) elements.typeFilter.value = previousValue;
 }
 
+function populatePeriodAndYearSelect(
+  selectElement: HTMLSelectElement,
+  years: Set<string>,
+  previousValue: string,
+): void {
+  selectElement.replaceChildren();
+  const allOpt = document.createElement("option");
+  allOpt.value = "";
+  allOpt.textContent = "Alle perioden & jaren";
+  selectElement.appendChild(allOpt);
+
+  const termsGroup = document.createElement("optgroup");
+  termsGroup.label = "Raadsperiode";
+  for (const term of COUNCIL_TERMS) {
+    const opt = document.createElement("option");
+    opt.value = term.value;
+    opt.textContent = term.label;
+    termsGroup.appendChild(opt);
+  }
+  selectElement.appendChild(termsGroup);
+
+  if (years.size > 0) {
+    const yearsGroup = document.createElement("optgroup");
+    yearsGroup.label = "Kalenderjaar";
+    for (const year of [...years].sort((a, b) => b.localeCompare(a))) {
+      const opt = document.createElement("option");
+      opt.value = year;
+      opt.textContent = year;
+      yearsGroup.appendChild(opt);
+    }
+    selectElement.appendChild(yearsGroup);
+  }
+
+  if (COUNCIL_TERMS.some((term) => term.value === previousValue) || years.has(previousValue)) {
+    selectElement.value = previousValue;
+  }
+}
+
 function populateFilterDropdowns(): void {
   const prevDocYear = state.documentYearFilter;
   const prevDocOrgan = state.documentOrganFilter;
@@ -935,24 +1052,12 @@ function populateFilterDropdowns(): void {
   const prevMeetingYear = state.meetingYearFilter;
   const prevMeetingDmu = state.meetingDmuFilter;
 
-  elements.yearFilter.replaceChildren();
-  const allYearOpt = document.createElement("option");
-  allYearOpt.value = "";
-  allYearOpt.textContent = "Alle jaren";
-  elements.yearFilter.appendChild(allYearOpt);
-
   const docYears = new Set<string>();
   for (const documentRecord of state.data?.documents ?? []) {
     const year = extractIsoYear(getDocumentDate(documentRecord));
     if (year) docYears.add(year);
   }
-  for (const year of [...docYears].sort((a, b) => b.localeCompare(a))) {
-    const option = document.createElement("option");
-    option.value = year;
-    option.textContent = year;
-    elements.yearFilter.appendChild(option);
-  }
-  if (docYears.has(prevDocYear)) elements.yearFilter.value = prevDocYear;
+  populatePeriodAndYearSelect(elements.yearFilter, docYears, prevDocYear);
 
   elements.organFilter.replaceChildren();
   for (const [val, label] of [
@@ -965,12 +1070,6 @@ function populateFilterDropdowns(): void {
     opt.textContent = label;
     elements.organFilter.appendChild(opt);
   }
-
-  elements.meetingYearFilter.replaceChildren();
-  const allMYearOpt = document.createElement("option");
-  allMYearOpt.value = "";
-  allMYearOpt.textContent = "Alle jaren";
-  elements.meetingYearFilter.appendChild(allMYearOpt);
 
   elements.meetingDmuFilter.replaceChildren();
   const allMDmuOpt = document.createElement("option");
@@ -986,12 +1085,8 @@ function populateFilterDropdowns(): void {
     const dmuName = pick(meeting.dmu_name);
     if (dmuName) dmuNames.add(dmuName);
   }
-  for (const year of [...meetingYears].sort((a, b) => b.localeCompare(a))) {
-    const option = document.createElement("option");
-    option.value = year;
-    option.textContent = year;
-    elements.meetingYearFilter.appendChild(option);
-  }
+  populatePeriodAndYearSelect(elements.meetingYearFilter, meetingYears, prevMeetingYear);
+
   for (const dmuName of [...dmuNames].sort((a, b) => a.localeCompare(b, "nl"))) {
     const docOrganOption = document.createElement("option");
     docOrganOption.value = dmuName;
@@ -1006,7 +1101,6 @@ function populateFilterDropdowns(): void {
   if (prevDocOrgan === "__linked__" || prevDocOrgan === "__unlinked__" || dmuNames.has(prevDocOrgan)) {
     elements.organFilter.value = prevDocOrgan;
   }
-  if (meetingYears.has(prevMeetingYear)) elements.meetingYearFilter.value = prevMeetingYear;
   if (dmuNames.has(prevMeetingDmu)) elements.meetingDmuFilter.value = prevMeetingDmu;
 
   elements.partyFilter.replaceChildren();
@@ -1023,13 +1117,172 @@ function populateFilterDropdowns(): void {
     const gId = pick(fractie.id, fractie.source_id);
     if (!gId) continue;
     fractieIds.add(gId);
-    const count = state.attributionIndex?.documentIdsByGroupId.get(gId)?.length ?? 0;
     const option = document.createElement("option");
     option.value = gId;
-    option.textContent = count > 0 ? `${pick(fractie.name, gId)} (${count})` : pick(fractie.name, gId);
+    option.textContent = pick(fractie.name, gId);
     elements.partyFilter.appendChild(option);
   }
   if (fractieIds.has(prevDocParty)) elements.partyFilter.value = prevDocParty;
+}
+
+function createFilterChip(label: string, onClear: () => void): HTMLButtonElement {
+  const chip = document.createElement("button");
+  chip.type = "button";
+  chip.className = "filter-chip";
+  chip.textContent = `${label} ×`;
+  chip.title = `Verwijder filter: ${label}`;
+  chip.addEventListener("click", onClear);
+  return chip;
+}
+
+function resetDocumentFilters(): void {
+  elements.searchInput.value = "";
+  elements.typeFilter.value = "";
+  state.documentYearFilter = "";
+  elements.yearFilter.value = "";
+  state.documentOrganFilter = "";
+  elements.organFilter.value = "";
+  state.documentPartyFilter = "";
+  elements.partyFilter.value = "";
+  state.documentOutcomeFilter = "";
+  elements.outcomeFilter.value = "";
+  state.documentPersonFilter = "";
+  state.documentPersonLabel = "";
+  state.currentPage = 1;
+}
+
+function renderActiveDocumentFilterChips(): void {
+  const drawerCount =
+    Number(Boolean(state.documentOrganFilter)) +
+    Number(Boolean(state.documentPartyFilter)) +
+    Number(Boolean(state.documentOutcomeFilter));
+  elements.toggleDocumentFilters.textContent = drawerCount > 0 ? `Filters (${drawerCount})` : "Filters";
+  elements.toggleDocumentFilters.classList.toggle(
+    "is-active",
+    !elements.documentFiltersDrawer.hidden || drawerCount > 0,
+  );
+
+  const chips: HTMLButtonElement[] = [];
+  const selectedType = elements.typeFilter.value;
+  if (selectedType) {
+    const typeLabel = elements.typeFilter.selectedOptions[0]?.textContent || selectedType;
+    chips.push(
+      createFilterChip(`Type: ${typeLabel}`, () => {
+        elements.typeFilter.value = "";
+        state.currentPage = 1;
+        applyFilters();
+        syncHashQueryState();
+      }),
+    );
+  }
+  if (state.documentYearFilter) {
+    chips.push(
+      createFilterChip(periodOrYearLabel(state.documentYearFilter), () => {
+        state.documentYearFilter = "";
+        elements.yearFilter.value = "";
+        state.currentPage = 1;
+        applyFilters();
+        syncHashQueryState();
+      }),
+    );
+  }
+  if (state.documentOrganFilter) {
+    const organLabel =
+      state.documentOrganFilter === "__linked__"
+        ? "Gekoppeld aan vergadering"
+        : state.documentOrganFilter === "__unlinked__"
+          ? "Zonder openbare vergadering"
+          : `Orgaan: ${state.documentOrganFilter}`;
+    chips.push(
+      createFilterChip(organLabel, () => {
+        state.documentOrganFilter = "";
+        elements.organFilter.value = "";
+        state.currentPage = 1;
+        applyFilters();
+        syncHashQueryState();
+      }),
+    );
+  }
+  if (state.documentPartyFilter) {
+    const matchedGroup = (state.data?.organizationGroups ?? []).find(
+      (group) => pick(group.id, group.source_id) === state.documentPartyFilter,
+    );
+    const partyLabel = pick(matchedGroup?.name, state.documentPartyFilter);
+    chips.push(
+      createFilterChip(`Fractie (in titel): ${partyLabel}`, () => {
+        state.documentPartyFilter = "";
+        elements.partyFilter.value = "";
+        state.currentPage = 1;
+        applyFilters();
+        syncHashQueryState();
+      }),
+    );
+  }
+  if (state.documentOutcomeFilter) {
+    const outLabel =
+      state.documentOutcomeFilter === "__any__"
+        ? "Met vermelde uitkomst"
+        : outcomeLabel(state.documentOutcomeFilter);
+    chips.push(
+      createFilterChip(`Uitkomst: ${outLabel}`, () => {
+        state.documentOutcomeFilter = "";
+        elements.outcomeFilter.value = "";
+        state.currentPage = 1;
+        applyFilters();
+        syncHashQueryState();
+      }),
+    );
+  }
+  if (state.documentPersonFilter) {
+    chips.push(
+      createFilterChip(
+        `Indiener (in titel): ${state.documentPersonLabel || state.documentPersonFilter}`,
+        () => {
+          state.documentPersonFilter = "";
+          state.documentPersonLabel = "";
+          state.currentPage = 1;
+          applyFilters();
+          syncHashQueryState();
+        },
+      ),
+    );
+  }
+
+  const hasPoliticalFilter = Boolean(state.documentPartyFilter || state.documentPersonFilter);
+  if (chips.length === 0 && !hasPoliticalFilter) {
+    elements.activeDocumentFilters.hidden = true;
+    elements.activeDocumentFilters.replaceChildren();
+    return;
+  }
+
+  elements.activeDocumentFilters.hidden = false;
+  elements.activeDocumentFilters.replaceChildren();
+  if (chips.length > 0) {
+    const chipsRow = document.createElement("div");
+    chipsRow.className = "active-filters-chips";
+    for (const chip of chips) chipsRow.appendChild(chip);
+    if (chips.length >= 2 || Boolean(elements.searchInput.value.trim())) {
+      const clearAll = document.createElement("button");
+      clearAll.type = "button";
+      clearAll.className = "link-button";
+      clearAll.textContent = "Wis filters";
+      clearAll.addEventListener("click", () => {
+        resetDocumentFilters();
+        applyFilters();
+        syncHashQueryState();
+      });
+      chipsRow.appendChild(clearAll);
+    }
+    elements.activeDocumentFilters.appendChild(chipsRow);
+  }
+
+  if (hasPoliticalFilter) {
+    const note = document.createElement("p");
+    note.className = "political-context-note";
+    note.textContent =
+      "Toont alleen stukken waarvan de fractie of naam in de officiële titel staat. Aantallen hangen samen met zittingsduur, fractiegrootte en rol (coalitie of oppositie) per raadsperiode.";
+    elements.activeDocumentFilters.appendChild(note);
+  }
 }
 
 function searchBlob(documentRecord: DocumentRecord): string {
@@ -1133,13 +1386,14 @@ function applyFilters(): void {
   const organ = state.documentOrganFilter;
   let records = (state.data?.documents ?? []).filter((documentRecord) => {
     if (type && getCompactType(documentRecord) !== type) return false;
-    if (year && extractIsoYear(getDocumentDate(documentRecord)) !== year) return false;
+    if (year && !matchesPeriodOrYear(getDocumentDate(documentRecord), year)) return false;
     if (!documentMatchesOrganFilter(documentRecord, organ)) return false;
     if (!documentMatchesPoliticalFilters(documentRecord)) return false;
     return matchesSearchTokens(searchBlob(documentRecord), tokens);
   });
   records = sortDocuments(records);
   state.filteredDocuments = records;
+  renderActiveDocumentFilterChips();
   renderDocuments();
   renderCrossSearchResults(rawQuery, elements.crossSearchResults, false);
 }
@@ -1157,10 +1411,11 @@ function getVisibleDocumentColumnCount(showFilenameColumn: boolean, showSizeColu
 }
 
 function setColumnVisibilityForTable(tableSelector: string, headerLabel: string, visible: boolean): void {
-  const table = document.querySelector(tableSelector);
-  const headers = Array.from(table?.querySelectorAll<HTMLTableCellElement>("thead th") ?? []);
-  const header = headers.find((cell) => cell.textContent?.trim() === headerLabel);
-  if (header) header.hidden = !visible;
+  for (const table of Array.from(document.querySelectorAll(tableSelector))) {
+    const headers = Array.from(table.querySelectorAll<HTMLTableCellElement>("thead th"));
+    const header = headers.find((cell) => cell.textContent?.trim() === headerLabel);
+    if (header) header.hidden = !visible;
+  }
 }
 
 function setTableColumnVisibility(headerLabel: string, visible: boolean): void {
@@ -1216,7 +1471,7 @@ function renderDocuments(): void {
   const start = (state.currentPage - 1) * state.pageSize;
   const pageRecords = state.filteredDocuments.slice(start, start + state.pageSize);
   const allDocuments = state.data?.documents ?? [];
-  const showFilenameColumn = hasAnyDocumentFilenameMetadata(allDocuments);
+  const showFilenameColumn = state.showFilenameColumn && hasAnyDocumentFilenameMetadata(allDocuments);
   const showSizeColumn = hasAnyDocumentSizeMetadata(allDocuments);
   setTableColumnVisibility("Bestand", showFilenameColumn);
   setTableColumnVisibility("Grootte", showSizeColumn);
@@ -1571,7 +1826,7 @@ function filteredMeetings(): MeetingRecord[] {
 
   const meetings = (state.data?.meetings ?? []).filter((meeting) => {
     if (!matchesMeetingScope(meeting, state.meetingScopeFilter)) return false;
-    if (state.meetingYearFilter && extractIsoYear(getMeetingDate(meeting)) !== state.meetingYearFilter) return false;
+    if (state.meetingYearFilter && !matchesPeriodOrYear(getMeetingDate(meeting), state.meetingYearFilter)) return false;
     if (state.meetingDmuFilter && pick(meeting.dmu_name) !== state.meetingDmuFilter) return false;
     if (!matchesMeetingDateFilter(meeting)) return false;
     return matchesSearchTokens(meetingSearchBlob(meeting), tokens);
@@ -1580,6 +1835,102 @@ function filteredMeetings(): MeetingRecord[] {
   const sortedMeetings = [...meetings].sort((a, b) => state.meetingSortMode === "date-asc" ? byDate(a, b) : byDate(b, a));
   derivedCaches.filteredMeetingsByKey.set(cacheKey, sortedMeetings);
   return sortedMeetings;
+}
+
+function resetMeetingFilters(): void {
+  state.meetingQuery = "";
+  elements.meetingSearchInput.value = "";
+  state.meetingScopeFilter = "raad-commissie";
+  elements.meetingScopeFilter.value = "raad-commissie";
+  state.meetingYearFilter = "";
+  elements.meetingYearFilter.value = "";
+  state.meetingDmuFilter = "";
+  elements.meetingDmuFilter.value = "";
+  state.meetingDateFilter = "all";
+  elements.meetingDateFilter.value = "all";
+  state.meetingCurrentPage = 1;
+}
+
+function renderActiveMeetingFilterChips(): void {
+  const drawerCount = Number(state.meetingDateFilter !== "all");
+  elements.toggleMeetingFilters.textContent = drawerCount > 0 ? `Filters (${drawerCount})` : "Filters";
+  elements.toggleMeetingFilters.classList.toggle(
+    "is-active",
+    !elements.meetingFiltersDrawer.hidden || drawerCount > 0,
+  );
+
+  const chips: HTMLButtonElement[] = [];
+  if (state.meetingScopeFilter !== "raad-commissie") {
+    const scopeLabel = elements.meetingScopeFilter.selectedOptions[0]?.textContent || state.meetingScopeFilter;
+    chips.push(
+      createFilterChip(`Laag: ${scopeLabel}`, () => {
+        state.meetingScopeFilter = "raad-commissie";
+        elements.meetingScopeFilter.value = "raad-commissie";
+        state.meetingCurrentPage = 1;
+        renderMeetings();
+        syncHashQueryState();
+      }),
+    );
+  }
+  if (state.meetingDmuFilter) {
+    chips.push(
+      createFilterChip(`Orgaan: ${state.meetingDmuFilter}`, () => {
+        state.meetingDmuFilter = "";
+        elements.meetingDmuFilter.value = "";
+        state.meetingCurrentPage = 1;
+        renderMeetings();
+        syncHashQueryState();
+      }),
+    );
+  }
+  if (state.meetingYearFilter) {
+    chips.push(
+      createFilterChip(periodOrYearLabel(state.meetingYearFilter), () => {
+        state.meetingYearFilter = "";
+        elements.meetingYearFilter.value = "";
+        state.meetingCurrentPage = 1;
+        renderMeetings();
+        syncHashQueryState();
+      }),
+    );
+  }
+  if (state.meetingDateFilter !== "all") {
+    const momentLabel = state.meetingDateFilter === "future" ? "Toekomstig" : "Tot en met vandaag";
+    chips.push(
+      createFilterChip(`Moment: ${momentLabel}`, () => {
+        state.meetingDateFilter = "all";
+        elements.meetingDateFilter.value = "all";
+        state.meetingCurrentPage = 1;
+        renderMeetings();
+        syncHashQueryState();
+      }),
+    );
+  }
+
+  if (chips.length === 0) {
+    elements.activeMeetingFilters.hidden = true;
+    elements.activeMeetingFilters.replaceChildren();
+    return;
+  }
+
+  elements.activeMeetingFilters.hidden = false;
+  elements.activeMeetingFilters.replaceChildren();
+  const chipsRow = document.createElement("div");
+  chipsRow.className = "active-filters-chips";
+  for (const chip of chips) chipsRow.appendChild(chip);
+  if (chips.length >= 2 || Boolean(state.meetingQuery.trim())) {
+    const clearAll = document.createElement("button");
+    clearAll.type = "button";
+    clearAll.className = "link-button";
+    clearAll.textContent = "Wis filters";
+    clearAll.addEventListener("click", () => {
+      resetMeetingFilters();
+      renderMeetings();
+      syncHashQueryState();
+    });
+    chipsRow.appendChild(clearAll);
+  }
+  elements.activeMeetingFilters.appendChild(chipsRow);
 }
 
 function ensureMeetingVisible(meetingId: string): void {
@@ -1603,6 +1954,7 @@ function ensureMeetingVisible(meetingId: string): void {
 }
 
 function renderMeetings(): void {
+  renderActiveMeetingFilterChips();
   const meetings = filteredMeetings();
   const total = meetings.length;
   const totalPages = Math.max(1, Math.ceil(total / state.meetingPageSize));
@@ -2075,7 +2427,8 @@ function appendDashboardCard(label: string, value: string, description: string):
 function renderBarChart(
   title: string,
   description: string,
-  items: { label: string; value: number }[],
+  items: { label: string; value: number; displayValue?: string }[],
+  maxOverride?: number,
 ): HTMLElement {
   const section = document.createElement("section");
   section.className = "dashboard-chart";
@@ -2088,7 +2441,8 @@ function renderBarChart(
   list.className = "dashboard-bars";
   list.setAttribute("role", "list");
   list.setAttribute("aria-label", title);
-  const maxValue = Math.max(...items.map((item) => item.value), 0);
+  const computedMax = Math.max(...items.map((item) => item.value), 0);
+  const maxValue = maxOverride !== undefined ? Math.max(maxOverride, computedMax) : computedMax;
   if (items.length === 0 || maxValue === 0) {
     list.appendChild(renderEmptyRelation("Geen dashboarddata beschikbaar voor deze grafiek."));
   } else {
@@ -2101,82 +2455,19 @@ function renderBarChart(
       const label = document.createElement("span");
       label.textContent = item.label;
       const value = document.createElement("strong");
-      value.textContent = formatNumber(item.value);
+      value.textContent = item.displayValue ?? formatNumber(item.value);
       meta.append(label, value);
       const track = document.createElement("div");
       track.className = "dashboard-bar-track";
       const fill = document.createElement("span");
       fill.className = "dashboard-bar-fill";
-      fill.style.width = `${Math.max((item.value / maxValue) * 100, 2)}%`;
+      fill.style.width = `${item.value > 0 ? Math.max((item.value / maxValue) * 100, 2) : 0}%`;
       track.appendChild(fill);
       row.append(meta, track);
       list.appendChild(row);
     }
   }
   section.append(heading, descriptionElement, list);
-  return section;
-}
-
-function renderLineChart(
-  title: string,
-  description: string,
-  items: { label: string; value: number }[],
-): HTMLElement {
-  const section = document.createElement("section");
-  section.className = "dashboard-chart dashboard-chart--line";
-  const heading = document.createElement("h3");
-  heading.textContent = title;
-  const descriptionElement = document.createElement("p");
-  descriptionElement.className = "muted";
-  descriptionElement.textContent = description;
-  const maxValue = Math.max(...items.map((item) => item.value), 0);
-  if (items.length === 0 || maxValue === 0) {
-    section.append(heading, descriptionElement, renderEmptyRelation("Geen dashboarddata beschikbaar voor deze grafiek."));
-    return section;
-  }
-
-  const width = 640;
-  const height = 220;
-  const padding = 28;
-  const plotWidth = width - padding * 2;
-  const plotHeight = height - padding * 2;
-  const points = items.map((item, index) => {
-    const x = items.length === 1 ? width / 2 : padding + (index / (items.length - 1)) * plotWidth;
-    const y = height - padding - (item.value / maxValue) * plotHeight;
-    return { ...item, x, y };
-  });
-  const pointString = points.map((point) => `${point.x},${point.y}`).join(" ");
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-  svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", `${title}: ${items.map((item) => `${item.label} ${formatNumber(item.value)}`).join(", ")}`);
-
-  const axis = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
-  axis.setAttribute("points", `${padding},${padding} ${padding},${height - padding} ${width - padding},${height - padding}`);
-  axis.setAttribute("class", "dashboard-line-axis");
-  svg.appendChild(axis);
-
-  const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
-  line.setAttribute("points", pointString);
-  line.setAttribute("class", "dashboard-line-path");
-  svg.appendChild(line);
-
-  for (const point of points) {
-    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-    circle.setAttribute("cx", String(point.x));
-    circle.setAttribute("cy", String(point.y));
-    circle.setAttribute("r", "4");
-    circle.setAttribute("class", "dashboard-line-point");
-    const titleElement = document.createElementNS("http://www.w3.org/2000/svg", "title");
-    titleElement.textContent = `${point.label}: ${formatNumber(point.value)}`;
-    circle.appendChild(titleElement);
-    svg.appendChild(circle);
-  }
-
-  const summary = document.createElement("p");
-  summary.className = "muted dashboard-chart-summary";
-  summary.textContent = items.map((item) => `${item.label}: ${formatNumber(item.value)}`).join(" | ");
-  section.append(heading, descriptionElement, svg, summary);
   return section;
 }
 
@@ -2202,6 +2493,30 @@ interface EmptyMeetingsReport {
   findings?: EmptyMeetingFindingRow[];
 }
 
+interface HarvestRunRow extends UnknownRecord {
+  id?: string | null;
+  mode?: string | null;
+  started_at?: string | null;
+  finished_at?: string | null;
+  documents_seen?: number | null;
+  documents_normalized?: number | null;
+  meetings_seen?: number | null;
+  agenda_items_seen?: number | null;
+  quality_issues_detected?: number | null;
+  status?: string | null;
+}
+
+function formatRunDuration(startedAt: unknown, finishedAt: unknown): string {
+  const startMs = Date.parse(pick(startedAt));
+  const endMs = Date.parse(pick(finishedAt));
+  if (Number.isNaN(startMs) || Number.isNaN(endMs) || endMs < startMs) return "-";
+  const totalSec = Math.round((endMs - startMs) / 1000);
+  if (totalSec < 60) return `${totalSec}s`;
+  const mins = Math.floor(totalSec / 60);
+  const secs = totalSec % 60;
+  return `${mins}m ${secs}s`;
+}
+
 function renderTableFallbackRow(tbody: HTMLElement, colSpan: number, message: string): void {
   tbody.replaceChildren();
   const row = document.createElement("tr");
@@ -2214,6 +2529,7 @@ function renderTableFallbackRow(tbody: HTMLElement, colSpan: number, message: st
 async function renderFindingTables(): Promise<void> {
   const unlinkedBody = elements.unlinkedDocumentsBody;
   const meetingsBody = elements.meetingsWithoutDocumentsBody;
+  const runsBody = elements.harvestRunsBody;
   const v = datasetVersionToken(state.data?.latest);
   try {
     const unlinkedResponse = await fetch(withVersionParam(`${DATA_BASE}/quality/unlinked_documents.json`, v));
@@ -2256,11 +2572,147 @@ async function renderFindingTables(): Promise<void> {
     } else {
       renderTableFallbackRow(meetingsBody, 3, "Rapport nog niet beschikbaar in deze export.");
     }
+
+    const runsResponse = await fetch(withVersionParam(`${DATA_BASE}/harvest_runs.jsonl`, v));
+    if (runsResponse.ok) {
+      const runs = parseJsonl<HarvestRunRow>(await runsResponse.text(), "harvest_runs.jsonl")
+        .sort((a, b) => pick(b.started_at).localeCompare(pick(a.started_at)))
+        .slice(0, 10);
+      runsBody.replaceChildren();
+      if (runs.length > 0) {
+        for (const run of runs) {
+          const row = document.createElement("tr");
+          row.appendChild(createCell(formatDateTime(run.started_at)));
+          row.appendChild(createCell(text(run.mode, "-")));
+          row.appendChild(createCell(formatRunDuration(run.started_at, run.finished_at)));
+          row.appendChild(createCell(formatNumber(run.documents_seen ?? run.documents_normalized)));
+          row.appendChild(createCell(formatNumber(run.meetings_seen)));
+          row.appendChild(createCell(formatNumber(run.agenda_items_seen)));
+          const rawStatus = pick(run.status);
+          const issues = Number(run.quality_issues_detected ?? 0);
+          const statusText =
+            rawStatus === "success"
+              ? issues > 0
+                ? `Geslaagd (${issues} bevindingen)`
+                : "Geslaagd"
+              : text(rawStatus, "-");
+          row.appendChild(createCell(statusText));
+          runsBody.appendChild(row);
+        }
+      } else {
+        renderTableFallbackRow(runsBody, 7, "Geen harvest-runs gevonden in harvest_runs.jsonl.");
+      }
+    } else {
+      renderTableFallbackRow(runsBody, 7, "Harvest-runs nog niet beschikbaar in deze export.");
+    }
   } catch (error) {
     console.error("Failed to render finding tables", error);
     renderTableFallbackRow(unlinkedBody, 4, "Kon rapport niet laden.");
     renderTableFallbackRow(meetingsBody, 3, "Kon rapport niet laden.");
+    renderTableFallbackRow(runsBody, 7, "Kon harvest-runs niet laden.");
   }
+}
+
+function computeLinkageCoverageByYear(documents: DocumentRecord[]): {
+  label: string;
+  value: number;
+  displayValue: string;
+}[] {
+  const byYear = new Map<string, { total: number; linked: number }>();
+  for (const doc of documents) {
+    const year = extractIsoYear(getDocumentDate(doc));
+    if (!year) continue;
+    const entry = byYear.get(year) ?? { total: 0, linked: 0 };
+    entry.total += 1;
+    if (relationLabelsForDocument(doc).length > 0) entry.linked += 1;
+    byYear.set(year, entry);
+  }
+  return [...byYear.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([year, stats]) => {
+      const ratio = stats.total > 0 ? stats.linked / stats.total : 0;
+      return {
+        label: year,
+        value: Math.round(ratio * 1000) / 10,
+        displayValue: `${formatRatioPercent(ratio)} (${formatNumber(stats.linked)}/${formatNumber(stats.total)})`,
+      };
+    });
+}
+
+function computeMetadataCompletenessItems(
+  data: PublicDataSet,
+  sizeSummary: { knownCount: number; unknownCount: number },
+): { label: string; value: number; displayValue: string }[] {
+  const docCount = data.documents.length;
+  const specificTypeCount = data.documents.filter((doc) => {
+    const src = foldDiacritics(pick(doc.document_type));
+    const compact = getCompactType(doc);
+    return (Boolean(src) && src !== "overig" && src !== "onbekend") || (!isUnknownType(compact) && compact !== "other");
+  }).length;
+  const specificTypeRatio = docCount > 0 ? specificTypeCount / docCount : 0;
+
+  const totalForSize = sizeSummary.knownCount + sizeSummary.unknownCount;
+  const sizeRatio = totalForSize > 0 ? sizeSummary.knownCount / totalForSize : 0;
+
+  const heldMeetings = data.meetings.filter((meeting) => !isFutureMeeting(meeting));
+  const heldWithAgenda = heldMeetings.filter(
+    (meeting) => agendaItemIdsForMeeting(getMeetingId(meeting)).length > 0,
+  ).length;
+  const agendaRatio = heldMeetings.length > 0 ? heldWithAgenda / heldMeetings.length : 0;
+
+  const meetingDocRels = data.meetingDocumentRelations;
+  const itemDocRels = data.meetingItemDocumentRelations;
+  const totalRels = meetingDocRels.length + itemDocRels.length;
+  let validRels = 0;
+  for (const rel of meetingDocRels) {
+    const mId = pick(rel.meeting_id, rel.meeting_source_id);
+    const dId = pick(rel.document_id, rel.document_source_id);
+    if (state.indexes?.meetingsById.has(mId) && state.indexes?.documentsById.has(dId)) validRels += 1;
+  }
+  for (const rel of itemDocRels) {
+    const iId = pick(rel.meeting_item_id, rel.meeting_item_source_id);
+    const dId = pick(rel.document_id, rel.document_source_id);
+    if (state.indexes?.agendaItemsById.has(iId) && state.indexes?.documentsById.has(dId)) validRels += 1;
+  }
+  const relIntegrityRatio = totalRels > 0 ? validRels / totalRels : 1;
+
+  return [
+    {
+      label: "Specifiek documenttype (niet Overig)",
+      value: Math.round(specificTypeRatio * 1000) / 10,
+      displayValue: formatRatioPercent(specificTypeRatio),
+    },
+    {
+      label: "Bestandsgrootte bekend",
+      value: Math.round(sizeRatio * 1000) / 10,
+      displayValue: formatRatioPercent(sizeRatio),
+    },
+    {
+      label: "Gehouden vergaderingen met agenda",
+      value: Math.round(agendaRatio * 1000) / 10,
+      displayValue: formatRatioPercent(agendaRatio),
+    },
+    {
+      label: "Relatie-integriteit (geldige verwijzingen)",
+      value: Math.round(relIntegrityRatio * 1000) / 10,
+      displayValue: formatRatioPercent(relIntegrityRatio),
+    },
+  ];
+}
+
+function computeMeetingsByBodyLayer(meetings: MeetingRecord[]): { label: string; value: number }[] {
+  const counts = { raad: 0, commissie: 0, college: 0, overig: 0 };
+  for (const meeting of meetings) {
+    const kind = getMeetingBodyKind(meeting);
+    counts[kind] += 1;
+  }
+  const items = [
+    { label: "Gemeenteraad", value: counts.raad },
+    { label: "Commissies", value: counts.commissie },
+    { label: "College B&W", value: counts.college },
+  ];
+  if (counts.overig > 0) items.push({ label: "Overig", value: counts.overig });
+  return items;
 }
 
 function renderDashboard(): void {
@@ -2291,22 +2743,53 @@ function renderDashboard(): void {
   appendDashboardCard("Organisatie", formatNumber(totals.organization_positions ?? data.organizationPositions.length), "Alleen aggregate aantallen voor personen, rollen, groepen en posities.");
 
   const documentsByYear = dashboardYearData(dashboard?.documents_by_year, data.documents, "publication_datetime", "date_published", "publication_date", "document_date", "date", "retrieved_at");
-  const meetingsByYear = dashboardYearData(dashboard?.meetings_by_year, data.meetings, "date", "start_date", "publication_date");
-  const itemsByYear = dashboardMeetingItemsByYear(dashboard?.meeting_items_by_year);
   const documentsByType = dashboardDocumentTypeData(dashboard?.documents_by_type);
   const documentsBySize = dashboardSizeBucketData(dashboard?.documents_by_size_bucket);
+  const coverageByYear = computeLinkageCoverageByYear(data.documents);
+  const completenessItems = computeMetadataCompletenessItems(data, sizeSummary);
+  const meetingsByLayer = computeMeetingsByBodyLayer(data.meetings);
 
   clearElement(elements.dashboardCharts);
   elements.dashboardCharts.append(
-    renderBarChart("Documenten per jaar", "Verdeling van documentmetadata over publicatie- of documentjaar.", documentsByYear.map((item) => ({ label: text(item.year), value: Number(item.count) || 0 }))),
-    renderLineChart("Trend documenten per jaar", "Zelfde data als de staafgrafiek, maar als eenvoudige trendlijn.", documentsByYear.map((item) => ({ label: text(item.year), value: Number(item.count) || 0 }))),
-    renderBarChart("Top documenttypen", "Meest voorkomende typen in de publieke documentexport.", documentsByType.map((item) => ({ label: text(item.document_type), value: Number(item.count) || 0 }))),
-    renderBarChart("Vergaderingen per jaar", "Jaarverdeling van de vergaderexport.", meetingsByYear.map((item) => ({ label: text(item.year), value: Number(item.count) || 0 }))),
-    renderBarChart("Agendapunten per jaar", "Jaarverdeling van de agenda-item export.", itemsByYear.map((item) => ({ label: text(item.year), value: Number(item.count) || 0 }))),
-    renderBarChart("Documentgrootte", "Verdeling op basis van bekende file-size metadata, onbekend blijft zichtbaar.", documentsBySize.map((item) => ({ label: text(item.bucket), value: Number(item.count) || 0 }))),
+    renderBarChart(
+      "Koppelingsdekking per jaar (%)",
+      "Aandeel documenten met een openbare vergader- of agendakoppeling (vóór 2023 drukken B&W-stukken het gemiddelde).",
+      coverageByYear,
+      100,
+    ),
+    renderBarChart(
+      "Metadata-volledigheid (%)",
+      "Dekking van specifieke documenttypen, bestandsgroottes, agenda's en referentiële integriteit.",
+      completenessItems,
+      100,
+    ),
+    renderBarChart(
+      "Vergaderingen per bestuurslaag",
+      "Verdeling van openbare vergaderingen over gemeenteraad, commissies en college B&W.",
+      meetingsByLayer,
+    ),
+    renderBarChart(
+      "Documenten per jaar",
+      "Verdeling van documentmetadata over publicatie- of documentjaar.",
+      documentsByYear.map((item) => ({ label: text(item.year), value: Number(item.count) || 0 })),
+    ),
+    renderBarChart(
+      "Top documenttypen",
+      "Meest voorkomende typen in de publieke documentexport.",
+      documentsByType.map((item) => ({ label: text(item.document_type), value: Number(item.count) || 0 })),
+    ),
+    renderBarChart(
+      "Documentgrootte",
+      "Verdeling op basis van bekende file-size metadata, onbekend blijft zichtbaar.",
+      documentsBySize.map((item) => ({ label: text(item.bucket), value: Number(item.count) || 0 })),
+    ),
   );
 
-  renderFindingTables();
+  const versionKey = datasetVersionToken(data.latest) || "__default__";
+  if (state.findingTablesLoadedVersion !== versionKey) {
+    state.findingTablesLoadedVersion = versionKey;
+    void renderFindingTables();
+  }
 }
 
 function renderSummaryCard(label: string, value: number, description: string): HTMLElement {
@@ -2428,21 +2911,11 @@ function renderOrganizationGroups(groups: OrganizationGroupRecord[], memberships
       const docsBtn = document.createElement("button");
       docsBtn.type = "button";
       docsBtn.className = "link-button";
-      docsBtn.textContent = `Bekijk ${instrumentIds.length} moties/vragen`;
+      docsBtn.textContent = "Bekijk vermelde moties/vragen →";
       docsBtn.addEventListener("click", () => {
-        elements.searchInput.value = "";
-        elements.typeFilter.value = "";
-        state.documentYearFilter = "";
-        elements.yearFilter.value = "";
-        state.documentOrganFilter = "";
-        elements.organFilter.value = "";
-        state.documentOutcomeFilter = "";
-        elements.outcomeFilter.value = "";
-        state.documentPersonFilter = "";
-        state.documentPersonLabel = "";
+        resetDocumentFilters();
         state.documentPartyFilter = groupId;
         elements.partyFilter.value = groupId;
-        state.currentPage = 1;
         applyFilters();
         setActiveView("documents", true, true);
       });
@@ -2587,21 +3060,11 @@ function renderOrganizationPositions(positions: OrganizationPositionRecord[]): v
       const personDocsBtn = document.createElement("button");
       personDocsBtn.type = "button";
       personDocsBtn.className = "link-button";
-      personDocsBtn.textContent = `Bekijk ${personDocCount} vermelde vragen/moties`;
+      personDocsBtn.textContent = "Bekijk vermelde vragen/moties →";
       personDocsBtn.addEventListener("click", () => {
-        elements.searchInput.value = "";
-        elements.typeFilter.value = "";
-        state.documentYearFilter = "";
-        elements.yearFilter.value = "";
-        state.documentOrganFilter = "";
-        elements.organFilter.value = "";
-        state.documentPartyFilter = "";
-        elements.partyFilter.value = "";
-        state.documentOutcomeFilter = "";
-        elements.outcomeFilter.value = "";
+        resetDocumentFilters();
         state.documentPersonFilter = matchedPersonKey;
         state.documentPersonLabel = personRow.displayName;
-        state.currentPage = 1;
         applyFilters();
         setActiveView("documents", true, true);
       });
@@ -2625,37 +3088,13 @@ function renderCrossSearchResults(
 ): void {
   const trimmed = rawQuery.trim();
   const tokens = tokenizeQuery(trimmed);
-  const showPersonBanner = !includeDocuments && Boolean(state.documentPersonFilter);
-  if (tokens.length === 0 && !showPersonBanner) {
+  if (tokens.length === 0) {
     container.hidden = true;
     container.replaceChildren();
     return;
   }
 
   container.replaceChildren();
-  if (showPersonBanner) {
-    const banner = document.createElement("div");
-    banner.className = "active-filter-banner";
-    const labelSpan = document.createElement("span");
-    labelSpan.textContent = `Indiener vermeld in titel: ${state.documentPersonLabel || state.documentPersonFilter}`;
-    const clearBtn = document.createElement("button");
-    clearBtn.type = "button";
-    clearBtn.className = "secondary-button";
-    clearBtn.textContent = "Wis indienerfilter";
-    clearBtn.addEventListener("click", () => {
-      state.documentPersonFilter = "";
-      state.documentPersonLabel = "";
-      state.currentPage = 1;
-      applyFilters();
-      syncHashQueryState();
-    });
-    banner.append(labelSpan, clearBtn);
-    container.appendChild(banner);
-    if (tokens.length === 0) {
-      container.hidden = false;
-      return;
-    }
-  }
 
   const matchedDocuments = includeDocuments
     ? sortDocuments(
@@ -2688,9 +3127,7 @@ function renderCrossSearchResults(
     matchedGroups.length === 0 &&
     matchedPersons.length === 0
   ) {
-    if (!includeDocuments && showPersonBanner) {
-      container.hidden = false;
-    } else if (includeDocuments) {
+    if (includeDocuments) {
       container.hidden = false;
       container.replaceChildren(renderEmptyRelation("Geen resultaten gevonden in documenten, vergaderingen of organisatie."));
     } else {
@@ -2701,7 +3138,7 @@ function renderCrossSearchResults(
   }
 
   container.hidden = false;
-  if (!showPersonBanner) container.replaceChildren();
+  container.replaceChildren();
 
   if (includeDocuments && matchedDocuments.length > 0) {
     const groupEl = document.createElement("div");
@@ -2841,8 +3278,8 @@ function renderOverview(): void {
   const recentPast = scopedMeetings
     .filter((m) => !isFutureMeeting(m))
     .sort((a, b) => timestamp(getMeetingDate(b)) - timestamp(getMeetingDate(a)))
-    .slice(0, Math.max(6 - upcoming.length, 3));
-  const highlightedMeetings = [...upcoming, ...recentPast].slice(0, 6);
+    .slice(0, Math.max(3 - upcoming.length, 3));
+  const highlightedMeetings = [...upcoming, ...recentPast].slice(0, 3);
 
   elements.overviewMeetingsList.replaceChildren();
   if (highlightedMeetings.length === 0) {
@@ -2852,31 +3289,35 @@ function renderOverview(): void {
       const mId = getMeetingId(meeting);
       const bodyKind = getMeetingBodyKind(meeting);
       const article = document.createElement("article");
-      article.className = "relation-card relation-card--actionable";
-      const heading = document.createElement("h4");
-      heading.textContent = getMeetingTitle(meeting);
+      article.className = "overview-meeting-card";
+
+      const top = document.createElement("div");
+      top.className = "overview-meeting-card__top";
+      const dateSpan = document.createElement("span");
+      dateSpan.className = "overview-meeting-card__date";
+      dateSpan.textContent = formatDate(getMeetingDate(meeting));
       const badge = document.createElement("span");
       badge.className = `badge badge--${bodyKind}`;
       badge.textContent = bodyKindLabel(bodyKind);
-      heading.append(document.createTextNode(" "), badge);
+      top.append(dateSpan, badge);
+
+      const titleBtn = document.createElement("button");
+      titleBtn.type = "button";
+      titleBtn.className = "link-button overview-meeting-card__title";
+      titleBtn.textContent = getMeetingTitle(meeting);
+      titleBtn.addEventListener("click", () => {
+        setActiveView("meetings", true, false);
+        selectMeeting(meeting, true);
+      });
 
       const meta = document.createElement("p");
-      meta.className = "muted";
+      meta.className = "overview-meeting-card__meta";
       meta.textContent = [
-        formatDate(getMeetingDate(meeting)),
         `${agendaItemIdsForMeeting(mId).length} agendapunten`,
         `${linkedDocumentIdsForMeeting(mId).length} documenten`,
       ].join(" · ");
 
-      const openBtn = document.createElement("button");
-      openBtn.type = "button";
-      openBtn.className = "link-button";
-      openBtn.textContent = "Bekijk vergaderdetails";
-      openBtn.addEventListener("click", () => {
-        setActiveView("meetings", true, false);
-        selectMeeting(meeting, true);
-      });
-      article.append(heading, meta, openBtn);
+      article.append(top, titleBtn, meta);
       elements.overviewMeetingsList.appendChild(article);
     }
   }
@@ -2893,10 +3334,10 @@ function renderOverview(): void {
       return cType === "proposal" || cType === "decision" || cType === "raadsvoorstel" || cType === "raadsbesluit";
     })
     .sort(byNewest)
-    .slice(0, 5)
+    .slice(0, 6)
     .map(primaryDocumentHashId);
   elements.overviewProposalsList.replaceChildren(
-    createDocumentList(proposalIds, "Geen recente raadsvoorstellen of besluiten gevonden."),
+    createCompactStreamList(proposalIds, "Geen recente raadsvoorstellen of besluiten gevonden."),
   );
 
   const motionIds = scopedDocs
@@ -2906,10 +3347,10 @@ function renderOverview(): void {
       return cType === "motion" || cType === "amendment" || sType.includes("motie") || sType.includes("amendement");
     })
     .sort(byNewest)
-    .slice(0, 5)
+    .slice(0, 6)
     .map(primaryDocumentHashId);
   elements.overviewMotionsList.replaceChildren(
-    createDocumentList(motionIds, "Geen recente moties of amendementen gevonden."),
+    createCompactStreamList(motionIds, "Geen recente moties of amendementen gevonden."),
   );
 
   const questionIds = scopedDocs
@@ -2919,10 +3360,10 @@ function renderOverview(): void {
       return cType === "question" || cType === "answer" || sType.includes("vragen") || sType.includes("beantwoording");
     })
     .sort(byNewest)
-    .slice(0, 5)
+    .slice(0, 6)
     .map(primaryDocumentHashId);
   elements.overviewQuestionsList.replaceChildren(
-    createDocumentList(questionIds, "Geen recente raadsvragen gevonden."),
+    createCompactStreamList(questionIds, "Geen recente raadsvragen gevonden."),
   );
 }
 
@@ -3153,6 +3594,47 @@ function attachEvents(): void {
     renderOverview();
     syncHashQueryState();
   });
+  elements.overviewMoreMeetings.addEventListener("click", () => {
+    resetMeetingFilters();
+    state.meetingScopeFilter = state.overviewScope === "all" ? "all" : "raad-commissie";
+    elements.meetingScopeFilter.value = state.meetingScopeFilter;
+    setActiveView("meetings", true, true);
+    renderMeetings();
+  });
+  const openOverviewStreamInDocuments = (preferredCompactTypes: string[], fallbackQuery: string) => {
+    resetDocumentFilters();
+    const availableValues = new Set(Array.from(elements.typeFilter.options).map((opt) => opt.value));
+    const matchedType = preferredCompactTypes.find((candidate) => availableValues.has(candidate)) ?? "";
+    if (matchedType) {
+      elements.typeFilter.value = matchedType;
+    } else {
+      elements.searchInput.value = fallbackQuery;
+    }
+    applyFilters();
+    setActiveView("documents", true, true);
+  };
+  elements.overviewMoreProposals.addEventListener("click", () => {
+    openOverviewStreamInDocuments(["proposal", "raadsvoorstel"], "raadsvoorstel");
+  });
+  elements.overviewMoreMotions.addEventListener("click", () => {
+    openOverviewStreamInDocuments(["motion", "motie"], "motie");
+  });
+  elements.overviewMoreQuestions.addEventListener("click", () => {
+    openOverviewStreamInDocuments(["question", "raadsvragen"], "vragen");
+  });
+
+  elements.toggleDocumentFilters.addEventListener("click", () => {
+    const nextHidden = !elements.documentFiltersDrawer.hidden;
+    elements.documentFiltersDrawer.hidden = nextHidden;
+    elements.toggleDocumentFilters.setAttribute("aria-expanded", nextHidden ? "false" : "true");
+    renderActiveDocumentFilterChips();
+  });
+  elements.toggleMeetingFilters.addEventListener("click", () => {
+    const nextHidden = !elements.meetingFiltersDrawer.hidden;
+    elements.meetingFiltersDrawer.hidden = nextHidden;
+    elements.toggleMeetingFilters.setAttribute("aria-expanded", nextHidden ? "false" : "true");
+    renderActiveMeetingFilterChips();
+  });
 
   elements.searchInput.addEventListener("input", () => {
     state.currentPage = 1;
@@ -3288,9 +3770,7 @@ function hydrateViewerFromDataset(dataset: PublicDataSet, isInitialPaint: boolea
   populateFilterDropdowns();
   renderSummary();
   renderOverview();
-  if (isInitialPaint) {
-    renderDashboard();
-  }
+  renderDashboard();
   applyFilters();
   renderMeetings();
   renderOrganization();

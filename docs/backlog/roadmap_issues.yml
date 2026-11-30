@@ -14,6 +14,9 @@ labels:
   - name: "phase:4-parties-scaling"
     color: "8250df"
     description: "Milestone 4: Party/member attribution and static performance scaling"
+  - name: "phase:5-ux-refinement"
+    color: "0969da"
+    description: "Milestone 5 (v2.1.0): Compact filter bars, scannable Overzicht, Raadsperiodes, and Datakwaliteit dimensions"
   - name: "priority:p0"
     color: "b60205"
     description: "Critical live bug, broken contract, or operational harvest blocker"
@@ -49,6 +52,9 @@ milestones:
   - id: M4
     title: "M4: Party Attribution & Static Scaling"
     description: "Link parties and council members to motions, amendments, and questions with honest provenance badges, and optimize browser caching & progressive loading."
+  - id: M5
+    title: "M5: Compact UX, Raadsperiodes & Datakwaliteit v2.1"
+    description: "Consolidate multi-row filter panels into single-row toolbars with collapsible secondary filters, streamline Overzicht, replace Organisatie person counts with neutral links + Raadsperiode filtering, and enrich Datakwaliteit dimensions."
 
 issues:
   - key: ORM-01
@@ -310,3 +316,66 @@ issues:
       - "Fetch latest.json first (with no-cache revalidation) and append ?v={harvest_run_id} to immutable/revalidated data URLs so browsers cache unchanged JSONL files across visits."
       - "Render Overzicht, Datakwaliteit, Vergaderingen, and Organisatie progressively before historical document shards finish loading."
       - "Evaluate and implement year-partitioned or recent-vs-archive document exports if total JSONL payload exceeds target first-load budget."
+
+  - key: ORM-16
+    title: "[ORM-16] Consolidate Documenten and Vergaderingen into single-row toolbars with collapsible filters and clean table columns"
+    milestone: M5
+    status: completed
+    labels: ["phase:5-ux-refinement", "priority:p1", "area:viewer"]
+    summary: >
+      Eliminate the tall two-row 'Zoeken en filteren' panels on Documenten and Vergaderingen by merging search and
+      primary filters into a single-row toolbar inside the table panel, tucking secondary filters behind a 'Filters'
+      toggle with active dismissal chips, moving Sorteer/Per pagina to pagination, and hiding the duplicate Bestand column.
+    evidence:
+      - "Eight controls on Documenten and seven on Vergaderingen wrap onto two tall rows and duplicate the visible record count."
+      - "The Bestand column repeats the document title + '.pdf' while cramping Titel en context."
+    acceptance_criteria:
+      - "Keep Documenten and Vergaderingen primary search + 2 key filters + 'Filters' toggle on a single compact row."
+      - "Render active filter chips with one-click removal and 'Wis filters' whenever secondary filters are active."
+      - "Move Sorteer and Per pagina controls inline with pagination and hide the redundant Bestand table column by default (preserving Bestand in Documentdetail)."
+
+  - key: ORM-17
+    title: "[ORM-17] Redesign Overzicht with a horizontal meetings strip, scannable compact rows, and cleaned display titles"
+    milestone: M5
+    status: completed
+    labels: ["phase:5-ux-refinement", "priority:p1", "area:viewer"]
+    summary: >
+      Make Overzicht scannable in seconds by placing upcoming/recent council meetings in a 3-card top strip, rendering
+      proposals, motions, and questions as compact single-row lists without repeated action buttons, and stripping
+      boilerplate prefixes ('Besluitblad +', 'Beantwoording door het college...') in overview labels.
+    evidence:
+      - "Four quadrants of boxed relation-cards with repeated 'Bekijk documentdetails' buttons create ~80 lines of dense visual noise."
+      - "Administrative prefixes obscure the actual policy topic on Overzicht cards."
+    acceptance_criteria:
+      - "Display upcoming/recent Raad & Commissie meetings as a 3-column horizontal strip above a 3-column compact stream grid."
+      - "Render compact clickable document rows in Overzicht with date, concise display title (full official title preserved on hover and in detail), compact badge, and a 'Bekijk alle ...' footer link per section."
+
+  - key: ORM-18
+    title: "[ORM-18] Add municipal Raadsperiode filter (2018-2022, 2022-2026, 2026-2030) and remove person scoreboard counts in Organisatie"
+    milestone: M5
+    status: completed
+    labels: ["phase:5-ux-refinement", "priority:p1", "area:viewer"]
+    summary: >
+      Replace raw person instrument counts in Organisatie with neutral uncounted links, add exact municipal council-term
+      (Raadsperiode) filtering cut on installation dates, and display a factual context note when filtering political instruments.
+    evidence:
+      - "Raw counts under council member names ('Bekijk 28 vermelde vragen/moties') invite misleading activity comparisons across coalition/opposition roles and terms."
+      - "Council composition and coalition/opposition roles shift at municipal elections in late March (2022-03-30, 2026-03-31 in Huizen), not calendar years."
+    acceptance_criteria:
+      - "Support filtering Documenten and Vergaderingen by Raadsperiode (2026-2030, 2022-2026, 2018-2022) alongside individual calendar years."
+      - "Replace counted person links in Organisatie with neutral 'Vermelde stukken bekijken ->' links."
+      - "Show a concise neutral context banner when filtering by Fractie or Indiener explaining title-mention scope and council-term context."
+
+  - key: ORM-19
+    title: "[ORM-19] Upgrade Datakwaliteit with yearly linkage ratios, metadata completeness, body distribution, and harvest run history"
+    milestone: M5
+    status: completed
+    labels: ["phase:5-ux-refinement", "priority:p2", "area:viewer", "area:contracts"]
+    summary: >
+      Replace the duplicate 'Trend documenten per jaar' chart on Datakwaliteit with actionable quality dimensions:
+      yearly linkage coverage (%), metadata completeness metrics, meeting distribution by governing body, and recent harvest runs.
+    evidence:
+      - "Datakwaliteit currently plots 'Documenten per jaar' twice (bar + line) while omitting linkage rate per year, 'Overig' type ratio, body_kind split, and harvest_runs.jsonl telemetry."
+    acceptance_criteria:
+      - "Add yearly linkage coverage (%) chart (2018-2026), metadata completeness chart, and meetings-by-body_kind chart."
+      - "Load harvest_runs.jsonl (version-cached) and display a compact table of recent harvest runs with timestamp, mode, duration, seen records, and status."

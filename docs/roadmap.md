@@ -68,3 +68,12 @@ Focus: connect political parties and council members to their motions, amendment
 
 - **ORM-14** *(Completed in M4)* — Probed `/documents/{documentId}/persons` on Huizen (confirming it leaks the unscoped global 99-person `/persons` directory and guarding against it via `detect_unscoped_person_subcollection()`), extracted explicitly badged outcome (`Aangenomen`, `Verworpen`, `Ingetrokken`, `Aangehouden`) and disambiguated party/member mentions from official `Motie`, `Amendement`, and `Raadsvraag` titles into `quality/political_attribution.json`, and cross-linked `Organisatie` fracties, raadsleden, and commissies to council instruments and meetings.
 - **ORM-15** *(Completed in M4)* — Replaced `fetch(..., { cache: "no-store" })` with manifest-versioned caching (`latest.json` `no-cache` ETag revalidation + `?v={harvest_run_id}` and immutable `?v={documents_archive_hash}`), partitioned `documents_recent.jsonl` (`2025`–`2026`) vs `documents_archive.jsonl` (`2018`–`2024`), and enabled two-stage progressive loading via `loadPublicDataProgressively()` (`#56`, `#58`).
+
+### Milestone 5 — Compact UX, Raadsperiodes & Datakwaliteit v2.1 (`M5`)
+
+Focus: refine visual density, single-row filter ergonomics, political/historical term context (`Raadsperiode`), and actionable data-quality telemetry for `v2.1.0`.
+
+- **ORM-16** *(Completed in M5)* — Consolidate `Documenten` and `Vergaderingen` into single-row toolbars inside the list panel, tuck secondary filters behind a `Filters` toggle with active filter chips, move `Sorteer` / `Per pagina` to pagination, and hide the duplicate `Bestand` column in the table.
+- **ORM-17** *(Completed in M5)* — Streamline `Overzicht` with a 3-card horizontal meetings strip, scannable single-row document lists without repeated buttons, and concise display titles stripping administrative boilerplate prefixes.
+- **ORM-18** *(Completed in M5)* — Add municipal `Raadsperiode` (`2026–2030`, `2022–2026`, `2018–2022`) filtering cut on council installation dates, replace raw person counts in `Organisatie` with neutral links, and show a factual context note when filtering by party or member.
+- **ORM-19** *(Completed in M5)* — Replace the duplicate `Documenten per jaar` line chart on `Datakwaliteit` with yearly linkage coverage (`%`), metadata completeness metrics, governing-body (`body_kind`) distribution, and recent `harvest_runs.jsonl` execution history.

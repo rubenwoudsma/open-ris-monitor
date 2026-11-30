@@ -132,15 +132,15 @@ def test_repository_roadmap_backlog_is_valid_and_complete() -> None:
     backlog = load_backlog(Path("docs/backlog/roadmap_issues.yml"))
 
     assert backlog.repository == "rubenwoudsma/open-ris-monitor"
-    assert [m.id for m in backlog.milestones] == ["M1", "M2", "M3", "M4"]
-    assert len(backlog.issues) == 15
+    assert [m.id for m in backlog.milestones] == ["M1", "M2", "M3", "M4", "M5"]
+    assert len(backlog.issues) == 19
 
     dry_run = sync_backlog(backlog, apply=False, include_completed=False)
     assert dry_run["mode"] == "dry-run"
     assert dry_run["issues_selected"] == 0
 
     all_dry_run = sync_backlog(backlog, apply=False, include_completed=True)
-    assert all_dry_run["issues_selected"] == 15
+    assert all_dry_run["issues_selected"] == 19
     summary_md = format_markdown_summary(all_dry_run)
     assert "ORM-06" in summary_md
     assert "ORM-15" in summary_md
@@ -167,7 +167,7 @@ def test_sync_backlog_apply_is_idempotent_across_reruns() -> None:
         session=fake_session,  # type: ignore[arg-type]
     )
     created_issue_actions = [a for a in first["actions"] if a["kind"] == "issue"]
-    assert len(created_issue_actions) == 15
+    assert len(created_issue_actions) == 19
     assert all(a["action"].startswith("created (") for a in created_issue_actions)
 
     posts_after_first = len(fake_session.posts)
