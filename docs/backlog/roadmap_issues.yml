@@ -118,18 +118,18 @@ issues:
   - key: ORM-05
     title: "[ORM-05] Diagnose and restore scheduled Huizen harvest stalled since November 18, 2026"
     milestone: M1
-    status: open
+    status: completed_in_phase_1
     labels: ["phase:1-stabilization", "priority:p0", "area:operations", "area:pipeline"]
     summary: >
-      Investigate why data/public/latest.json has remained at 2026-11-18T12:06:19Z, run bounded preflight and incident
-      probes against ris.gemeenteraadhuizen.nl, and restore daily scheduled public refreshes.
+      Investigate why local data/public/latest.json showed 2026-11-18T12:06:19Z, verify scheduled runs against
+      ris.gemeenteraadhuizen.nl on origin/main, and confirm daily public refreshes are healthy.
     evidence:
-      - "data/public/latest.json and harvest_runs.jsonl show the last committed public harvest ran on 2026-11-18."
-      - "Fail-closed staging preserved the Nov 18 dataset; GitHub Actions logs and api-preflight artifacts need inspection."
+      - "Local branch had diverged at 2026-11-18 before PR #131 merged on origin/main."
+      - "Verified origin/main harvest_runs.jsonl has 12 consecutive daily 'success' runs through 2026-11-30T14:11:34Z (17,753 documents) plus Harvest workflow run 46471666745 on c8d9c17."
     acceptance_criteria:
-      - "Run Harvest workflow manually with profile=quick and commit_public=false to inspect preflight/probe artifacts."
-      - "Classify root cause (upstream WAF/403/404, runner timeout, or workflow failure) using incident probe guidelines."
-      - "Restore green daily public runs or document upstream block if vendor intervention is required."
+      - "Verify preflight and Harvest workflow runs succeed against ris.gemeenteraadhuizen.nl."
+      - "Merge latest 2026-11-30 public dataset onto main with bounded quality reports."
+      - "Confirm green daily public runs, Validate, Publish site check, and Pages deployment."
 
   - key: ORM-06
     title: "[ORM-06] Implement windowed historical meeting backfill (2018-2025) and date-bounded daily relation window"
