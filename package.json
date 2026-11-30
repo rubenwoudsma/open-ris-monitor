@@ -1,4 +1,7 @@
 {
+  "name": "open-ris-monitor-viewer",
+  "version": "2.0.0",
+  "private": true,
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "pytest"

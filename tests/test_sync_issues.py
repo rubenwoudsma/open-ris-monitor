@@ -88,6 +88,8 @@ class FakeGitHubSession:
             }
             self.issues.append(record)
             return FakeGitHubResponse(record, 201)
+        if url.endswith("/comments"):
+            return FakeGitHubResponse({"id": 1, "body": json.get("body", "")}, 201)
         raise AssertionError(f"Unexpected POST URL: {url}")
 
     def patch(
@@ -214,3 +216,51 @@ def test_sync_backlog_apply_requires_token_when_missing(monkeypatch: pytest.Monk
 
     with pytest.raises(RuntimeError, match="GITHUB_TOKEN"):
         sync_backlog(backlog, apply=True)
+
+
+def test_sync_backlog_closes_resolved_legacy_issues_once_and_preserves_unrelated_open_issues() -> (
+    None
+):
+    backlog = load_backlog(Path("docs/backlog/roadmap_issues.yml"))
+    fake_session = FakeGitHubSession()
+    for num, title in (
+        (56, "Export Partitioning Strategy"),
+        (58, "Search Index Strategy"),
+        (89, "URL state voor zoek- en filterinstellingen"),
+        (98, "Add optional PDF preview to document detail view"),
+    ):
+        fake_session.issues.append({"number": num, "title": title, "body": "", "state": "open"})
+
+    first = sync_backlog(
+        backlog,
+        apply=True,
+        include_completed=True,
+        token="test-token",
+        session=fake_session,  # type: ignore[arg-type]
+    )
+    legacy_actions = [a for a in first["actions"] if a["kind"] == "legacy_issue"]
+    assert {a["key"]: a["action"] for a in legacy_actions} == {
+        "#89": "closed_by_ORM-12",
+        "#56": "closed_by_ORM-15",
+        "#58": "closed_by_ORM-15",
+    }
+    by_num = {i["number"]: i["state"] for i in fake_session.issues}
+    assert by_num[56] == "closed"
+    assert by_num[58] == "closed"
+    assert by_num[89] == "closed"
+    assert by_num[98] == "open"
+
+    comment_posts_first = [p for p in fake_session.posts if p[0].endswith("/comments")]
+    assert len(comment_posts_first) == 3
+
+    second = sync_backlog(
+        backlog,
+        apply=True,
+        include_completed=True,
+        token="test-token",
+        session=fake_session,  # type: ignore[arg-type]
+    )
+    second_legacy = [a for a in second["actions"] if a["kind"] == "legacy_issue"]
+    assert all(a["action"] == "unchanged" for a in second_legacy)
+    comment_posts_second = [p for p in fake_session.posts if p[0].endswith("/comments")]
+    assert len(comment_posts_second) == 3

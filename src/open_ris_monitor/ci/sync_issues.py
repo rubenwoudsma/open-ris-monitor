@@ -44,6 +44,7 @@ class IssueSpec:
     summary: str
     evidence: tuple[str, ...]
     acceptance_criteria: tuple[str, ...]
+    closes_legacy_issues: tuple[int, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -152,6 +153,13 @@ def load_backlog(path: Path) -> BacklogSpec:
         summary = _require_str(item, "summary", context)
         evidence = _require_str_list(item, "evidence", context)
         criteria = _require_str_list(item, "acceptance_criteria", context)
+        raw_legacy = item.get("closes_legacy_issues", [])
+        if not isinstance(raw_legacy, list) or not all(
+            isinstance(num, int) and num > 0 for num in raw_legacy
+        ):
+            raise ValueError(
+                f"Expected positive integer list for 'closes_legacy_issues' in {context}"
+            )
         issues.append(
             IssueSpec(
                 key=key,
@@ -162,6 +170,7 @@ def load_backlog(path: Path) -> BacklogSpec:
                 summary=summary,
                 evidence=evidence,
                 acceptance_criteria=criteria,
+                closes_legacy_issues=tuple(raw_legacy),
             )
         )
 
@@ -346,9 +355,12 @@ def sync_backlog(
 
     raw_issues = _paginate_get(client, f"{repo_url}/issues", params={"state": "all"})
     existing_issues_by_key: dict[str, dict[str, Any]] = {}
+    existing_issues_by_number: dict[int, dict[str, Any]] = {}
     for item in raw_issues:
         if "pull_request" in item:
             continue
+        if "number" in item:
+            existing_issues_by_number[int(item["number"])] = item
         found_key = extract_roadmap_key(
             str(item.get("title") or ""),
             str(item.get("body") or ""),
@@ -356,6 +368,7 @@ def sync_backlog(
         if found_key and found_key not in existing_issues_by_key:
             existing_issues_by_key[found_key] = item
 
+    resolved_issue_numbers: dict[str, int] = {}
     for issue in selected_issues:
         body = render_issue_body(issue)
         milestone_number = milestone_numbers[issue.milestone_id]
@@ -373,6 +386,7 @@ def sync_backlog(
             resp.raise_for_status()
             created_issue = resp.json()
             issue_number = int(created_issue["number"])
+            resolved_issue_numbers[issue.key] = issue_number
             if desired_state == "closed":
                 close_resp = client.patch(
                     f"{repo_url}/issues/{issue_number}",
@@ -393,6 +407,7 @@ def sync_backlog(
             continue
 
         issue_number = int(existing["number"])
+        resolved_issue_numbers[issue.key] = issue_number
         existing_label_names = sorted(
             str(lbl["name"])
             for lbl in (existing.get("labels") or [])
@@ -440,6 +455,49 @@ def sync_backlog(
         )
 
     if include_completed:
+        for issue in selected_issues:
+            if issue.status not in CLOSED_STATUSES or not issue.closes_legacy_issues:
+                continue
+            orm_num = resolved_issue_numbers.get(issue.key)
+            orm_ref = f"#{orm_num}" if orm_num else issue.key
+            for legacy_num in issue.closes_legacy_issues:
+                legacy_item = existing_issues_by_number.get(legacy_num)
+                if legacy_item is None:
+                    continue
+                if str(legacy_item.get("state") or "open") == "open":
+                    comment_body = (
+                        f"Afgerond en opgeleverd als onderdeel van **{issue.key}** ({orm_ref}, "
+                        f"*{issue.title}*) in release **v2.0.0**.\n\n"
+                        f"{issue.summary}\n"
+                    )
+                    comment_resp = client.post(
+                        f"{repo_url}/issues/{legacy_num}/comments",
+                        json={"body": comment_body},
+                        timeout=30,
+                    )
+                    comment_resp.raise_for_status()
+                    close_resp = client.patch(
+                        f"{repo_url}/issues/{legacy_num}",
+                        json={"state": "closed", "state_reason": "completed"},
+                        timeout=30,
+                    )
+                    close_resp.raise_for_status()
+                    actions.append(
+                        {
+                            "kind": "legacy_issue",
+                            "key": f"#{legacy_num}",
+                            "action": f"closed_by_{issue.key}",
+                        }
+                    )
+                else:
+                    actions.append(
+                        {
+                            "kind": "legacy_issue",
+                            "key": f"#{legacy_num}",
+                            "action": "unchanged",
+                        }
+                    )
+
         for milestone in backlog.milestones:
             milestone_issues = [i for i in backlog.issues if i.milestone_id == milestone.id]
             if not milestone_issues:

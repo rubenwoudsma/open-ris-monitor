@@ -242,6 +242,7 @@ issues:
     title: "[ORM-12] Add tokenized multi-word unified search, Year & Orgaan filters, and shareable URL state (#89)"
     milestone: M3
     status: completed
+    closes_legacy_issues: [89]
     labels: ["phase:3-civic-ux", "priority:p1", "area:viewer"]
     summary: >
       Replace contiguous substring matching with multi-word tokenized search (with diacritic normalization) across
@@ -297,6 +298,7 @@ issues:
     title: "[ORM-15] Enable manifest-versioned HTTP caching, progressive loading, and year-sharded exports (#56 / #58)"
     milestone: M4
     status: completed
+    closes_legacy_issues: [56, 58]
     labels: ["phase:4-parties-scaling", "priority:p2", "area:viewer", "area:contracts"]
     summary: >
       Eliminate the 14 MB blocking upfront download and cache: 'no-store' penalty so Overzicht, Vergaderingen, and
