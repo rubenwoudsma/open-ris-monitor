@@ -16,7 +16,7 @@ labels:
     description: "Milestone 4: Party/member attribution and static performance scaling"
   - name: "phase:5-ux-refinement"
     color: "0969da"
-    description: "Milestone 5 (v2.1.0): Compact filter bars, scannable Overzicht, Raadsperiodes, and Datakwaliteit dimensions"
+    description: "Milestone 5 (v2.1.0): Compact filters, Overzicht UX, Raadsperiodes & Datakwaliteit"
   - name: "priority:p0"
     color: "b60205"
     description: "Critical live bug, broken contract, or operational harvest blocker"

@@ -98,6 +98,10 @@ def load_backlog(path: Path) -> BacklogSpec:
         if not HEX_COLOR_RE.match(color):
             raise ValueError(f"Invalid hex color '{color}' for label '{name}'")
         description = _require_str(item, "description", f"labels[{index}]")
+        if len(description) > 100:
+            raise ValueError(
+                f"Label '{name}' description exceeds GitHub 100-char limit ({len(description)})"
+            )
         if name in seen_labels:
             raise ValueError(f"Duplicate label name: {name}")
         seen_labels.add(name)

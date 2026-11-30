@@ -264,3 +264,35 @@ def test_sync_backlog_closes_resolved_legacy_issues_once_and_preserves_unrelated
     assert all(a["action"] == "unchanged" for a in second_legacy)
     comment_posts_second = [p for p in fake_session.posts if p[0].endswith("/comments")]
     assert len(comment_posts_second) == 3
+
+
+def test_load_backlog_rejects_github_label_description_over_100_chars(tmp_path: Path) -> None:
+    bad_yaml = tmp_path / "bad_roadmap.yml"
+    bad_yaml.write_text(
+        "\n".join(
+            [
+                "schema_version: 1",
+                "repository: rubenwoudsma/open-ris-monitor",
+                "labels:",
+                '  - name: "phase:too-long"',
+                '    color: "0969da"',
+                f'    description: "{"x" * 101}"',
+                "milestones:",
+                "  - id: M1",
+                '    title: "M1"',
+                '    description: "Desc"',
+                "issues:",
+                "  - key: ORM-01",
+                '    title: "[ORM-01] Test"',
+                "    milestone: M1",
+                "    status: open",
+                '    labels: ["phase:too-long"]',
+                '    summary: "Summary"',
+                '    evidence: ["Ev"]',
+                '    acceptance_criteria: ["Ac"]',
+            ]
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="100-char limit"):
+        load_backlog(bad_yaml)
