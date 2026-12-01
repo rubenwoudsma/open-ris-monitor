@@ -11088,7 +11088,7 @@
         "huizen-group-166"
       ],
       "group_names": [
-        "PRO"
+        "PRO Huizen"
       ],
       "instrument_kind": "answer",
       "outcome": null,
@@ -11126,7 +11126,7 @@
         "huizen-group-166"
       ],
       "group_names": [
-        "PRO"
+        "PRO Huizen"
       ],
       "instrument_kind": "answer",
       "outcome": null,
@@ -11254,7 +11254,7 @@
         "huizen-group-166"
       ],
       "group_names": [
-        "PRO"
+        "PRO Huizen"
       ],
       "instrument_kind": "motion",
       "outcome": "ingetrokken",
@@ -11269,7 +11269,7 @@
         "huizen-group-166"
       ],
       "group_names": [
-        "PRO"
+        "PRO Huizen"
       ],
       "instrument_kind": "motion",
       "outcome": "ingetrokken",
@@ -11284,7 +11284,7 @@
         "huizen-group-166"
       ],
       "group_names": [
-        "PRO"
+        "PRO Huizen"
       ],
       "instrument_kind": "motion",
       "outcome": "ingetrokken",
@@ -11401,7 +11401,7 @@
         "huizen-group-166"
       ],
       "group_names": [
-        "PRO"
+        "PRO Huizen"
       ],
       "instrument_kind": "question",
       "outcome": null,
@@ -11541,7 +11541,7 @@
         "huizen-group-166"
       ],
       "group_names": [
-        "PRO"
+        "PRO Huizen"
       ],
       "instrument_kind": "answer",
       "outcome": null,
@@ -11579,7 +11579,7 @@
         "huizen-group-166"
       ],
       "group_names": [
-        "PRO"
+        "PRO Huizen"
       ],
       "instrument_kind": "answer",
       "outcome": null,
@@ -11761,7 +11761,7 @@
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
-        "huizen-person-58"
+        "huizen-person-151"
       ],
       "person_names": [
         "Migchel Dirksen"
@@ -11857,7 +11857,7 @@
         "huizen-group-166"
       ],
       "group_names": [
-        "PRO"
+        "PRO Huizen"
       ],
       "instrument_kind": "motion",
       "outcome": "ingetrokken",
@@ -11932,7 +11932,7 @@
         "huizen-group-166"
       ],
       "group_names": [
-        "PRO"
+        "PRO Huizen"
       ],
       "instrument_kind": "answer",
       "outcome": null,
@@ -11990,8 +11990,12 @@
       "instrument_kind": "question",
       "outcome": null,
       "outcome_provenance": null,
-      "person_ids": [],
-      "person_names": []
+      "person_ids": [
+        "huizen-person-177"
+      ],
+      "person_names": [
+        "Karin de Rooij"
+      ]
     },
     {
       "actor_provenance": "title_match",
@@ -12000,7 +12004,7 @@
         "huizen-group-166"
       ],
       "group_names": [
-        "PRO"
+        "PRO Huizen"
       ],
       "instrument_kind": "answer",
       "outcome": null,
@@ -12053,7 +12057,7 @@
         "huizen-group-166"
       ],
       "group_names": [
-        "PRO"
+        "PRO Huizen"
       ],
       "instrument_kind": "answer",
       "outcome": null,
@@ -12297,7 +12301,7 @@
         "huizen-group-166"
       ],
       "group_names": [
-        "PRO"
+        "PRO Huizen"
       ],
       "instrument_kind": "answer",
       "outcome": null,
@@ -12365,7 +12369,7 @@
         "huizen-group-166"
       ],
       "group_names": [
-        "PRO"
+        "PRO Huizen"
       ],
       "instrument_kind": "motion",
       "outcome": "verworpen",
@@ -12576,7 +12580,7 @@
       ],
       "group_names": [
         "CDA",
-        "PRO"
+        "PRO Huizen"
       ],
       "instrument_kind": "question",
       "outcome": null,
@@ -12687,7 +12691,7 @@
         "huizen-group-166"
       ],
       "group_names": [
-        "PRO"
+        "PRO Huizen"
       ],
       "instrument_kind": "motion",
       "outcome": "ingetrokken",
@@ -12867,7 +12871,7 @@
         "huizen-group-166"
       ],
       "group_names": [
-        "PRO"
+        "PRO Huizen"
       ],
       "instrument_kind": "question",
       "outcome": null,
@@ -12886,7 +12890,7 @@
         "huizen-group-166"
       ],
       "group_names": [
-        "PRO"
+        "PRO Huizen"
       ],
       "instrument_kind": "question",
       "outcome": null,
@@ -13115,7 +13119,7 @@
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
-        "huizen-person-41"
+        "huizen-person-171"
       ],
       "person_names": [
         "Karin van Werven"
@@ -13145,7 +13149,7 @@
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
-        "huizen-person-41"
+        "huizen-person-171"
       ],
       "person_names": [
         "Karin van Werven"
@@ -13260,7 +13264,7 @@
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
-        "huizen-person-41"
+        "huizen-person-171"
       ],
       "person_names": [
         "Karin van Werven"
@@ -16349,7 +16353,7 @@
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
-        "huizen-person-41"
+        "huizen-person-171"
       ],
       "person_names": [
         "Karin van Werven"
@@ -16706,7 +16710,7 @@
       "person_names": []
     }
   ],
-  "generated_at": "2026-12-01T21:39:22.667155+00:00",
+  "generated_at": "2026-12-01T22:46:52.882803+00:00",
   "instruments_total": 1576,
   "schema_version": "1.0.0",
   "source_endpoint_note": "GemeenteOplossingen API v2 /documents/{id}/persons returns the unscoped global /persons directory rather than document authors; attribution uses conservative official title/filename metadata matching only.",
@@ -16722,7 +16726,7 @@
       "GroenLinks": 125,
       "Leefbaar Huizen": 91,
       "PIT Huizen": 43,
-      "PRO": 18,
+      "PRO Huizen": 18,
       "PvdA": 127,
       "SGP": 106,
       "Transparant Huizen": 12,
@@ -16740,6 +16744,6 @@
       "verworpen": 18
     },
     "with_party_count": 908,
-    "with_person_count": 569
+    "with_person_count": 570
   }
 }
