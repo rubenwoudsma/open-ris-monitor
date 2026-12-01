@@ -1,136 +1,52 @@
 # Validation and CI
 
-This document describes the automated validation used by Open RIS Monitor.
-
-The filename is kept as `validatie-ci.md` to avoid unnecessary link churn. The content is in English to match the rest of the refreshed documentation set.
+This document describes the automated validation and CI/CD workflows protecting Open RIS Monitor. (The filename `validatie-ci.md` is preserved to keep existing links stable.)
 
 ## Goal
 
-The static viewer depends on files in `data/public/`. Validation protects the public site and downstream users from broken generated output.
+Because the static viewer and downstream users read `data/public/` directly without a backend, CI validation guarantees:
 
-Validation should prevent:
-
-1. invalid JSON or JSONL;
-2. missing public output files;
-3. `latest.json` references to files that do not exist;
-4. empty publications caused by upstream 200 responses with no useful data;
-5. accidental replacement of a healthy historical dataset with a broken one;
-6. schema or contract drift that the viewer cannot handle.
+1. valid UTF-8 JSON and JSONL syntax across every exported file;
+2. strict compliance with `schemas/*.schema.json` and `models/reports.py` generated schemas;
+3. `100%` referential integrity across `meetings.jsonl`, `meeting_items.jsonl`, `documents.jsonl`, and relation tables;
+4. zero `is_confidential: true` leaks and zero `.pdf` files in `data/public/`;
+5. fail-closed protection against empty upstream responses or unexpected dataset shrink;
+6. zero drift between TypeScript sources (`site/src/*.ts`) and committed ES module bundles (`site/assets/build/*.js`).
 
 ## GitHub Actions workflows
 
-Main workflows:
-
-```text
-.github/workflows/validate.yml
-.github/workflows/harvest.yml
-```
-
-`validate.yml` is expected to run on pushes and pull requests. It installs the project, runs tests, runs Ruff and validates exports.
-
-`harvest.yml` checks formatting, linting, type hints and generated report schemas
-on code pushes and pull requests. The harvest itself runs only on a schedule or
-through **Run workflow**. It generates public output, generates quality reports,
-validates the generated public data, uploads artifacts and commits `data/public/`
-only when configured to do so.
-
-The separate quality summary runs only after a successful harvest and requires
-that run's public export artifact. A code-only check has no harvest artifact and
-skips the summary. Failed harvests report their outcome in the harvest job;
-checked-in reports must not be presented as output from a failed run.
+| Workflow | File | Trigger | What it checks / does |
+|---|---|---|---|
+| **Validate** | `.github/workflows/validate.yml` | Push & PR | Runs `ruff format --check .`, `ruff check .`, `mypy src`, `pytest`, `generate_schemas` drift check, `npx tsc -p tsconfig.json` bundle-drift check, and `validate_exports`. |
+| **Harvest** | `.github/workflows/harvest.yml` | Cron (`public`, `organization`, `backfill`), Manual dispatch, Code push/PR | Runs code checks on Python/workflow edits; on schedule or manual dispatch, runs preflight, harvests into `data/.harvest-staging`, enforces shrink/retraction guards, generates reports & shards, validates exports, and commits `data/public/`. |
+| **Publish GitHub Pages** | `.github/workflows/publish.yml` | Push to `main`, Manual dispatch | Compiles TypeScript (`npx tsc -p tsconfig.json`), verifies bundle parity, and deploys the static site + `data/public/` to GitHub Pages. |
+| **Sync Roadmap Issues** | `.github/workflows/sync-issues.yml` | Push to `docs/backlog/roadmap_issues.yml`, Manual dispatch | Validates `roadmap_issues.yml` (including GitHub's 100-char label description limit) and idempotently syncs Milestones, Labels, and Issues. |
+| **Publish GitHub Release** | `.github/workflows/release.yml` | Tag push `v*.*.*`, Manual dispatch | Verifies `pyproject.toml` / `package.json` version parity and publishes the GitHub Release using `docs/releases/vX.Y.Z.md`. |
 
 ## Local validation commands
 
-Run tests:
-
-```bash
-python -m pytest
-```
-
-Run formatting, lint and type checks with the development dependencies installed:
+Run the exact same checks locally before opening a PR or tagging a release:
 
 ```bash
 ruff format --check .
 ruff check .
 mypy src
-```
-
-Validate exports:
-
-```bash
+python -m pytest
+python -m open_ris_monitor.exporters.generate_schemas --schema-dir schemas
+npx tsc -p tsconfig.json
 python -m open_ris_monitor.exporters.validate_exports
+git diff --exit-code schemas/ site/assets/build/
 ```
 
-Validate JSON manually when diagnosing:
+## Test suite coverage
 
-```bash
-python -m json.tool data/public/latest.json > /tmp/latest.json
-```
+The automated test suite (`tests/`, `260+` offline tests) covers:
 
-
-## What the test suite should cover
-
-The exact test files may evolve, but the validation suite should make the project safe to run as a static public data pipeline. A healthy test set should include these categories.
-
-| Test area | Purpose | Examples |
-|---|---|---|
-| Normalization tests | Verify that vendor-shaped records become canonical records. | Document titles, document type fallbacks, timestamps, source IDs. |
-| Export tests | Verify that JSONL writers produce parseable and contract-aligned records. | Required fields, schema version fields, stable output paths. |
-| Relation tests | Verify that document, meeting and agenda relations are built consistently. | Meeting-document links, meeting-item-document links, missing relation handling. |
-| Harvest profile tests | Verify that quick, public, bounded and backfill behavior stays intentional. | Date windows, limits, latest-run behavior. |
-| Quality tests | Verify that quality summaries and issue records are generated correctly. | Counts, orphan or unlinked records, freshness metadata. |
-| Frontend data contract tests | Verify that exported data remains safe for the static viewer. | Missing fields, malformed dates, defensive parsing assumptions. |
-| Workflow safety tests | Verify that generated output is not replaced by empty or implausibly small datasets. | Zero-record guard, missing file guard, latest manifest checks. |
-
-These tests do not need to make live requests to the RIS API. Prefer fixtures and small representative examples for normal CI. Live or large harvest checks should remain explicit manual or scheduled operations.
-
-## How to read validation results
-
-When a validation run fails, first classify the failure:
-
-| Failure type | Likely meaning | First check |
-|---|---|---|
-| Unit test failure | Code behavior changed. | Inspect the failing test name and fixture. |
-| Ruff failure | Style, unused import or static code issue. | Run `ruff check .` locally. |
-| Export validation failure | Generated public files are missing or malformed. | Inspect `data/public/latest.json` and referenced paths. |
-| Empty output failure | Upstream returned no usable records or the harvest window is wrong. | Check harvest profile, date window and source API availability. |
-| Link or docs failure, if added later | Documentation references are broken. | Check relative paths from the current Markdown file. |
-
-## Export validation checklist
-
-Validation should check:
-
-- `data/public/latest.json` exists;
-- `latest.json` is valid JSON;
-- output paths listed in `latest.json` exist;
-- required JSONL exports are present for normal public runs;
-- every non-empty JSONL line parses as JSON;
-- relation exports are present when relations are enabled;
-- generated public output contains no PDFs;
-- quality reports exist when expected;
-- counts are plausible for the selected profile.
-
-## Empty output guard
-
-A source API can fail in a way that still returns HTTP 200. A schema-only validation may not catch that. Validation should also guard against zero-record or sharply reduced output when records are expected.
-
-The policy is fail closed:
-
-```text
-invalid output -> fail the workflow -> keep previous successful public dataset
-```
-
-## Documentation PR checklist
-
-For documentation-only changes:
-
-- run tests and Ruff when the repository is available locally;
-- do not modify harvesting logic;
-- do not modify frontend behavior;
-- do not commit generated `data/public/` unless the PR intentionally updates data;
-- check changed Markdown links;
-- ensure badges in [README.md](../README.md) refer to workflows that exist;
-- ensure docs do not claim unsupported vendor support.
+- **Connector & transport guards**: HTTP error categorization, HTML/challenge-page rejection, `Retry-After` handling, redirect allowlisting, incomplete pagination detection, and unscoped `/documents/{id}/persons` leak detection.
+- **Normalization & classification**: canonical document type mapping, `"Overig"` title/filename fallbacks, governing-body (`body_kind`) classification, confidentiality filtering, and council role/group categorization.
+- **Relational & harvest safety**: transactional staging, incremental upsert merging, orphan relation reconciliation, identity-aware shrink guards, and bounded monthly retraction logging (`retractions.jsonl`).
+- **Frontend logic & progressive HTTP E2E**: Node ESM unit tests for search, `Raadsperiode` terms (default and custom overrides), dossier subject-stem lineage, provenance attribution, and Q&A answer pairing, plus local HTTP E2E tests serving `site/` + `data/public/`.
+- **Import boundaries & governance**: strict layer isolation (`models/` independence, diagnostic isolation) and backlog/schema parity.
 
 ## Related documentation
 

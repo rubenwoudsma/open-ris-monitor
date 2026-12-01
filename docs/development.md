@@ -1,134 +1,103 @@
 # Development
 
-This document describes local development and review hygiene for Open RIS Monitor.
-
-The project is intentionally small. Use ordinary GitHub tools, small pull requests and reproducible commands.
+This document describes local Python and TypeScript development, verification commands, and repository hygiene for Open RIS Monitor.
 
 ## Requirements
 
 - Python 3.11 or newer;
+- Node.js 20 or newer (when editing TypeScript viewer code under `site/src/`);
 - Git;
-- internet access for live RIS harvest tests;
-- a shell environment that can run the commands below.
+- internet access only when running live RIS preflight or harvest commands (all unit and integration tests run offline).
 
-## Install
+## Setup
+
+Install Python package and development tools (`pytest`, `ruff`, `mypy`):
 
 ```bash
 python -m pip install --upgrade pip
-python -m pip install -e .[dev]
+python -m pip install -e ".[dev]"
 ```
 
-## Local checks
-
-Run tests:
+Install TypeScript compiler dependencies when working on the viewer:
 
 ```bash
-python -m pytest
+npm ci
 ```
 
-Run linting:
+## Local verification suite
+
+Run all checks enforced by CI before pushing:
 
 ```bash
+# Python formatting, linting, and static type checking
+ruff format --check .
 ruff check .
+mypy src
+
+# Unit & E2E tests
+python -m pytest
+
+# Public export & JSON Schema contract validation
+python -m open_ris_monitor.exporters.validate_exports
+
+# TypeScript viewer compilation (writes to site/assets/build/)
+npx tsc -p tsconfig.json
 ```
 
-Validate public exports when `data/public/` is present:
+Note: `site/assets/build/*.js` is committed to Git so GitHub Pages and local `python -m http.server` can serve the static site directly, while CI (`validate.yml` and `publish.yml`) verifies that `npx tsc -p tsconfig.json` produces zero uncommitted diff against `site/assets/build/`.
+
+## Previewing the static viewer locally
+
+Start a local static HTTP server from the repository root (so relative `../data/public/` paths resolve identically to GitHub Pages):
 
 ```bash
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000/site/index.html`.
+
+## Running local harvests & report generation
+
+1. Check upstream RIS API health:
+
+```bash
+python -m open_ris_monitor.diagnostics.gemeenteoplossingen_preflight \
+  --municipality huizen
+```
+
+2. Run a fast smoke test (`quick`) or bounded `public` refresh:
+
+```bash
+python -m open_ris_monitor.pipeline.run --municipality huizen --profile quick
+```
+
+(Tip: you can also set `RIS_MUNICIPALITY=<slug>` in your environment to change the default `--municipality` target.)
+
+3. Regenerate quality reports, political attribution, and progressive shards (`documents_recent.jsonl` / `documents_archive.jsonl`):
+
+```bash
+python -m open_ris_monitor.analysis.generate_public_reports --public-dir data/public
 python -m open_ris_monitor.exporters.validate_exports
 ```
 
-## Local harvest smoke test
+## Repository hygiene
 
-Use `quick` first:
-
-```bash
-python -m open_ris_monitor.pipeline.run \
-  --municipality huizen \
-  --profile quick
-```
-
-Use bounded public-style runs for development:
-
-```bash
-python -m open_ris_monitor.pipeline.run \
-  --municipality huizen \
-  --profile public \
-  --max-documents 100 \
-  --meeting-scan-limit 100
-```
-
-Use `backfill` only when intentionally testing historical coverage or recovery.
-
-## Generate quality reports
-
-```bash
-python -m open_ris_monitor.analysis.generate_public_reports \
-  --public-dir data/public
-```
-
-## Repository rules
-
-Do not commit:
+Never commit:
 
 ```text
 data/raw/
+data/.harvest-staging/
 *.pdf
-temporary downloads
-local caches
-virtual environments
+node_modules/
+.venv/
 ```
 
-Only commit `data/public/` when the PR intentionally updates the published dataset. For documentation-only changes, avoid generated data changes.
+Always inspect `git status --short` before committing, and only include `data/public/` changes when intentionally updating published dataset artifacts or manifests.
 
-Check before every commit:
+## Related documentation
 
-```bash
-git status --short
-```
-
-## Recommended PR style
-
-Keep PRs small and reviewable. Prefer one primary goal per PR.
-
-Good PR categories:
-
-- documentation-only;
-- connector or harvesting fix;
-- export contract or validation fix;
-- frontend-only improvement;
-- generated public data refresh.
-
-Avoid mixing documentation refreshes with unrelated harvesting or frontend behavior changes.
-
-## Important documents
-
-- [README.md](../README.md), project front door.
-- [architecture.md](architecture.md), system shape and constraints.
-- [data-model.md](data-model.md), canonical entities and relations.
-- [export-contract.md](export-contract.md), public output contract.
-- [harvesting.md](harvesting.md), profiles, cadence and recovery.
-- [quality.md](quality.md), quality report interpretation.
-- [adding-a-municipality.md](adding-a-municipality.md), fork and onboarding steps.
-- [connectors.md](connectors.md), connector responsibilities.
-- [roadmap.md](roadmap.md), MVP direction.
-- [validatie-ci.md](validatie-ci.md), CI and validation.
-
-## GitHub Actions
-
-The main workflows are:
-
-```text
-.github/workflows/validate.yml
-.github/workflows/harvest.yml
-```
-
-`validate.yml` runs tests, Ruff and export integrity validation.
-
-`harvest.yml` runs scheduled and manual harvests, generates reports, validates outputs and optionally commits `data/public/`.
-
-## Frontend development
-
-The viewer lives under `site/` and is static. Do not introduce a backend or database for viewer features. Keep asset paths compatible with GitHub Pages forks.
-
-The frontend should be defensive against source data problems. Missing fields, malformed dates or absent relations should render gracefully.
+- [README.md](../README.md)
+- [architecture.md](architecture.md)
+- [adding-a-municipality.md](adding-a-municipality.md)
+- [validatie-ci.md](validatie-ci.md)
+- [export-contract.md](export-contract.md)

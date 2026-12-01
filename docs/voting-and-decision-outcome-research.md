@@ -106,3 +106,11 @@ Open RIS Monitor should keep the current document-first, static architecture and
 ## Recommendation
 
 Do not add a frontend voting tab yet. If this becomes a feature, start with a small research PR that samples live API responses and records whether any machine-readable outcome fields exist. Only implement a user-facing feature when the source data can support the claim.
+
+## Post-research implementation update (v2.0 – v2.1)
+
+Subsequent live API probing (`M4` / `v2.0.0` and `v2.1.1`) confirmed every finding in this note and implemented **Option C** within strict provenance guardrails:
+
+- `/documents/{documentId}/persons` on Huizen's GemeenteOplossingen v2 API returns the unscoped global 99-person council directory rather than document authors; `detect_unscoped_person_subcollection()` blocks that leak automatically.
+- No structured `/votes` or agenda-level decision fields exist in the API. In Huizen's dataset (`17,759` public documents), the griffie stamps `INGETROKKEN` (`37`) or `AANGEHOUDEN` (`1`) in titles when motions are withdrawn/held before voting, while publishing the actual roll-call vote outcome (`Aangenomen` / `Verworpen`) inside signed *Besluitblad* PDFs (`395` motions/amendments).
+- The viewer therefore surfaces explicit provenance labels (`Status uit titel` when stamped in the official title, `Met besluitblad · uitslag in PDF` when a signed *besluitblad* is attached without a title outcome stamp, and `Partij vermeld in titel` / `Indiener vermeld in titel` for named submitters) without ever claiming per-party or per-person voting tallies.

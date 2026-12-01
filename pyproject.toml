@@ -1,6 +1,6 @@
 [project]
 name = "open-ris-monitor"
-version = "2.1.1"
+version = "2.1.2"
 description = "Generieke open-data-pipeline voor publieke raadsinformatie uit gemeentelijke RIS-systemen."
 readme = "README.md"
 requires-python = ">=3.11"

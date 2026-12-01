@@ -1,259 +1,72 @@
 # Connectors
 
-This document describes the connector boundary for Open RIS Monitor.
+This document describes the source connector boundary for Open RIS Monitor, the production **GemeenteOplossingen** v2 implementation, known vendor API quirks, and how to add a connector for another RIS vendor.
 
-The current proven connector is for GemeenteOplossingen, as used by the Huizen reference implementation. This PR does not introduce a new connector framework or abstract base class. It documents the current responsibilities so future vendor adapters can be added deliberately.
+## Supported connectors
 
-## Current supported connector
+| Vendor | Connector key | Module | Status |
+|---|---|---|---|
+| GemeenteOplossingen | `gemeenteoplossingen` | `src/open_ris_monitor/connectors/gemeenteoplossingen.py` | Production-proven on Gemeente Huizen; reusable across GemeenteOplossingen v2 municipalities. |
+| Other RIS vendors (e.g. iBabs, NotuBiz) | not yet implemented | `src/open_ris_monitor/connectors/` | Requires a vendor connector + normalizer mapping into the existing canonical entities. |
 
-| Vendor | Connector key | Status |
-|---|---|---|
-| GemeenteOplossingen | `gemeenteoplossingen` | Proven for the Huizen reference implementation. |
-| Other RIS vendors | not yet implemented | Requires new connector and normalization work. |
-
-## Where connector code lives
-
-Connector and source-specific logic is expected under:
-
-```text
-src/open_ris_monitor/
-```
-
-The exact module layout may evolve, but the rest of the system should keep vendor-specific behavior behind the harvesting and normalization boundary.
+Connectors are instantiated through `src/open_ris_monitor/connectors/factory.py` based on `source_system.connector` in `config/municipalities/<slug>.yml`.
 
 ## Connector responsibilities
 
-A connector is responsible for retrieving raw public source objects from a RIS vendor. It should not decide the final public data contract. That belongs to the canonical model and exporter layer.
+A connector retrieves raw public records from an upstream RIS API and enforces transport safety. It does **not** define the public JSONL schema (which belongs to `models/`, `normalizers/`, and `exporters/`).
 
-A connector should provide or support:
+Responsibilities:
 
-- source API base URL handling;
-- pagination with `limit` and `offset` where the vendor supports it;
-- bounded retrieval for safe local tests;
-- latest or recent retrieval for daily public updates;
-- backfill retrieval for controlled historical loading;
-- document metadata retrieval;
-- meeting metadata retrieval where supported;
-- agenda or meeting-item retrieval where supported;
-- document-to-meeting and document-to-agenda raw relation discovery where supported;
-- stable source identifiers for downstream canonical IDs;
-- retry and back-off behavior for temporary upstream failures;
-- clear failure behavior when a source route is unavailable.
+- validate HTTP status (`< 400`), JSON `Content-Type`, and expected response envelopes (`result.<collection>` or `result.model`);
+- paginate deterministically with `limit` and `offset`, verifying `totalCount` completeness so truncated pages never pass silently;
+- retry transient upstream failures (`408`, `429` with `Retry-After`, `500`, `502`, `503`, `504`, network timeouts) with bounded exponential back-off;
+- restrict redirects to the configured host or explicit `allowed_redirect_hosts`, stripping credentials/tokens from error diagnostics;
+- support bounded `latest`, date-windowed (`meeting_date_from`..`meeting_date_to`), `organization`, and full `backfill` access patterns.
 
-A connector should not:
-
-- store PDFs in Git;
-- write public JSONL directly;
-- hide source data quality problems by inventing unsupported relations;
-- require a backend service;
-- require a database;
-- turn the project into a multi-tenant central platform.
-
-## GemeenteOplossingen source concepts
-
-The GemeenteOplossingen API exposes public objects such as documents, meetings, meeting items, DMUs, events and attachments. Public requests can be unauthenticated. The API uses `limit` and `offset` parameters on list routes, and individual objects can be fetched by ID.
-
-Important source routes for the current implementation include:
+## GemeenteOplossingen v2 routes used
 
 ```text
-GET /documents
+GET /documents?limit={limit}&offset={offset}
 GET /documents/{documentId}
 GET /documents/{documentId}/download
-GET /meetings
+GET /meetings?limit={limit}&offset={offset}
 GET /meetings/{meetingId}
 GET /meetings/{meetingId}/documents
 GET /meetings/{meetingId}/meetingitems
 GET /meetingitems/{meetingItemId}
 GET /meetingitems/{meetingItemId}/documents
-GET /dmus
-GET /dmus/{dmuId}/meetings
-GET /events
-GET /events/{eventId}
-GET /events/{eventId}/attachments
+GET /groups
+GET /groups/{groupId}/persons
+GET /persons
+GET /roles
+GET /positions
 ```
 
-Not every route is equally useful for every municipality or time period. Some routes provide better coverage for future meetings, while others may be needed for historical context.
+Diagnostic and discovery tools (`diagnostics/` and `analysis/gemeenteoplossingen_discovery.py`) can also inspect `/dmus`, `/events`, and `/meetingsessions`.
 
-## Raw to canonical mapping
+## Known GemeenteOplossingen API quirks & built-in guards
 
-The connector returns vendor-shaped records. Normalization maps those records into canonical Open RIS Monitor entities.
+Real-world production operation against GemeenteOplossingen surfaced several vendor quirks that Open RIS Monitor handles defensively out-of-the-box:
 
-Typical GemeenteOplossingen document mapping:
+1. **Unscoped `/documents/{documentId}/persons` leak (`detect_unscoped_person_subcollection`)**:
+   On GemeenteOplossingen v2, requesting `/documents/{id}/persons` can return the entire municipal `/persons` directory (~99 people) regardless of document ID. Open RIS Monitor detects when a document person sub-collection mirrors the global directory and refuses to treat it as author/submitter attribution, falling back to explicit title provenance (`Partij vermeld in titel` / `Indiener vermeld in titel`).
+2. **HTTP 500 on large `/groups` pages or specific group subroutes**:
+   Some GemeenteOplossingen instances fail with HTTP 500 at larger batch sizes on `/groups` or on specific legacy `/groups/{id}/persons` IDs. Organization harvesting gracefully falls back to smaller page slices and records non-fatal subroute warnings without aborting the entire organisation refresh.
+3. **Documents attached to agenda items but absent from recent `/documents` slices**:
+   `pipeline/public_relations.py` reconciles meeting and agenda-item attachments back into `documents.jsonl` (fetching document metadata where needed) so relation tables never contain dangling document IDs.
+4. **Resource-level 404 on individual legacy/future meetings**:
+   Treated as source variation when `/meetings` collection health is confirmed, whereas collection-level `403`/`404` or HTML challenge pages (`html_response`) fail closed immediately.
+5. **Signed *Besluitblad* PDFs without outcome stamps in title**:
+   GemeenteOplossingen v2 exposes no structured `/votes` or `/decisions` endpoint (see [voting-and-decision-outcome-research.md](voting-and-decision-outcome-research.md)). Many municipalities publish the vote tally only inside a scanned/signed *Besluitblad* PDF while only stamping `INGETROKKEN` in titles when withdrawn before voting. The pipeline preserves this distinction honestly (`Status uit titel` vs. `Met besluitblad · uitslag in PDF`).
 
-| Source field | Canonical field | Notes |
-|---|---|---|
-| `id` | `source_id` | Source document identifier. |
-| `objectId` | `source_object_id` | Additional source identifier when present. |
-| `description` | `title`, `description` | Often the best available readable title. |
-| `documentTypeLabel` | `document_type` | Cleaned and given fallback labels downstream. |
-| `fileName` | `filename` | Original source filename. |
-| `fileSize` | `file_size_bytes` | Source-reported size. |
-| `publicationDate` | `publication_datetime` | Normalized to an ISO-like timestamp when possible. |
-| `confidential` | `is_confidential` | Public deployments should only publish public objects. |
+## Adding another RIS vendor
 
-Typical meeting and agenda mapping:
+To support a non-GemeenteOplossingen vendor while keeping the static viewer and public export contract unchanged:
 
-| Source concept | Canonical concept |
-|---|---|
-| meeting | `Meeting` |
-| meeting item | `MeetingItem` or agenda item |
-| meeting document route | document-to-meeting relation |
-| meeting item document route | document-to-agenda relation |
-| DMU or group | body, committee or decision-making unit metadata when used |
-
-## Pagination and harvest modes
-
-Connectors should support three practical access patterns:
-
-| Mode or profile | Purpose | Connector behavior |
-|---|---|---|
-| `quick` | Smoke test and diagnostics | Fetch a small bounded window. |
-| `public` | Normal public dataset update | Fetch the configured public window and relation context. |
-| `backfill` | Historical loading or recovery | Fetch broader ranges with explicit limits. |
-
-Where list routes use pagination, use bounded `limit` and `offset` loops. A connector should stop when the configured limit is reached or a non-retryable error occurs. If a declared `totalCount` cannot be fulfilled, the connector must fail with an incomplete-pagination error rather than silently accepting a short result.
-
-## Errors, retries and back-off
-
-Temporary upstream errors should be retried with limited exponential back-off. Retryable examples include:
-
-```text
-408 Request Timeout
-429 Too Many Requests
-500 Internal Server Error
-502 Bad Gateway
-503 Service Unavailable
-504 Gateway Timeout
-network connect timeout
-network read timeout
-```
-
-When the upstream sends `Retry-After`, respect it.
-
-Do not blindly retry normal client errors:
-
-```text
-400 Bad Request
-401 Unauthorized
-403 Forbidden
-404 Not Found
-```
-
-A known exception is a meeting detail 404 during relation discovery. That can be source variation and should not necessarily fail the whole harvest when the rest of the dataset is usable.
-
-## HTTP response contract and diagnostics
-
-The GemeenteOplossingen connector treats the upstream response as an explicit contract. Successful JSON calls must provide:
-
-- an HTTP status below 400;
-- a JSON media type such as `application/json` or `application/*+json`;
-- a JSON object response;
-- a `result` object;
-- the requested list under `result.<collection>` or the documented compatibility form `result.model`;
-- a valid non-negative `totalCount` where the document collection count is required.
-
-An HTTP 200 response containing HTML, a challenge page or another non-JSON payload is a failure. It must never be interpreted as an empty collection.
-
-Connector exceptions include safe context:
-
-```text
-category
-HTTP method
-sanitized URL
-status code
-Content-Type
-redirect history
-bounded body preview
-```
-
-Credentials and sensitive query values are removed from URLs and previews. Redirects are followed only when their final host is the configured host or an explicitly allowed host.
-
-Categories distinguish at least:
-
-```text
-timeout
-connection_error
-network_error
-http_403
-http_404
-html_response
-unexpected_content_type
-malformed_json
-unsupported_envelope
-invalid_total_count
-incomplete_pagination
-unsafe_redirect
-```
-
-## Endpoint variants and fallbacks
-
-The connector does not turn a collection-level 404 into an empty dataset and does not guess alternative paths. A known endpoint variant may be added only when production behavior or supplier documentation proves it, the variant is configured explicitly, logs show which route was selected and tests cover both forms.
-
-A relation-only document harvest is not a generic fallback. It is permitted only after proving that relation routes cover the complete document collection, including documents without a meeting or agenda relation, and that update and deletion detection remain reliable.
-
-## Keeping a connector operational
-
-A connector is not finished when the first harvest succeeds. It should be treated as a small operational contract with the upstream RIS vendor. For the current GemeenteOplossingen path, keep these checks visible when maintaining or adapting the project.
-
-### Routine checks
-
-| Area | What to check | Why it matters |
-|---|---|---|
-| API reachability | Confirm list and detail routes still respond. | A public site can become stale without an obvious frontend error. |
-| Pagination | Confirm `limit` and `offset` still return complete windows. | Missing pages can silently reduce the dataset. |
-| Date filters | Confirm bounded and latest runs still select the intended period. | A wrong window can overwrite a healthy dataset with incomplete output. |
-| Confidentiality | Confirm confidential source records are not published. | Public deployments should only expose public metadata. |
-| Relation routes | Confirm meeting-document and meeting-item-document routes still work. | Broken relation routes reduce context even when document harvesting works. |
-| Document type fields | Confirm `documentTypeLabel` or fallback fields still exist. | Type labels drive filtering and public readability. |
-| Counts | Compare new counts with previous successful runs. | This guards against zero-byte or sharply reduced outputs. |
-| Rate limits | Watch for 429 responses or recurring timeouts. | Forks should avoid stressing the upstream vendor API. |
-
-### When the upstream changes
-
-When a vendor changes route behavior or payload fields, prefer this order of work:
-
-1. Capture a small failing example in a local fixture or issue description.
-2. Confirm whether harvesting, normalization or relation building is affected.
-3. Update the connector or normalizer with the smallest safe change.
-4. Add or update tests for the changed source shape.
-5. Run export validation and check `latest.json` counts.
-6. Confirm the static viewer still loads documents, meetings and relation context.
-
-Do not solve source variation by broadening the public data contract without documenting it. Source-specific variation belongs in the connector or normalizer. Public JSONL fields should remain stable.
-
-### Future vendor adaptation path
-
-For another RIS vendor, the recommended path is incremental:
-
-1. Document the vendor API routes and authentication requirements.
-2. Prove document metadata harvesting first.
-3. Map source records into the existing `Document` model.
-4. Add meetings and agenda items only after document harvesting is stable.
-5. Add relations only when the source exposes reliable links.
-6. Keep the public export contract unchanged where possible.
-7. Only introduce a shared connector interface after a second implementation shows the common shape.
-
-This keeps the system running while avoiding premature abstractions. It also matches the current project principle that the Huizen GemeenteOplossingen implementation is the proven reference path.
-
-## What an alternate vendor connector must provide
-
-A new vendor connector should prove that it can produce the raw inputs needed for the canonical model:
-
-- documents with stable source IDs, titles, types, filenames and publication metadata;
-- meetings with stable source IDs, dates, titles and body or committee context where available;
-- agenda or meeting items with stable source IDs and ordering where available;
-- relations between documents, meetings and agenda items, or enough raw data to derive them honestly;
-- source URLs or download URLs for public documents;
-- bounded retrieval for safe tests;
-- clear behavior for missing or incomplete source fields.
-
-It does not need to implement every future concept, such as persons, roles, decisions, OCR text or topic classification.
-
-## What is intentionally not abstracted yet
-
-The project does not yet define a large `BaseConnector` hierarchy. That is intentional. At the current MVP stage, documentation and a proven reference implementation are more valuable than premature abstraction for unknown vendors.
-
-A future abstraction should be added only when a second vendor implementation makes the common interface clear.
+1. Add a new connector module in `src/open_ris_monitor/connectors/<vendor>.py` and register its key in `connectors/factory.py`.
+2. Implement `preflight()`, `fetch_latest_documents()`, `fetch_all_documents()`, `build_document_download_url()`, and optional relation/organisation fetchers.
+3. Add vendor-to-canonical normalizers under `src/open_ris_monitor/normalizers/` mapping into `Document`, `Meeting`, `MeetingItem`, `Relation`, and optional `Organization*` models.
+4. Validate output with `python -m open_ris_monitor.exporters.validate_exports` — the TypeScript viewer under `site/` consumes only the vendor-neutral `data/public/` contract and requires zero vendor-specific frontend changes.
 
 ## Related documentation
 

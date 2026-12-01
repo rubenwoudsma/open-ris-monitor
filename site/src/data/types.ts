@@ -2,7 +2,16 @@ export type UnknownRecord = Record<string, unknown>;
 
 export interface LatestExport extends UnknownRecord {
   municipality?: string;
+  municipality_name?: string;
   municipality_id?: string;
+  council_terms?: {
+    value: string;
+    label: string;
+    start_date?: string;
+    end_date?: string;
+    startDate?: string;
+    endDate?: string;
+  }[];
   harvest_run_id?: string;
   documents_seen?: number;
   documents_normalized?: number;

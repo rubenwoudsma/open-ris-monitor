@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 import shutil
 import subprocess
+
+import pytest
 
 
 def _read(path: str) -> str:
@@ -243,6 +246,89 @@ assert.equal(
   formatOverviewTitle("Schriftelijke raadsvragen van mevrouw M. Vos-Breel over woningbouw Havenstraat"),
   "Vragen: woningbouw Havenstraat",
 );
+"""
+    completed = subprocess.run(
+        [node_bin, "--input-type=module", "-e", script],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    assert completed.returncode == 0, completed.stderr
+
+
+def test_fork_portability_example_config_and_workflows(monkeypatch: pytest.MonkeyPatch) -> None:
+    from open_ris_monitor.core.municipality_config import load_municipality_config
+    from open_ris_monitor.pipeline.run import parse_args
+
+    example_cfg = load_municipality_config("example")
+    assert example_cfg["municipality"]["id"] == "gm0000"
+    assert example_cfg["municipality"]["name"] == "Example Municipality"
+    assert example_cfg["municipality"]["slug"] == "example"
+    assert example_cfg["source_system"]["id"] == "example-gemeenteoplossingen"
+    assert example_cfg["source_system"]["connector"] == "gemeenteoplossingen"
+    assert example_cfg["harvest"]["extract_text"] is False
+    assert example_cfg["storage"]["commit_pdf_files"] is False
+
+    monkeypatch.setenv("RIS_MUNICIPALITY", "example")
+    parsed = parse_args([])
+    assert parsed.municipality == "example"
+
+    latest = json.loads(Path("data/public/latest.json").read_text(encoding="utf-8"))
+    assert latest["municipality"] == "huizen"
+    assert latest["municipality_name"] == "Huizen"
+
+    for wf_path in [
+        Path(".github/workflows/harvest.yml"),
+        Path(".github/workflows/discover-ris-api.yml"),
+        Path(".github/workflows/discover-ris-relations.yml"),
+    ]:
+        wf_text = wf_path.read_text(encoding="utf-8")
+        assert "vars.RIS_MUNICIPALITY" in wf_text
+
+    readme_text = Path("README.md").read_text(encoding="utf-8")
+    assert "MVP 1.1" not in readme_text
+    assert "v2.1.2" in readme_text
+
+
+def test_compiled_fork_portability_council_terms_and_stopwords_in_node_if_available() -> None:
+    node_bin = shutil.which("node")
+    if not node_bin:
+        return
+
+    script = """
+import assert from "node:assert/strict";
+import {
+  matchesPeriodOrYear,
+  periodOrYearLabel,
+  resolveCouncilTerms,
+} from "./site/assets/build/ui/search.js";
+import { buildSubjectIndex } from "./site/assets/build/data/lineage.js";
+
+const customTerms = resolveCouncilTerms([
+  {
+    value: "2023-2026",
+    label: "Raadsperiode 2023–2026 (herindeling)",
+    start_date: "2023-01-02",
+    end_date: "2026-03-31",
+  },
+]);
+assert.equal(customTerms.length, 1);
+assert.equal(customTerms[0].value, "term:2023-2026");
+assert.equal(periodOrYearLabel("term:2023-2026", customTerms), "Raadsperiode 2023–2026 (herindeling)");
+assert.equal(matchesPeriodOrYear("2023-02-15", "term:2023-2026", customTerms), true);
+assert.equal(matchesPeriodOrYear("2022-11-15", "term:2023-2026", customTerms), false);
+
+// Fallback when council_terms is omitted or empty
+assert.equal(resolveCouncilTerms(undefined).length, 3);
+assert.equal(resolveCouncilTerms([]).length, 3);
+
+// Dynamic municipality stopwords prevent grouping unrelated items on municipality name alone
+const items = [
+  { id: "i-1", title: "Voorstel inzake gemeente Gooise Meren" },
+  { id: "i-2", title: "Besluit inzake gemeente Gooise Meren" },
+];
+const idx = buildSubjectIndex(items, "Gooise Meren");
+assert.equal(idx.subjectByAgendaItemId.has("i-1"), false);
 """
     completed = subprocess.run(
         [node_bin, "--input-type=module", "-e", script],

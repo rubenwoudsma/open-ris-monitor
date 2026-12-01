@@ -120,7 +120,7 @@ export function compareAgendaItems(
   return pick(a?.title, a?.description).localeCompare(pick(b?.title, b?.description), "nl");
 }
 
-export function normalizeDossierSubject(rawTitle: string): string {
+export function normalizeDossierSubject(rawTitle: string, extraStopwords?: Set<string>): string {
   let cleaned = foldDiacritics(rawTitle);
   for (let pass = 0; pass < 3; pass += 1) {
     const next = cleaned.replace(PROCEDURAL_PREFIX_RE, "").trim();
@@ -130,7 +130,10 @@ export function normalizeDossierSubject(rawTitle: string): string {
   const tokens = cleaned
     .replace(/[^a-z0-9\s]/g, " ")
     .split(/\s+/)
-    .filter((token) => token.length >= 3 && !SUBJECT_STOPWORDS.has(token));
+    .filter(
+      (token) =>
+        token.length >= 3 && !SUBJECT_STOPWORDS.has(token) && !extraStopwords?.has(token),
+    );
   if (tokens.length < 3) return "";
   const stem = tokens.join(" ");
   return stem.length >= 18 ? stem : "";
@@ -141,14 +144,22 @@ export interface SubjectIndex {
   subjectByAgendaItemId: Map<string, string>;
 }
 
-export function buildSubjectIndex(agendaItems: AgendaItemRecord[]): SubjectIndex {
+export function buildSubjectIndex(
+  agendaItems: AgendaItemRecord[],
+  municipalityNameOrSlug = "",
+): SubjectIndex {
+  const extraStopwords = new Set(
+    foldDiacritics(municipalityNameOrSlug.replace(/[-_]/g, " "))
+      .split(/\s+/)
+      .filter((w) => w.length >= 3),
+  );
   const agendaItemIdsBySubject = new Map<string, string[]>();
   const subjectByAgendaItemId = new Map<string, string>();
   for (const item of agendaItems) {
     if (isAgendaHeading(item)) continue;
     const itemId = getRecordId(item);
     if (!itemId) continue;
-    const stem = normalizeDossierSubject(pick(item.title, item.description));
+    const stem = normalizeDossierSubject(pick(item.title, item.description), extraStopwords);
     if (!stem) continue;
     subjectByAgendaItemId.set(itemId, stem);
     const list = agendaItemIdsBySubject.get(stem) ?? [];

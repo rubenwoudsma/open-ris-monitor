@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from datetime import datetime, timedelta, timezone
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -611,8 +612,9 @@ def run_harvest(
         )
 
     generated_at = datetime.now(timezone.utc).isoformat()
-    latest_payload = {
+    latest_payload: dict[str, Any] = {
         "municipality": municipality,
+        "municipality_name": str(municipality_config.get("name") or municipality),
         "municipality_id": municipality_config["id"],
         "source_system_id": source_system_config["id"],
         "harvest_run_id": harvest_run.id,
@@ -647,6 +649,8 @@ def run_harvest(
             relation_outputs={**relation_outputs, **organization_outputs},
         ),
     }
+    if isinstance(municipality_config.get("council_terms"), list):
+        latest_payload["council_terms"] = municipality_config["council_terms"]
     write_json(latest_path, latest_payload)
     return harvest_run
 
@@ -654,7 +658,8 @@ def run_harvest(
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     """Parse command-line arguments."""
     parser = argparse.ArgumentParser(description="Run Open RIS Monitor harvest.")
-    parser.add_argument("--municipality", default="huizen", help="Municipality config slug")
+    default_muni = os.environ.get("RIS_MUNICIPALITY", "").strip() or "huizen"
+    parser.add_argument("--municipality", default=default_muni, help="Municipality config slug")
     parser.add_argument(
         "--profile",
         choices=HARVEST_PROFILE_NAMES,

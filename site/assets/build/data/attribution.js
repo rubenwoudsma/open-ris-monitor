@@ -220,7 +220,7 @@ function pushUnique(map, key, value) {
 function extractDocumentIsoDate(doc) {
     return extractIsoDate(pick(doc.publication_datetime, doc.date_published, doc.publication_date, doc.document_date, doc.date, doc.retrieved_at));
 }
-function extractQaTopicTokens(rawTitle) {
+function extractQaTopicTokens(rawTitle, extraStopwords) {
     let cleaned = foldDiacritics(rawTitle.replace(/\u00a0/g, " "));
     cleaned = cleaned.replace(/\((?:geanonimiseerd|versie[^)]*|kopie|copy)\)/g, " ");
     cleaned = cleaned.replace(/\b(?:geanonimiseerd|copy)\b/g, " ");
@@ -228,7 +228,7 @@ function extractQaTopicTokens(rawTitle) {
     const rawTopic = (topicMatch?.[1] ?? cleaned).replace(/[^a-z0-9\s]/g, " ");
     const words = rawTopic
         .split(/\s+/)
-        .filter((w) => (w.length >= 3 || /\d/.test(w)) && !QA_TOPIC_STOPWORDS.has(w));
+        .filter((w) => (w.length >= 3 || /\d/.test(w)) && !QA_TOPIC_STOPWORDS.has(w) && !extraStopwords?.has(w));
     return {
         phrase: words.join(" "),
         tokens: new Set(words),
@@ -352,6 +352,9 @@ export function buildAttributionIndex(documents, groups, persons, memberships, m
         list.push(person);
         personsBySurname.set(sur, list);
     }
+    const muniStopwords = new Set(foldDiacritics(municipalitySlug.replace(/[-_]/g, " "))
+        .split(/\s+/)
+        .filter((w) => w.length >= 3));
     const questionCandidates = [];
     const answerCandidates = [];
     for (const doc of documents) {
@@ -489,7 +492,7 @@ export function buildAttributionIndex(documents, groups, persons, memberships, m
         }
         else if (effectiveKind === "answer") {
             questionStatusByDocumentId.set(docId, "answer_doc");
-            const { phrase, tokens } = extractQaTopicTokens(rawTitle);
+            const { phrase, tokens } = extractQaTopicTokens(rawTitle, muniStopwords);
             answerCandidates.push({
                 docId,
                 title: rawTitle,
@@ -506,7 +509,7 @@ export function buildAttributionIndex(documents, groups, persons, memberships, m
             if (isPostponed) {
                 questionStatusByDocumentId.set(docId, "postponed");
             }
-            const { phrase, tokens } = extractQaTopicTokens(rawTitle);
+            const { phrase, tokens } = extractQaTopicTokens(rawTitle, muniStopwords);
             questionCandidates.push({
                 docId,
                 title: rawTitle,

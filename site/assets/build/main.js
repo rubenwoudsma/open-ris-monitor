@@ -4,7 +4,7 @@ import { parseJsonl } from "./data/jsonl.js";
 import { DATA_BASE, datasetVersionToken, loadPublicDataProgressively, withVersionParam, } from "./data/loaders.js";
 import { buildRelationIndexes, getDocumentIdentifiers, getRecordId } from "./data/relations.js";
 import { formatBytes, formatDate, formatDateTime, pick, safeUrl, text, timestamp } from "./ui/format.js";
-import { COUNCIL_TERMS, buildHashRoute, extractIsoYear, foldDiacritics, formatOverviewTitle, matchesPeriodOrYear, matchesSearchTokens, parseHashRoute, periodOrYearLabel, tokenizeQuery, } from "./ui/search.js";
+import { buildHashRoute, extractIsoYear, foldDiacritics, formatOverviewTitle, matchesPeriodOrYear, matchesSearchTokens, parseHashRoute, periodOrYearLabel, resolveCouncilTerms, tokenizeQuery, } from "./ui/search.js";
 const state = {
     data: null,
     indexes: null,
@@ -731,9 +731,33 @@ function appendSectionHeading(section, label) {
     heading.textContent = label;
     section.appendChild(heading);
 }
+function activeCouncilTerms() {
+    return resolveCouncilTerms(state.data?.latest?.council_terms);
+}
+function formatMunicipalityDisplayName(latest) {
+    const explicit = pick(latest.municipality_name);
+    if (explicit)
+        return explicit;
+    const slug = pick(latest.municipality, latest.municipality_id);
+    if (!slug)
+        return "";
+    return slug
+        .replace(/[-_]+/g, " ")
+        .replace(/\b[a-z]/g, (ch) => ch.toUpperCase());
+}
 function renderSummary() {
     const latest = state.data?.latest ?? {};
-    const municipality = pick(latest.municipality, latest.municipality_id) || "-";
+    const displayName = formatMunicipalityDisplayName(latest);
+    const municipality = displayName || pick(latest.municipality, latest.municipality_id) || "-";
+    if (displayName) {
+        document.title = `Open RIS Monitor, ${displayName}`;
+        const brandScope = document.getElementById("brand-scope");
+        if (brandScope)
+            brandScope.textContent = `Gemeente ${displayName}`;
+        const pageTitle = document.getElementById("page-title");
+        if (pageTitle)
+            pageTitle.textContent = `Raadsinformatie ${displayName}`;
+    }
     const generatedAt = formatDateTime(latest.generated_at);
     elements.municipality.textContent = municipality;
     elements.municipalityCopy.textContent = municipality;
@@ -800,9 +824,10 @@ function populatePeriodAndYearSelect(selectElement, years, previousValue) {
     allOpt.value = "";
     allOpt.textContent = "Alle perioden & jaren";
     selectElement.appendChild(allOpt);
+    const terms = activeCouncilTerms();
     const termsGroup = document.createElement("optgroup");
     termsGroup.label = "Raadsperiode";
-    for (const term of COUNCIL_TERMS) {
+    for (const term of terms) {
         const opt = document.createElement("option");
         opt.value = term.value;
         opt.textContent = term.label;
@@ -820,7 +845,7 @@ function populatePeriodAndYearSelect(selectElement, years, previousValue) {
         }
         selectElement.appendChild(yearsGroup);
     }
-    if (COUNCIL_TERMS.some((term) => term.value === previousValue) || years.has(previousValue)) {
+    if (terms.some((term) => term.value === previousValue) || years.has(previousValue)) {
         selectElement.value = previousValue;
     }
 }
@@ -943,7 +968,7 @@ function renderActiveDocumentFilterChips() {
         }));
     }
     if (state.documentYearFilter) {
-        chips.push(createFilterChip(periodOrYearLabel(state.documentYearFilter), () => {
+        chips.push(createFilterChip(periodOrYearLabel(state.documentYearFilter, activeCouncilTerms()), () => {
             state.documentYearFilter = "";
             elements.yearFilter.value = "";
             state.currentPage = 1;
@@ -1156,10 +1181,11 @@ function applyFilters() {
     const type = elements.typeFilter.value;
     const year = state.documentYearFilter;
     const organ = state.documentOrganFilter;
+    const terms = activeCouncilTerms();
     let records = (state.data?.documents ?? []).filter((documentRecord) => {
         if (type && getCompactType(documentRecord) !== type)
             return false;
-        if (year && !matchesPeriodOrYear(getDocumentDate(documentRecord), year))
+        if (year && !matchesPeriodOrYear(getDocumentDate(documentRecord), year, terms))
             return false;
         if (!documentMatchesOrganFilter(documentRecord, organ))
             return false;
@@ -1606,10 +1632,11 @@ function filteredMeetings() {
     const cached = derivedCaches.filteredMeetingsByKey.get(cacheKey);
     if (cached)
         return cached;
+    const terms = activeCouncilTerms();
     const meetings = (state.data?.meetings ?? []).filter((meeting) => {
         if (!matchesMeetingScope(meeting, state.meetingScopeFilter))
             return false;
-        if (state.meetingYearFilter && !matchesPeriodOrYear(getMeetingDate(meeting), state.meetingYearFilter))
+        if (state.meetingYearFilter && !matchesPeriodOrYear(getMeetingDate(meeting), state.meetingYearFilter, terms))
             return false;
         if (state.meetingDmuFilter && pick(meeting.dmu_name) !== state.meetingDmuFilter)
             return false;
@@ -1660,7 +1687,7 @@ function renderActiveMeetingFilterChips() {
         }));
     }
     if (state.meetingYearFilter) {
-        chips.push(createFilterChip(periodOrYearLabel(state.meetingYearFilter), () => {
+        chips.push(createFilterChip(periodOrYearLabel(state.meetingYearFilter, activeCouncilTerms()), () => {
             state.meetingYearFilter = "";
             elements.meetingYearFilter.value = "";
             state.meetingCurrentPage = 1;
@@ -3344,7 +3371,7 @@ function attachEvents() {
 function hydrateViewerFromDataset(dataset, isInitialPaint) {
     state.data = dataset;
     state.indexes = buildRelationIndexes(dataset.documents, dataset.meetings, dataset.agendaItems, dataset.meetingDocumentRelations, dataset.meetingItemDocumentRelations);
-    state.subjectIndex = buildSubjectIndex(dataset.agendaItems);
+    state.subjectIndex = buildSubjectIndex(dataset.agendaItems, [pick(dataset.latest?.municipality_name), pick(dataset.latest?.municipality)].filter(Boolean).join(" ") || "huizen");
     state.attributionIndex = buildAttributionIndex(dataset.documents, dataset.organizationGroups, dataset.organizationPersons, dataset.organizationGroupMemberships, dataset.meetings, dataset.politicalAttribution, pick(dataset.latest?.municipality) || "huizen", state.indexes);
     clearDerivedCaches();
     populateTypeFilter();

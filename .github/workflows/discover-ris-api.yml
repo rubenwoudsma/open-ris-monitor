@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       municipality:
-        description: Municipality config slug
-        required: true
-        default: huizen
+        description: Municipality config slug (leave empty to use RIS_MUNICIPALITY repository variable or huizen)
+        required: false
+        default: ""
       limit:
         description: Number of sample records to inspect per endpoint
         required: true
@@ -50,9 +50,13 @@ jobs:
           python -m pip install -e .
 
       - name: Run RIS API endpoint discovery
+        env:
+          REPO_MUNICIPALITY: ${{ vars.RIS_MUNICIPALITY }}
+          INPUT_MUNICIPALITY: ${{ inputs.municipality }}
         run: |
+          municipality="${INPUT_MUNICIPALITY:-${REPO_MUNICIPALITY:-huizen}}"
           python -m open_ris_monitor.analysis.gemeenteoplossingen_discovery \
-            --municipality "${{ inputs.municipality }}" \
+            --municipality "${municipality}" \
             --limit "${{ inputs.limit }}" \
             --endpoints "${{ inputs.endpoints }}" \
             --output data/public/quality/gemeenteoplossingen_endpoint_discovery.json
@@ -60,7 +64,7 @@ jobs:
       - name: Upload endpoint discovery report
         uses: actions/upload-artifact@v4
         with:
-          name: ris-endpoint-discovery-${{ inputs.municipality }}
+          name: ris-endpoint-discovery-${{ inputs.municipality || vars.RIS_MUNICIPALITY || 'huizen' }}
           path: data/public/quality/gemeenteoplossingen_endpoint_discovery.json
           if-no-files-found: error
           retention-days: 7

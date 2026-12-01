@@ -26,9 +26,9 @@ on:
   workflow_dispatch:
     inputs:
       municipality:
-        description: Municipality config slug
-        required: true
-        default: huizen
+        description: Municipality config slug (leave empty to use RIS_MUNICIPALITY repository variable or huizen)
+        required: false
+        default: ""
       profile:
         description: Harvest profile to run
         required: true
@@ -180,6 +180,7 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           EVENT_SCHEDULE: ${{ github.event.schedule }}
+          REPO_MUNICIPALITY: ${{ vars.RIS_MUNICIPALITY }}
           INPUT_MUNICIPALITY: ${{ inputs.municipality }}
           INPUT_PROFILE: ${{ inputs.profile }}
           INPUT_MODE: ${{ inputs.mode }}
@@ -195,7 +196,7 @@ jobs:
           INPUT_ALLOW_OUTPUT_SHRINK: ${{ inputs.allow_output_shrink }}
         run: |
           if [ "$EVENT_NAME" = "schedule" ]; then
-            municipality="huizen"
+            municipality="${REPO_MUNICIPALITY:-huizen}"
             enrich_checksums="false"
             checksum_max_documents="50"
             commit_public="true"
@@ -219,7 +220,7 @@ jobs:
             meeting_date_to=""
             meeting_scan_offset=""
           else
-            municipality="$INPUT_MUNICIPALITY"
+            municipality="${INPUT_MUNICIPALITY:-${REPO_MUNICIPALITY:-huizen}}"
             profile="$INPUT_PROFILE"
             mode="$INPUT_MODE"
             limit="$INPUT_LIMIT"

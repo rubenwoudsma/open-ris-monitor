@@ -280,7 +280,10 @@ function extractDocumentIsoDate(doc: DocumentRecord): string {
   );
 }
 
-function extractQaTopicTokens(rawTitle: string): { phrase: string; tokens: Set<string> } {
+function extractQaTopicTokens(
+  rawTitle: string,
+  extraStopwords?: Set<string>,
+): { phrase: string; tokens: Set<string> } {
   let cleaned = foldDiacritics(rawTitle.replace(/\u00a0/g, " "));
   cleaned = cleaned.replace(/\((?:geanonimiseerd|versie[^)]*|kopie|copy)\)/g, " ");
   cleaned = cleaned.replace(/\b(?:geanonimiseerd|copy)\b/g, " ");
@@ -290,7 +293,10 @@ function extractQaTopicTokens(rawTitle: string): { phrase: string; tokens: Set<s
   const rawTopic = (topicMatch?.[1] ?? cleaned).replace(/[^a-z0-9\s]/g, " ");
   const words = rawTopic
     .split(/\s+/)
-    .filter((w) => (w.length >= 3 || /\d/.test(w)) && !QA_TOPIC_STOPWORDS.has(w));
+    .filter(
+      (w) =>
+        (w.length >= 3 || /\d/.test(w)) && !QA_TOPIC_STOPWORDS.has(w) && !extraStopwords?.has(w),
+    );
   return {
     phrase: words.join(" "),
     tokens: new Set(words),
@@ -436,6 +442,11 @@ export function buildAttributionIndex(
     isPostponed: boolean;
   }
 
+  const muniStopwords = new Set(
+    foldDiacritics(municipalitySlug.replace(/[-_]/g, " "))
+      .split(/\s+/)
+      .filter((w) => w.length >= 3),
+  );
   const questionCandidates: QaCandidate[] = [];
   const answerCandidates: QaCandidate[] = [];
 
@@ -606,7 +617,7 @@ export function buildAttributionIndex(
       }
     } else if (effectiveKind === "answer") {
       questionStatusByDocumentId.set(docId, "answer_doc");
-      const { phrase, tokens } = extractQaTopicTokens(rawTitle);
+      const { phrase, tokens } = extractQaTopicTokens(rawTitle, muniStopwords);
       answerCandidates.push({
         docId,
         title: rawTitle,
@@ -622,7 +633,7 @@ export function buildAttributionIndex(
       if (isPostponed) {
         questionStatusByDocumentId.set(docId, "postponed");
       }
-      const { phrase, tokens } = extractQaTopicTokens(rawTitle);
+      const { phrase, tokens } = extractQaTopicTokens(rawTitle, muniStopwords);
       questionCandidates.push({
         docId,
         title: rawTitle,

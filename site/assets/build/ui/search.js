@@ -21,7 +21,9 @@ export function matchesSearchTokens(foldedBlob, tokens) {
     }
     return true;
 }
-export const COUNCIL_TERMS = [
+// Default Dutch 4-year municipal council terms (Gemeentewet / Kieswet late-March cycle).
+// Forks for merged municipalities (herindeling) can override via `council_terms` in municipality YAML / latest.json.
+export const DEFAULT_COUNCIL_TERMS = [
     {
         value: "term:2026-2030",
         label: "Raadsperiode 2026–2030",
@@ -41,6 +43,33 @@ export const COUNCIL_TERMS = [
         endDate: "2022-03-29",
     },
 ];
+export const COUNCIL_TERMS = DEFAULT_COUNCIL_TERMS;
+export function resolveCouncilTerms(rawTerms) {
+    if (!Array.isArray(rawTerms) || rawTerms.length === 0)
+        return DEFAULT_COUNCIL_TERMS;
+    const parsed = [];
+    for (const entry of rawTerms) {
+        if (!entry || typeof entry !== "object")
+            continue;
+        const rec = entry;
+        const value = typeof rec.value === "string" ? rec.value.trim() : "";
+        const label = typeof rec.label === "string" ? rec.label.trim() : "";
+        const startDate = typeof rec.startDate === "string"
+            ? rec.startDate.trim()
+            : typeof rec.start_date === "string"
+                ? rec.start_date.trim()
+                : "";
+        const endDate = typeof rec.endDate === "string"
+            ? rec.endDate.trim()
+            : typeof rec.end_date === "string"
+                ? rec.end_date.trim()
+                : "";
+        if (value && label && /^\d{4}-\d{2}-\d{2}$/.test(startDate) && /^\d{4}-\d{2}-\d{2}$/.test(endDate)) {
+            parsed.push({ value: value.startsWith("term:") ? value : `term:${value}`, label, startDate, endDate });
+        }
+    }
+    return parsed.length > 0 ? parsed : DEFAULT_COUNCIL_TERMS;
+}
 export function extractIsoDate(dateLike) {
     const trimmed = dateLike.trim();
     if (trimmed.length >= 10 && /^\d{4}-\d{2}-\d{2}/.test(trimmed)) {
@@ -55,11 +84,11 @@ export function extractIsoYear(dateLike) {
     }
     return "";
 }
-export function matchesPeriodOrYear(dateLike, filterValue) {
+export function matchesPeriodOrYear(dateLike, filterValue, terms = DEFAULT_COUNCIL_TERMS) {
     if (!filterValue)
         return true;
     if (filterValue.startsWith("term:")) {
-        const term = COUNCIL_TERMS.find((item) => item.value === filterValue);
+        const term = terms.find((item) => item.value === filterValue);
         if (!term)
             return true;
         const isoDate = extractIsoDate(dateLike);
@@ -69,10 +98,10 @@ export function matchesPeriodOrYear(dateLike, filterValue) {
     }
     return extractIsoYear(dateLike) === filterValue;
 }
-export function periodOrYearLabel(filterValue) {
+export function periodOrYearLabel(filterValue, terms = DEFAULT_COUNCIL_TERMS) {
     if (!filterValue)
         return "";
-    const term = COUNCIL_TERMS.find((item) => item.value === filterValue);
+    const term = terms.find((item) => item.value === filterValue);
     return term ? term.label : `Jaar: ${filterValue}`;
 }
 export function formatOverviewTitle(rawTitle) {

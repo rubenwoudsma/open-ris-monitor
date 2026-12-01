@@ -1,139 +1,123 @@
 # Architecture
 
-Open RIS Monitor is a small static open-data pipeline for municipal council information. The core product is not a backend service. The core product is the reproducible data chain from public RIS source data to compact public files and a static viewer.
+Open RIS Monitor is a small static open-data pipeline and browser viewer for municipal council information. The core product is not a backend service: it is the reproducible data chain from public RIS source data to schema-validated public files and a static GitHub Pages viewer.
 
 ## Pipeline
 
 ```text
 source RIS API
--> harvest
--> normalization
--> relation building
--> JSONL exports
--> static site
--> GitHub Pages
+-> preflight & transactional harvest
+-> canonical normalization
+-> relation & organisation building
+-> quality, attribution & progressive shard generation
+-> JSON Schema & integrity validation
+-> static TypeScript viewer on GitHub Pages
 ```
 
-The Huizen reference implementation currently uses the GemeenteOplossingen API.
+The reference deployment is **Gemeente Huizen** on the **GemeenteOplossingen** v2 API, designed so other municipalities can fork and run their own instance via configuration (`config/municipalities/<slug>.yml` + `vars.RIS_MUNICIPALITY`).
 
 ## System layers
 
-The system is easier to read as a small static pipeline rather than as a runtime application stack. GitHub renders the following Mermaid diagram directly in Markdown. The plain text pipeline above is kept as a fallback for terminals, raw file views and environments that do not render Mermaid.
-
 ```mermaid
 flowchart BT
-  connector[Connector layer<br/>GemeenteOplossingen API] --> normalizer[Normalization layer<br/>vendor records to canonical records]
-  normalizer --> model[Canonical model and relations<br/>documents, meetings, agenda items]
-  model --> export[Export and validation layer<br/>JSONL writers, summaries, integrity checks]
-  export --> data[Public data layer<br/>data/public/*.jsonl, latest.json, quality reports]
-  data --> site[Static viewer<br/>site/, client-side HTML, CSS and JavaScript]
-  site --> pages[GitHub Pages<br/>public deployment]
+  connector["Connector layer (GemeenteOplossingen v2 API)"] --> normalizer["Normalization layer (vendor payloads to canonical records)"]
+  normalizer --> model["Canonical model & relations (documents, meetings, agenda items, organisation)"]
+  model --> reports["Analysis & quality layer (dashboard, findings, political attribution, recent/archive shards)"]
+  reports --> export["Validation layer (JSON Schemas, referential & shrink/retraction guards)"]
+  export --> data["Public data contract (data/public/*.jsonl, latest.json, quality/*.json)"]
+  data --> site["Static TypeScript viewer (site/src -> site/assets/build)"]
+  site --> pages["GitHub Pages deployment"]
 ```
 
 ## Design constraints
 
 - static site only;
 - GitHub Pages deployment;
-- no backend;
-- no database;
-- no PDF storage in Git;
-- compact JSONL exports;
-- document-first design;
-- municipality-specific deployments;
-- forkable architecture;
-- reproducible GitHub Actions workflows.
+- no runtime backend;
+- no runtime database;
+- no PDF storage in Git and no OCR / full-text PDF scraping;
+- compact JSONL and JSON exports;
+- document-first exploration enriched with meeting, dossier, and council-term context;
+- honest provenance labels (never invent unsupported links or vote outcomes);
+- municipality-specific, easily forkable deployments;
+- fail-closed transactional GitHub Actions workflows.
 
-These constraints are part of the architecture, not temporary limitations.
+These constraints are core architectural invariants, not temporary shortcuts.
 
 ## Source connector boundary
 
-A connector talks to a vendor API and retrieves raw source records. The rest of the system should not depend on vendor-specific field names or route shapes.
+A connector (`src/open_ris_monitor/connectors/`) talks to a vendor API, validates HTTP/JSON envelopes, handles pagination and retries, and retrieves raw source records. Downstream layers do not depend on vendor HTTP routes.
 
-The current proven connector path is GemeenteOplossingen. See [connectors.md](connectors.md) for connector responsibilities and current route knowledge.
+The proven implementation is `GemeenteOplossingenConnector` (`gemeenteoplossingen.py`). See [connectors.md](connectors.md) for route coverage and upstream anomaly guards.
 
 ## Normalization boundary
 
-Normalization converts raw vendor objects into canonical Open RIS Monitor records. This is where source-specific names such as `documentTypeLabel`, `objectId` or `meetingItemId` are mapped into stable public concepts such as document type, source ID and relation target.
+Normalizers (`src/open_ris_monitor/normalizers/`) map vendor fields (`documentTypeLabel`, `objectId`, `dmu`, `meetingitems`) into stable canonical records (`Document`, `Meeting`, `MeetingItem`, `Relation`, `OrganizationGroup`, `OrganizationPerson`, `OrganizationRole`, `OrganizationPosition`, `OrganizationGroupMembership`).
 
-The source may be messy. The canonical model should be stable, defensive and honest about missing data.
+Document type normalization (`normalizers/document_types.py`) maps vendor labels into canonical types (`proposal`, `decision`, `motion`, `amendment`, `question`, `answer`, `council_memo`, `college_decision`, `incoming_document`, `agenda`, `minutes`, `attachment`, etc.) and applies conservative title/filename fallbacks when a source labels substantive council files as `"Overig"`. Confidential records (`is_confidential=True`) are excluded across all public exports.
 
 ## Python dependency boundaries
 
-`open_ris_monitor.models` is a package containing data definitions. Its modules
-may depend on the standard library, Pydantic and other model modules. They must
-not import connectors, normalizers, pipeline orchestration, exporters or analysis
-code. Quality-report definitions live in `models/reports.py`; their producers
-remain in `analysis/`.
+`open_ris_monitor.models` owns canonical Pydantic data definitions and quality-report models (`models/reports.py`). It depends only on the Python standard library, Pydantic, and sibling model modules — never on connectors, normalizers, pipeline orchestration, exporters, or analysis modules.
 
-Keep `models/` as the single owner of the model namespace. A sibling `models.py`
-is shadowed by the package and creates a second, incompatible set of definitions.
-The package exports the existing document and relation types without redefining
-them. The internal `Document` and compact public `documents.jsonl` record have
-different fields; exporters preserve that explicit projection. Analysis reads
-the public export contract rather than validating it as an internal model.
+Diagnostics (`diagnostics/`) load municipality configuration from `core/municipality_config.py` and instantiate connectors via `connectors/factory.py` without importing `pipeline.run`, ensuring API diagnostics remain usable even if pipeline code is being refactored. Import-boundary tests (`tests/test_import_boundaries.py`) enforce these rules in CI.
 
-Diagnostics import municipality configuration from `core/municipality_config.py`
-and connector construction from `connectors/factory.py`. They do not import
-`pipeline.run`, so a pipeline import failure cannot disable API diagnostics.
-Import-boundary tests and command `--help` checks exercise these constraints in CI.
+JSON Schemas under `schemas/` validate the public export contracts; `exporters/generate_schemas.py` generates the two Pydantic report schemas (`unlinked_documents.schema.json`, `meetings_without_documents.schema.json`) while entity JSONL schemas are maintained explicitly so internal model refactors cannot silently alter the public contract.
 
-The existing public JSONL schemas remain explicit contracts. The schema generator
-derives only the two quality-report schemas from `models/reports.py`.
+## Relation, lineage, and attribution indexing
 
-## Relation building
+1. **Relational reconciliation (`pipeline/public_relations.py`)**: builds `meetings.jsonl`, `meeting_items.jsonl`, `meeting_documents.jsonl`, and `meeting_item_documents.jsonl`, reconciling documents discovered exclusively via meeting/agenda endpoints so referential integrity stays intact (`0` orphan relations).
+2. **Dossier & lineage (`site/src/data/lineage.ts`)**: groups sibling documents under the same agenda item and links multi-step subject stems across `College -> Commissie -> Raad` meetings into a chronological **Behandelroute** timeline.
+3. **Provenance-labeled political attribution (`analysis/political_attribution.py` & `site/src/data/attribution.ts`)**: classifies motions, amendments, council questions, and written college answer letters (`answer`), labels explicit title outcomes/submitters with clear provenance (`Status uit titel`, `Partij vermeld in titel`, `Indiener vermeld in titel`, `Met besluitblad · uitslag in PDF`), and pairs written council questions with college answer letters (`Beantwoord`).
 
-The project is document-first, but documents become more useful when linked to the meeting and agenda context where they were used.
+## Public data layer & progressive sharding
 
-The relation builder uses source routes such as meeting documents and meeting-item documents to create public relation exports. It should not invent relations that are not supported by source data.
-
-Known source variation is expected. For example, a future or historical meeting may not resolve through every meeting detail route. That should be handled as source variation when other useful public data can still be harvested.
-
-## Public data layer
-
-The public data layer is the read-only contract consumed by the static viewer and potential downstream users.
-
-Typical public outputs:
+All browser-consumed files live under `data/public/`:
 
 ```text
 data/public/documents.jsonl
+data/public/documents_recent.jsonl
+data/public/documents_archive.jsonl
 data/public/document_versions.jsonl
 data/public/harvest_runs.jsonl
 data/public/meetings.jsonl
 data/public/meeting_items.jsonl
 data/public/meeting_documents.jsonl
 data/public/meeting_item_documents.jsonl
+data/public/organization_groups.jsonl
+data/public/organization_persons.jsonl
+data/public/organization_roles.jsonl
+data/public/organization_positions.jsonl
+data/public/organization_group_memberships.jsonl
 data/public/latest.json
 data/public/quality/summary.json
+data/public/quality/dashboard.json
 data/public/quality/issues.jsonl
+data/public/quality/unlinked_documents.json
+data/public/quality/meetings_without_documents.json
+data/public/quality/political_attribution.json
+data/public/quality/document_types.json
+data/public/quality/id_stability.json
+data/public/quality/retractions.jsonl
 ```
 
-`latest.json` acts as the operational manifest for the latest generated dataset.
+To keep initial page loads fast as multi-year archives grow (`17,700+` documents), `generate_public_reports.py` partitions `documents.jsonl` into `documents_recent.jsonl` (recent calendar years) and `documents_archive.jsonl` (historical years, content-addressed via `documents_archive_hash` in `latest.json`).
 
-## Static viewer
+## Static TypeScript viewer
 
-The viewer under `site/` reads public files directly from GitHub Pages. Search, filtering, sorting and detail rendering happen in the browser.
+The viewer lives in `site/` (`site/src/*.ts` compiled via `tsc` into committed ES modules under `site/assets/build/`):
 
-The viewer must be defensive. Missing titles, malformed dates or absent relations should not result in a blank page. Upstream data quality issues should be visible or gracefully skipped, not crash the UI.
+- **Progressive two-stage hydration (`site/src/data/loaders.ts`)**: revalidates `latest.json` first, renders immediately from `documents_recent.jsonl` + relational/organisation files using `?v={harvest_run_id}` cache-busting, and streams `documents_archive.jsonl` (`?v={documents_archive_hash}`) in the background without blocking user interaction.
+- **Municipality-agnostic UI**: reads `municipality_name`, `municipality`, and optional `council_terms` from `latest.json` to set branding, stopwords, fraction regexes, and `Raadsperiode` filter options automatically.
+- **Five views**: `Documenten` (default landing view), `Overzicht`, `Vergaderingen`, `Organisatie`, and `Datakwaliteit`, all deep-linkable via URL hash state (`#documents?...`, `#meetings?...`, etc.).
 
-## GitHub Actions
+## GitHub Actions workflows
 
-GitHub Actions runs validation and harvesting.
-
-- `.github/workflows/validate.yml` runs tests, linting and export integrity validation.
-- `.github/workflows/harvest.yml` runs scheduled and manual harvests, generates quality reports, validates public output and optionally commits `data/public/`.
-
-The harvest workflow uses concurrency so two harvests on the same branch do not publish over each other.
-
-## Why no backend and no database
-
-The project is designed for low-maintenance civic open source. A static repository is easier to fork, inspect, mirror and preserve than a hosted application with runtime infrastructure.
-
-The trade-off is intentional:
-
-- data is refreshed by workflow runs, not live queries;
-- search is client-side;
-- datasets must stay compact;
-- public files must remain stable and validated.
+- `.github/workflows/validate.yml`: runs Ruff, Mypy, Pytest, JSON Schema generation check, TypeScript build-drift check (`npx tsc -p tsconfig.json`), and `validate_exports` on pushes and PRs.
+- `.github/workflows/harvest.yml`: runs scheduled (`public`, `organization`, `backfill`) and manual harvests into transactional staging (`data/.harvest-staging`), validates safety/shrink guards, and commits `data/public/` on success.
+- `.github/workflows/publish.yml`: builds and deploys the static viewer and `data/public/` to GitHub Pages.
+- `.github/workflows/sync-issues.yml`: idempotently syncs `docs/backlog/roadmap_issues.yml` to GitHub Milestones, Labels, and Issues.
+- `.github/workflows/release.yml`: publishes GitHub Releases from version tags (`v*.*.*`) and `docs/releases/vX.Y.Z.md`.
 
 ## Related documentation
 

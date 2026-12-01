@@ -5,9 +5,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](pyproject.toml)
 
-Open RIS Monitor is a small, reproducible open-data pipeline and static viewer for public municipal council information from a RIS [Raadsinformatiesysteem]. It harvests public source metadata, normalizes it into compact JSONL files, builds context between documents, meetings and agenda items, and publishes the result as a static GitHub Pages site.
+Open RIS Monitor is a small, reproducible open-data pipeline and static TypeScript viewer for public municipal council information from a RIS (*Raadsinformatiesysteem*). It harvests public source metadata, normalizes it into compact schema-validated JSONL and JSON files, builds relational context between documents, meetings, agenda items and council organisation entities, and publishes the result as a static GitHub Pages site.
 
-Reference implementation: **Gemeente Huizen**, using the **GemeenteOplossingen** API.
+Reference implementation: **Gemeente Huizen**, using the **GemeenteOplossingen** v2 REST API.
 
 Live viewer:
 
@@ -15,136 +15,103 @@ Live viewer:
 https://rubenwoudsma.github.io/open-ris-monitor/site/index.html
 ```
 
-Current release status: **MVP 1.1**. The project now includes document, meeting, agenda-item and council organisation context while preserving the original static, no-backend architecture.
+Current release: **v2.1.2**. The project provides progressive browser loading, multi-step dossier lineage across committee and council meetings, explicit provenance-labeled political instrument metadata, council question-to-answer pairing, council organisation context, and automated quality monitoring — while preserving the original static, zero-backend architecture.
 
 ## Why this exists
 
-Municipal council information is public, but it is often hard to reuse. Documents may be spread across meetings, agenda items and vendor-specific APIs. A citizen, journalist, council member or civic-tech developer may be able to download individual PDFs, but still miss the context around those documents:
+Municipal council information is public, but it is often fragmented across vendor portals, separate meetings, and unindexed PDF attachments. Citizens, journalists, council members, and civic-tech developers can usually download individual PDFs, yet still miss essential context around those files:
 
-- which meeting a document belongs to;
-- which agenda item it was used for;
-- whether the document has versions;
-- when the dataset was last refreshed;
-- how the council organisation is structured.
+- which council, committee, or executive (*College B&W*) meeting a document belongs to;
+- how a proposal moved chronologically from college decision to committee debate to final council decision;
+- whether a motion or amendment carries an explicit title outcome or a signed *besluitblad*, and whether written council questions have received a written college answer;
+- how the council organisation (fractions, committees, active and historical roles) is structured across council terms (*raadsperioden*);
+- when the dataset was last refreshed and how complete its relational coverage is per year.
 
-Open RIS Monitor focuses on that practical gap. It turns public RIS metadata into a predictable, inspectable and forkable static dataset.
+Open RIS Monitor addresses that practical gap by turning public RIS metadata into a predictable, inspectable, and forkable static dataset.
 
-## What it does
+## Architecture at a glance
 
-The project uses a deliberately small pipeline:
+The project uses a deliberately small static pipeline:
 
 ```text
 source RIS API
--> harvest
--> normalization
--> relation building
--> JSONL exports
--> static site
+-> preflight & transactional harvest
+-> canonical normalization & schema validation
+-> relation & attribution indexing
+-> JSONL / JSON exports (+ progressive recent/archive shards)
+-> static TypeScript viewer
 -> GitHub Pages
 ```
 
-There is no runtime server and no database. The generated files are the public data contract. The viewer reads those files directly in the browser.
+There is no runtime server and no database. The generated files under `data/public/` are the public data contract, and the browser loads them directly (painting immediately from `documents_recent.jsonl` while hydrating `documents_archive.jsonl` in the background).
 
-The Huizen reference deployment currently supports:
+Key capabilities:
 
-- GemeenteOplossingen API harvesting;
-- `quick`, `public`, `backfill` and `full` harvest profiles;
-- document metadata normalization;
-- document type cleanup and fallback labels;
-- document version metadata when checksum enrichment is enabled;
-- meeting and agenda-item exports;
-- document-to-meeting and document-to-agenda-item relation exports;
-- dataset freshness metadata in `latest.json`;
-- basic quality reports under `data/public/quality/`;
-- a compact dataset dashboard export and static dashboard page;
-- public organisation exports for groups, persons, roles, positions and group memberships;
-- a static viewer for documents, meetings and organisation context;
-- client-side search and filtering;
-- GitHub Actions based validation and scheduled harvesting.
+- GemeenteOplossingen v2 REST API connector with preflight checks, retry/backoff, redirect allowlisting, and upstream anomaly guards (including detection of unscoped `/documents/{id}/persons` responses);
+- five operational harvest profiles: `quick`, `public`, `relations_window`, `organization`, and `backfill`;
+- transactional fail-closed staging, output-shrink guards, retraction tracking, and JSON Schema contract validation;
+- canonical document type normalization with title/filename fallbacks (`Raadsvoorstel`, `Raadsbesluit`, `Motie`, `Amendement`, `Schriftelijke vragen`, `Beantwoording vragen`, `Raadsinformatiebrief`, `Collegebesluit`, `Ingekomen stuk`, etc.);
+- optional SHA-256 document version tracking without storing PDFs in Git;
+- meeting (`Raad`, `Commissie`, `College B&W`) and structured agenda-item relation exports;
+- provenance-labeled political attribution (`data/public/quality/political_attribution.json`) for motions, amendments, council questions, and college answer letters;
+- public council organisation exports for groups, persons, roles, positions, and group memberships;
+- municipality-agnostic viewer branding and council-term filtering driven automatically from `data/public/latest.json`.
 
 ## Viewer features
 
-The static viewer provides four main entry points:
+The static viewer (`site/`) provides five main entry points in the top navigation:
 
-### Dashboard
+### 1. Documents (`Documenten` — default landing view)
 
-The dashboard view gives public insight into the generated dataset itself. It shows totals, relation coverage, document distribution by year and type, meeting and agenda-item counts, document size metadata and freshness. It deliberately avoids political interpretation, ranking people or parties, and PDF content analysis.
-It also includes detailed findings tables for key quality checks, such as documents that are not linked to any meeting and meetings that have no associated documents.
+The document explorer is the primary entry point:
 
-#### Interpreting the dashboard
+- **Compact single-row filter bar**: multi-keyword diacritics-insensitive search, normalized document type filter, combined **council-term (`Raadsperiode`) & calendar-year** selector, collapsible `Filters` drawer (governing body / linkage status, fraction mentioned in title, outcome or Q&A status), and removable active filter chips.
+- **Dossier & lineage detail (`Documentdetail`)**: opening any document shows a chronological **Behandelroute** timeline across related meetings and agenda items (including subject-stem matching across committee and council sessions), sibling dossier attachments on the same agenda item, and direct links to the official source PDF.
+- **Provenance-labeled status & Q&A pairing**: motions and amendments display explicit provenance badges (`Partij vermeld in titel`, `Indiener vermeld in titel`, `Status uit titel`, or `Met besluitblad · uitslag in PDF` when a signed decision sheet is attached without an outcome stamp in the title). Written council questions are automatically paired with written college answer letters (`Beantwoord` / `Open beantwoording →` and reverse `Bijbehorende vragen` links).
 
-The dashboard is designed to be a transparent health monitor for the dataset.
+### 2. Overview (`Overzicht`)
 
-- **Freshness**: The banner at the top shows how recently the dataset was generated. `Fresh` (0-2 days), `Aging` (3-14 days), or `Stale` (>14 days).
-- **Summary Cards**: These provide high-level totals for key entities like documents, meetings, and agenda items.
-- **Document Coverage**: This key metric shows the percentage of documents that are successfully linked to a meeting or agenda item. A high percentage indicates good relational integrity.
-- **Charts**: The bar charts visualize the distribution of documents by year, by type, and by file size, helping users understand the composition of the dataset.
-- **Findings Tables**:
-  - **Niet-gekoppelde documenten (Unlinked Documents)**: This table lists documents that could not be linked to any meeting. This can indicate documents for future meetings, administrative documents not meant for a meeting, or a gap in the source data's relational links.
-  - **Vergaderingen zonder documenten (Meetings without Documents)**: This lists meetings that have no documents attached at all. This often points to placeholder meetings for the future or meetings where documents have not yet been published.
+A scannable three-column civic summary showing:
 
-These metrics together provide a clear picture of the dataset's completeness and reliability.
+- upcoming council and committee meetings;
+- recent substantive council proposals and college letters;
+- recent political instruments (motions, amendments, and council questions) with cleaned titles and status badges.
 
-### Documents
+### 3. Meetings (`Vergaderingen`)
 
-The document view is the primary entry point. It supports searching, filtering, sorting and opening document details. Where the source data exposes enough context, documents link back to related meetings and agenda items.
+Browse and filter public meetings across governing-body layers (`Raad & commissies` by default, or `Raad`, `Commissie`, `College B&W`, and `Alle lagen`), filterable by council term (`Raadsperiode`), calendar year, committee/organ (`dmu_name`), and past vs. upcoming dates. Meeting detail views render naturally sorted numbered agendas, structural headings, and per-item document lists.
 
-### Meetings
+### 4. Organisation (`Organisatie`)
 
-The meetings view shows council meetings and agenda context. It includes filtering for past/current and future meetings, so upcoming meetings do not obscure historical results.
+Provides neutral civic context for council fractions, committees, council members, fraction chairs, wethouders, mayor/chair, and griffie roles across active and historical positions. Cross-links jump directly to filtered `Documenten` or `Vergaderingen` views without displaying raw activity counts or political scoreboards.
 
-### Organisation
+### 5. Data quality (`Datakwaliteit`)
 
-The organisation view provides civic context for the council organisation. It shows groups, people, roles and positions using public RIS organisation endpoints. It is intended as a lightweight overview, not as a political profile directory.
+Transparent health monitor for the published dataset:
 
-The organisation view focuses on:
-
-- council groups, especially fractions;
-- council members;
-- fraction chairs;
-- the mayor or council chair role where exposed by the RIS API;
-- committee members;
-- the griffie as council support;
-- active and inactive positions;
-- group memberships where the public API exposes them.
-
-The organisation export does not enrich, scrape or infer extra personal data. Nested user-management metadata from the RIS API is deliberately excluded.
+- **Freshness banner**: live dataset age status (`Actueel` 0–2 days, `Veroudert` 3–14 days, `Verouderd` >14 days) and last full backfill timestamp.
+- **Six CSS-only charts**: yearly relational linkage coverage (%), metadata completeness (%), meetings by governing-body layer, documents by year, normalized document types, and file-size distribution.
+- **Inspectable findings & run log**: drill-down tables for unlinked documents (`unlinked_documents.json`), past meetings without linked documents (`meetings_without_documents.json`), and recent pipeline executions (`harvest_runs.jsonl`).
 
 ## What it deliberately does not do
 
 Open RIS Monitor is not intended to become:
 
-- a national portal;
-- a SaaS platform;
-- a central aggregator;
-- an OCR platform;
-- a PDF archive;
-- a notification service;
-- a generic enterprise data platform;
-- a political profiling tool.
+- a centralized multi-tenant portal or SaaS platform;
+- a PDF archive or full-text OCR search engine;
+- a push notification service;
+- a political ranking or profiling tool.
 
-The project does not store PDFs in Git. PDF files may be downloaded temporarily during a workflow for checksum metadata, then discarded.
-
-## Design principles
-
-- static site only;
-- GitHub Pages deployment;
-- no backend;
-- no database;
-- no PDF storage in Git;
-- compact JSONL exports;
-- document-first design;
-- municipality-specific deployments;
-- forkable architecture;
-- reproducible GitHub Actions workflows;
-- conservative public data publication.
+The repository never commits PDFs to Git. PDF files are only downloaded temporarily when optional SHA-256 checksum enrichment is explicitly requested, and discarded immediately afterward.
 
 ## Public data exports
 
-The public dataset is written to `data/public/`. Important files include:
+The public dataset is written to `data/public/`:
 
 ```text
 data/public/documents.jsonl
+data/public/documents_recent.jsonl
+data/public/documents_archive.jsonl
 data/public/document_versions.jsonl
 data/public/harvest_runs.jsonl
 data/public/meetings.jsonl
@@ -158,175 +125,124 @@ data/public/organization_positions.jsonl
 data/public/organization_group_memberships.jsonl
 data/public/latest.json
 data/public/quality/summary.json
+data/public/quality/dashboard.json
 data/public/quality/issues.jsonl
 data/public/quality/unlinked_documents.json
 data/public/quality/meetings_without_documents.json
-data/public/quality/dashboard.json
+data/public/quality/political_attribution.json
+data/public/quality/document_types.json
+data/public/quality/id_stability.json
+data/public/quality/retractions.jsonl
 ```
 
-`latest.json` is the operational summary for the current public dataset. It records the municipality, generation timestamp, run profile, output files, relation status, organisation status and dataset totals.
+`latest.json` is the operational manifest for the current public dataset. It records `municipality`, `municipality_name`, `municipality_id`, optional `council_terms`, `generated_at`, dataset totals, shard metadata (`documents_archive_hash`), relation and organisation summaries, and output paths. All core JSONL/JSON contracts are validated against `schemas/*.schema.json`.
 
-## Harvest profiles and cadence
+## Harvest profiles and scheduled cadence
 
-The repository supports multiple harvest profiles:
+The pipeline supports five profiles (`src/open_ris_monitor/core/config.py`):
 
-- `quick`, for a small local smoke test;
-- `public`, for the regular public update flow;
-- `backfill`, for broader public refreshes and organisation refreshes;
-- `full`, for complete or more expensive harvesting when explicitly needed.
+- `quick`: fast bounded smoke test (`latest`, 10 documents, up to 50 meetings / 200 agenda items);
+- `public` (alias `latest`): regular rolling refresh (`latest`, 250 documents + rolling date-window meeting relations from `-60` to `+60` days, uncapped agenda items);
+- `relations_window`: bounded historical relation slice (`--meeting-date-from YYYY-MM-DD --meeting-date-to YYYY-MM-DD`) for fast, chunked multi-year relation backfills;
+- `organization`: dedicated refresh of council groups, persons, roles, positions, and memberships without re-crawling all historical meetings;
+- `backfill`: full document and relation crawl plus council organisation refresh.
 
-The intended operational pattern is:
+Scheduled GitHub Actions cadence (`.github/workflows/harvest.yml`):
 
-- run the public harvest regularly for document and meeting updates;
-- run a backfill manually or on a monthly schedule for broader refreshes;
-- refresh organisation data through the backfill flow because council organisation data changes less frequently than documents and agendas.
+- **Daily (`23 3 * * *`)**: `public` profile;
+- **Monthly (`17 4 1 * *`)**: `organization` profile;
+- **Monthly (`41 3 1 * *`)**: `backfill` profile.
 
 ## Quick start for developers
 
 Requirements:
 
 - Python 3.11 or newer;
-- Git;
-- access to the public GemeenteOplossingen API endpoint for the target municipality.
+- Node.js 20+ (only when modifying TypeScript sources under `site/src/`);
+- Git.
 
-Install locally:
+Install Python package and dev dependencies:
 
 ```bash
 python -m pip install --upgrade pip
-python -m pip install -e .[dev]
+python -m pip install -e ".[dev]"
 ```
 
-Run tests and linting:
+Run tests, linter, type checks, and export validation:
 
 ```bash
-python -m pytest
 ruff check .
-```
-
-Check upstream API health before a harvest:
-
-```bash
-python -m open_ris_monitor.diagnostics.gemeenteoplossingen_preflight \
-  --municipality huizen
-```
-
-Run a small local smoke test:
-
-```bash
-python -m open_ris_monitor.pipeline.run \
-  --municipality huizen \
-  --profile quick
-```
-
-Harvesting fails closed. GitHub Actions writes into a staging directory, validates counts and exports, and promotes the result only after every safety check succeeds. A failed upstream request therefore leaves the last valid public dataset and its timestamp unchanged.
-
-Run a bounded public-style harvest:
-
-```bash
-python -m open_ris_monitor.pipeline.run \
-  --municipality huizen \
-  --profile public \
-  --max-documents 100 \
-  --meeting-scan-limit 100
-```
-
-Run a backfill profile, including organisation data when configured by the profile:
-
-```bash
-python -m open_ris_monitor.pipeline.run \
-  --municipality huizen \
-  --profile backfill
-```
-
-Validate public exports:
-
-```bash
+mypy src
+pytest
 python -m open_ris_monitor.exporters.validate_exports
 ```
 
-Generate quality reports:
+Compile the TypeScript frontend bundle (`site/src/` -> `site/assets/build/`):
 
 ```bash
-python -m open_ris_monitor.analysis.generate_public_reports \
-  --public-dir data/public
-```
-
-Build or validate the static frontend where applicable:
-
-```bash
+npm ci
 npx tsc -p tsconfig.json
 ```
 
-## GitHub Actions operation
+Check upstream RIS API health and run a local smoke harvest:
 
-The reference deployment uses GitHub Actions for validation, harvesting and publication. Manual harvest runs can be started from the GitHub Actions UI.
+```bash
+python -m open_ris_monitor.diagnostics.gemeenteoplossingen_preflight --municipality huizen
+python -m open_ris_monitor.pipeline.run --municipality huizen --profile quick
+python -m open_ris_monitor.analysis.generate_public_reports --public-dir data/public
+```
 
-For a normal manual public refresh, use the public profile and commit public output when appropriate.
+Serve the static repository locally to inspect the viewer in a browser:
 
-For an organisation refresh, use the backfill profile and commit public output when appropriate. This keeps organisation harvesting out of the daily flow while still making it easy to refresh when council membership changes.
+```bash
+python -m http.server 8000
+# Open http://localhost:8000/site/index.html
+```
 
-## Adopting another municipality
+## Adopting another municipality (forking guide)
 
-For another municipality using GemeenteOplossingen, the intended path is:
+Open RIS Monitor is designed so each municipality runs as its own lightweight fork:
 
-1. fork the repository;
-2. add a municipality profile under `config/municipalities/`;
-3. run a quick or bounded test harvest;
-4. validate the output;
-5. enable GitHub Actions;
-6. enable GitHub Pages.
+1. **Fork the repository** on GitHub.
+2. **Create `config/municipalities/<slug>.yml`** by copying [`config/municipalities/example.yml`](config/municipalities/example.yml) and filling in `municipality.id` (CBS code), `municipality.name`, `municipality.slug`, `ris_url`, and `source_system.base_url`. (Merged municipalities with off-cycle elections can optionally configure `municipality.council_terms`.)
+3. **Set the GitHub Actions repository variable `RIS_MUNICIPALITY=<slug>`** (*Settings -> Secrets and variables -> Actions -> Variables*). All scheduled and manual workflows (`harvest.yml`, `discover-ris-api.yml`, `discover-ris-relations.yml`) read `RIS_MUNICIPALITY` automatically — no workflow YAML or frontend HTML edits required.
+4. **Adjust cron minutes** in `.github/workflows/harvest.yml` so forks do not hit GemeenteOplossingen at the exact same minute.
+5. **Run initial harvests** (`public`, `organization`, and yearly `relations_window` slices or `backfill`), regenerate reports, and enable **GitHub Pages** (*Source: GitHub Actions*). The viewer automatically updates its header, page title, stopwords, fraction patterns, and council terms from `data/public/latest.json`.
 
-For another RIS vendor, code changes are likely required. The project currently has a proven GemeenteOplossingen implementation, not a fully generic multi-vendor connector framework.
-
-Start with:
+For municipalities using a different RIS vendor (such as iBabs or NotuBiz), implement a new connector under `src/open_ris_monitor/connectors/` that maps into the same canonical entities. See:
 
 - [Adding a municipality](docs/adding-a-municipality.md)
 - [Connectors](docs/connectors.md)
 
 ## Documentation index
 
-- [Architecture](docs/architecture.md), pipeline shape and design constraints.
-- [Data model](docs/data-model.md), canonical entities, identifiers and relations.
-- [Export contract](docs/export-contract.md), public JSONL and metadata contract.
-- [Harvesting](docs/harvesting.md), profiles, cadence, retries and recovery.
-- [Quality](docs/quality.md), freshness, health and report interpretation.
-- [Adding a municipality](docs/adding-a-municipality.md), practical onboarding guide for forks.
-- [Connectors](docs/connectors.md), current GemeenteOplossingen connector and future vendor expectations.
-- [Development](docs/development.md), local development and PR hygiene.
-- [Validation and CI](docs/validatie-ci.md), checks run by GitHub Actions.
-- [Voting and decision outcome research](docs/voting-and-decision-outcome-research.md), feasibility note for vote and decision insight.
-- [Roadmap](docs/roadmap.md), conservative MVP and post-MVP direction.
-- [July 2026 GemeenteOplossingen API incident](docs/incidents/2026-07-gemeenteoplossingen-api-access.md), evidence, root-cause classification and recovery steps.
+- [Architecture](docs/architecture.md) — end-to-end pipeline, progressive static viewer, and design constraints.
+- [Data model](docs/data-model.md) — canonical entities, stable identifiers, and relational & organisation schemas.
+- [Export contract](docs/export-contract.md) — public `data/public/` JSONL/JSON files, progressive shards, and JSON Schemas.
+- [Harvesting](docs/harvesting.md) — harvest profiles, cron schedules, chunked `relations_window` backfills, and fail-closed safety.
+- [Quality](docs/quality.md) — freshness, linkage coverage, political attribution provenance, and quality reports.
+- [Adding a municipality](docs/adding-a-municipality.md) — step-by-step fork onboarding guide for other municipalities.
+- [Connectors](docs/connectors.md) — GemeenteOplossingen v2 connector behavior, API quirks, and adding new vendors.
+- [Development](docs/development.md) — local Python & TypeScript workflow, testing, and PR hygiene.
+- [Validation and CI](docs/validatie-ci.md) — automated checks in `validate.yml`, `publish.yml`, `harvest.yml`, `sync-issues.yml`, and `release.yml`.
+- [Voting and decision outcome research](docs/voting-and-decision-outcome-research.md) — empirical study of GemeenteOplossingen vote and outcome availability.
+- [Roadmap](docs/roadmap.md) — completed milestones (`M1`–`M5`, `v2.0.0`–`v2.1.2`) and conservative future scope.
+- [July 2026 GemeenteOplossingen API incident](docs/incidents/2026-07-gemeenteoplossingen-api-access.md) — incident analysis and fail-closed recovery design.
 
 ## Repository policy
 
-Commit source code, configuration, documentation and approved public exports only.
+Commit source code, compiled viewer assets (`site/assets/build/`), configuration, JSON Schemas, documentation, and validated public exports (`data/public/`) only.
 
 Do not commit:
 
 - `data/raw/`;
 - downloaded PDFs;
-- temporary caches;
-- local virtual environments;
-- generated diagnostics outside the documented public output paths.
+- `node_modules/` or `.venv/`;
+- temporary caches or ad-hoc scratch diagnostics outside `data/public/quality/`.
 
-## Current MVP status
+## Project status
 
-Open RIS Monitor is live as an MVP 1.1 reference implementation for Gemeente Huizen.
-
-The project now demonstrates the full intended shape:
-
-- public RIS harvesting;
-- normalized document metadata;
-- meeting and agenda context;
-- relation exports;
-- dataset freshness metadata;
-- organisation context;
-- static viewer;
-- GitHub Actions based publication;
-- no backend and no database.
-
-Future work should remain conservative and should protect the small static architecture. Suitable next improvements include export contract hardening, release governance, documentation polish and small usability improvements.
+Open RIS Monitor is in production (**v2.1.2**) for Gemeente Huizen (`17,759` public documents, `745` meetings, `8,187` agenda items, `960` provenance-attributed political instruments, and full council organisation exports) and ready to be forked for other GemeenteOplossingen municipalities.
 
 ## License
 

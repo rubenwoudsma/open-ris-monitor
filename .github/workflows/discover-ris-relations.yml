@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       municipality:
-        description: Municipality config slug
-        required: true
-        default: huizen
+        description: Municipality config slug (leave empty to use RIS_MUNICIPALITY repository variable or huizen)
+        required: false
+        default: ""
       meeting_limit:
         description: Number of recent meetings to sample
         required: true
@@ -56,9 +56,13 @@ jobs:
           python -m pip install -e .
 
       - name: Run relation discovery
+        env:
+          REPO_MUNICIPALITY: ${{ vars.RIS_MUNICIPALITY }}
+          INPUT_MUNICIPALITY: ${{ inputs.municipality }}
         run: |
+          municipality="${INPUT_MUNICIPALITY:-${REPO_MUNICIPALITY:-huizen}}"
           python -m open_ris_monitor.analysis.gemeenteoplossingen_relation_discovery \
-            --municipality "${{ inputs.municipality }}" \
+            --municipality "${municipality}" \
             --meeting-limit "${{ inputs.meeting_limit }}" \
             --item-limit "${{ inputs.item_limit }}" \
             --scan-limit "${{ inputs.scan_limit }}" \
@@ -68,7 +72,7 @@ jobs:
       - name: Upload relation discovery report
         uses: actions/upload-artifact@v4
         with:
-          name: ris-relation-discovery-${{ inputs.municipality }}
+          name: ris-relation-discovery-${{ inputs.municipality || vars.RIS_MUNICIPALITY || 'huizen' }}
           path: data/public/quality/gemeenteoplossingen_relation_discovery.json
           if-no-files-found: error
           retention-days: 7
@@ -82,7 +86,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No relation discovery report changes to commit."
           else
-            git commit -m "Update relation discovery report for ${{ inputs.municipality }}"
+            git commit -m "Update relation discovery report for ${{ inputs.municipality || vars.RIS_MUNICIPALITY || 'huizen' }}"
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
             for attempt in 1 2; do
               if git push origin "HEAD:${GITHUB_REF_NAME}"; then

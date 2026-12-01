@@ -1,45 +1,55 @@
+# Template municipality configuration for Open RIS Monitor forks.
+# Copy this file to config/municipalities/<slug>.yml and set GitHub Actions
+# repository variable RIS_MUNICIPALITY=<slug>.
+
 municipality:
+  id: gm0000
   name: Example Municipality
   slug: example
-  official_identifier: gm0000
   country: NL
+  timezone: Europe/Amsterdam
   website_url: https://www.example.nl
   ris_url: https://ris.example.nl
-  timezone: Europe/Amsterdam
+  # Optional: override the default Dutch 4-year municipal council terms
+  # (only needed for merged municipalities / herindelingsgemeenten with off-cycle elections).
+  # council_terms:
+  #   - value: "term:2026-2030"
+  #     label: "Raadsperiode 2026–2030"
+  #     start_date: "2026-04-01"
+  #     end_date: "2030-03-31"
+  #   - value: "term:2022-2026"
+  #     label: "Raadsperiode 2022–2026"
+  #     start_date: "2022-03-30"
+  #     end_date: "2026-03-31"
 
 source_system:
+  id: example-gemeenteoplossingen
   vendor: GemeenteOplossingen
   connector: gemeenteoplossingen
+  api_version: v2
   base_url: https://ris.example.nl/api/v2/
   timeout_seconds: 30
   retry_attempts: 3
   retry_backoff_seconds: 1.0
   max_retry_delay_seconds: 60.0
-  user_agent: OpenRISMonitor/0.1 (+https://github.com/rubenwoudsma/open-ris-monitor)
+  user_agent: OpenRISMonitor/2.1 (+https://github.com/your-org/open-ris-monitor)
   allowed_redirect_hosts: []
-  api_version: v2
-  active: true
+  diagnostic_base_urls:
+    - https://ris.example.nl/api/v1/
 
 harvest:
-  enabled: true
-  schedule: daily
-  from_date: "2022-01-01"
-  include_meetings: true
-  include_agenda_items: true
-  include_documents: true
-  download_documents_temporarily: true
-  extract_text: true
+  strategy: document_first
+  fetch_limit: 500
+  download_documents_temporarily: false
+  extract_text: false
 
 storage:
-  mode: metadata_plus_text
-  commit_raw_api: true
+  mode: metadata_only
+  commit_raw_api: false
   commit_pdf_files: false
-  keep_action_artifacts_days: 3
 
-publish:
-  github_pages: true
+publication:
   formats:
     - jsonl
     - json
-    - csv
-    - jsonld
+  github_pages: true

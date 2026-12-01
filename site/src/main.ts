@@ -46,7 +46,7 @@ import type {
 import { formatBytes, formatDate, formatDateTime, pick, safeUrl, text, timestamp } from "./ui/format.js";
 import {
   type ActiveViewName,
-  COUNCIL_TERMS,
+  type CouncilTermDefinition,
   buildHashRoute,
   extractIsoYear,
   foldDiacritics,
@@ -55,6 +55,7 @@ import {
   matchesSearchTokens,
   parseHashRoute,
   periodOrYearLabel,
+  resolveCouncilTerms,
   tokenizeQuery,
 } from "./ui/search.js";
 
@@ -1001,9 +1002,31 @@ function appendSectionHeading(section: HTMLElement, label: string): void {
   section.appendChild(heading);
 }
 
+function activeCouncilTerms(): readonly CouncilTermDefinition[] {
+  return resolveCouncilTerms(state.data?.latest?.council_terms);
+}
+
+function formatMunicipalityDisplayName(latest: { municipality_name?: string; municipality?: string; municipality_id?: string }): string {
+  const explicit = pick(latest.municipality_name);
+  if (explicit) return explicit;
+  const slug = pick(latest.municipality, latest.municipality_id);
+  if (!slug) return "";
+  return slug
+    .replace(/[-_]+/g, " ")
+    .replace(/\b[a-z]/g, (ch) => ch.toUpperCase());
+}
+
 function renderSummary(): void {
   const latest = state.data?.latest ?? {};
-  const municipality = pick(latest.municipality, latest.municipality_id) || "-";
+  const displayName = formatMunicipalityDisplayName(latest);
+  const municipality = displayName || pick(latest.municipality, latest.municipality_id) || "-";
+  if (displayName) {
+    document.title = `Open RIS Monitor, ${displayName}`;
+    const brandScope = document.getElementById("brand-scope");
+    if (brandScope) brandScope.textContent = `Gemeente ${displayName}`;
+    const pageTitle = document.getElementById("page-title");
+    if (pageTitle) pageTitle.textContent = `Raadsinformatie ${displayName}`;
+  }
   const generatedAt = formatDateTime(latest.generated_at);
   elements.municipality.textContent = municipality;
   elements.municipalityCopy.textContent = municipality;
@@ -1077,9 +1100,10 @@ function populatePeriodAndYearSelect(
   allOpt.textContent = "Alle perioden & jaren";
   selectElement.appendChild(allOpt);
 
+  const terms = activeCouncilTerms();
   const termsGroup = document.createElement("optgroup");
   termsGroup.label = "Raadsperiode";
-  for (const term of COUNCIL_TERMS) {
+  for (const term of terms) {
     const opt = document.createElement("option");
     opt.value = term.value;
     opt.textContent = term.label;
@@ -1099,7 +1123,7 @@ function populatePeriodAndYearSelect(
     selectElement.appendChild(yearsGroup);
   }
 
-  if (COUNCIL_TERMS.some((term) => term.value === previousValue) || years.has(previousValue)) {
+  if (terms.some((term) => term.value === previousValue) || years.has(previousValue)) {
     selectElement.value = previousValue;
   }
 }
@@ -1236,7 +1260,7 @@ function renderActiveDocumentFilterChips(): void {
   }
   if (state.documentYearFilter) {
     chips.push(
-      createFilterChip(periodOrYearLabel(state.documentYearFilter), () => {
+      createFilterChip(periodOrYearLabel(state.documentYearFilter, activeCouncilTerms()), () => {
         state.documentYearFilter = "";
         elements.yearFilter.value = "";
         state.currentPage = 1;
@@ -1458,9 +1482,10 @@ function applyFilters(): void {
   const type = elements.typeFilter.value;
   const year = state.documentYearFilter;
   const organ = state.documentOrganFilter;
+  const terms = activeCouncilTerms();
   let records = (state.data?.documents ?? []).filter((documentRecord) => {
     if (type && getCompactType(documentRecord) !== type) return false;
-    if (year && !matchesPeriodOrYear(getDocumentDate(documentRecord), year)) return false;
+    if (year && !matchesPeriodOrYear(getDocumentDate(documentRecord), year, terms)) return false;
     if (!documentMatchesOrganFilter(documentRecord, organ)) return false;
     if (!documentMatchesPoliticalFilters(documentRecord)) return false;
     return matchesSearchTokens(searchBlob(documentRecord), tokens);
@@ -1941,9 +1966,10 @@ function filteredMeetings(): MeetingRecord[] {
   const cached = derivedCaches.filteredMeetingsByKey.get(cacheKey);
   if (cached) return cached;
 
+  const terms = activeCouncilTerms();
   const meetings = (state.data?.meetings ?? []).filter((meeting) => {
     if (!matchesMeetingScope(meeting, state.meetingScopeFilter)) return false;
-    if (state.meetingYearFilter && !matchesPeriodOrYear(getMeetingDate(meeting), state.meetingYearFilter)) return false;
+    if (state.meetingYearFilter && !matchesPeriodOrYear(getMeetingDate(meeting), state.meetingYearFilter, terms)) return false;
     if (state.meetingDmuFilter && pick(meeting.dmu_name) !== state.meetingDmuFilter) return false;
     if (!matchesMeetingDateFilter(meeting)) return false;
     return matchesSearchTokens(meetingSearchBlob(meeting), tokens);
@@ -2002,7 +2028,7 @@ function renderActiveMeetingFilterChips(): void {
   }
   if (state.meetingYearFilter) {
     chips.push(
-      createFilterChip(periodOrYearLabel(state.meetingYearFilter), () => {
+      createFilterChip(periodOrYearLabel(state.meetingYearFilter, activeCouncilTerms()), () => {
         state.meetingYearFilter = "";
         elements.meetingYearFilter.value = "";
         state.meetingCurrentPage = 1;
@@ -3878,7 +3904,10 @@ function hydrateViewerFromDataset(dataset: PublicDataSet, isInitialPaint: boolea
     dataset.meetingDocumentRelations,
     dataset.meetingItemDocumentRelations,
   );
-  state.subjectIndex = buildSubjectIndex(dataset.agendaItems);
+  state.subjectIndex = buildSubjectIndex(
+    dataset.agendaItems,
+    [pick(dataset.latest?.municipality_name), pick(dataset.latest?.municipality)].filter(Boolean).join(" ") || "huizen",
+  );
   state.attributionIndex = buildAttributionIndex(
     dataset.documents,
     dataset.organizationGroups,

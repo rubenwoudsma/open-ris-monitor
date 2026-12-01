@@ -1,50 +1,49 @@
 # Adding a municipality
 
-This guide explains the practical path for adapting Open RIS Monitor to another municipality.
+This guide explains the practical path for adapting Open RIS Monitor to another municipality by forking this repository.
 
-The shortest supported path is another municipality that uses the GemeenteOplossingen API in a similar way to the Huizen reference implementation. A municipality using another RIS vendor will likely need a new connector or adapter before the normal pipeline can be reused.
+The shortest supported path is another Dutch municipality that uses the **GemeenteOplossingen** v2 REST API. A municipality using a different RIS vendor (such as iBabs or NotuBiz) requires a new connector under `src/open_ris_monitor/connectors/` before the rest of the pipeline and viewer can be reused unchanged.
 
 ## What you need first
 
-- A fork or clone of this repository.
-- Python 3.11 or newer.
-- A public RIS endpoint for the municipality.
-- A clear municipality slug, for example `huizen`, `hilversum` or `bussum`.
-- Enough time to run a small bounded harvest before enabling scheduled publishing.
+- A fork or clone of this repository on GitHub.
+- Python 3.11 or newer (plus Node.js 20+ only if you modify TypeScript files under `site/src/`).
+- A public GemeenteOplossingen API endpoint for the municipality (typically `https://<ris-host>/api/v2/`).
+- A stable lowercase municipality slug, for example `huizen`, `hilversum`, or `gooise-meren`.
+- The municipality's official CBS code (for example `gm0406`).
 
 ## Supported adoption paths
 
 | Situation | Expected effort | Notes |
 |---|---:|---|
-| Another GemeenteOplossingen municipality with compatible API routes | Low to medium | Usually starts with configuration and bounded validation. |
-| GemeenteOplossingen with route or payload differences | Medium | Configuration plus connector or normalization adjustments may be needed. |
-| Another RIS vendor | High | A new connector is likely required. See [connectors.md](connectors.md). |
+| Another GemeenteOplossingen municipality with standard v2 API routes | Low | Add `config/municipalities/<slug>.yml` and set `RIS_MUNICIPALITY=<slug>` in GitHub Actions variables. |
+| GemeenteOplossingen with route or payload differences | Medium | Configuration plus small connector or normalizer adjustments. |
+| Another RIS vendor | High | Implement a new connector producing canonical entities. See [connectors.md](connectors.md). |
 
-Do not claim a new municipality is supported until a bounded harvest has been run and the generated public exports have been validated.
+Do not treat a new municipality as production-ready until a bounded harvest has run and `validate_exports` has passed.
 
-## Step 1, fork or clone
+## Step 1 — Fork and install locally
 
-Fork the repository on GitHub, or clone it locally:
+Fork the repository on GitHub and clone your fork locally:
 
 ```bash
-git clone https://github.com/rubenwoudsma/open-ris-monitor.git
+git clone https://github.com/<your-account>/open-ris-monitor.git
 cd open-ris-monitor
 python -m pip install --upgrade pip
-python -m pip install -e .[dev]
+python -m pip install -e ".[dev]"
 ```
 
 Run the baseline checks before changing anything:
 
 ```bash
-python -m pytest
 ruff check .
+mypy src
+python -m pytest
 ```
 
-## Step 2, choose the municipality slug
+## Step 2 — Choose the municipality slug
 
-Use a stable lowercase slug. Prefer ASCII letters, digits and hyphens only.
-
-Examples:
+Use a stable lowercase slug containing ASCII letters, digits, and hyphens only:
 
 ```text
 huizen
@@ -52,51 +51,81 @@ hilversum
 gooise-meren
 ```
 
-The slug is used in configuration, generated identifiers, workflow inputs and output metadata. Changing it later may change public IDs, so choose it carefully.
+The slug is used in `config/municipalities/<slug>.yml`, canonical public IDs (`<slug>-document-<source_id>`), CLI `--municipality`, and `data/public/latest.json`. Changing it later changes public IDs, so choose it carefully up front.
 
-## Step 3, create or copy a municipality profile
+## Step 3 — Copy `example.yml` to your municipality profile
 
-If the repository contains an example profile, copy it:
+Copy the template configuration:
 
 ```bash
 cp config/municipalities/example.yml config/municipalities/my-municipality.yml
 ```
 
-If there is no example profile, copy the closest existing GemeenteOplossingen profile and adjust it carefully.
-
-A profile should describe at least:
+Fill in the required fields (`municipality.id`, `municipality.name`, `municipality.slug`, `source_system.id`, and `source_system.base_url`):
 
 ```yaml
 municipality:
-  name: Huizen
-  slug: huizen
-  id: gm0406
+  id: gm0000
+  name: My Municipality
+  slug: my-municipality
   country: NL
-  website_url: https://www.huizen.nl
-  ris_url: https://ris.gemeenteraadhuizen.nl
   timezone: Europe/Amsterdam
+  website_url: https://www.my-municipality.nl
+  ris_url: https://ris.my-municipality.nl
+  # Optional: only needed for merged municipalities (herindelingsgemeenten)
+  # whose council election dates differ from the standard Dutch late-March 4-year cycle:
+  # council_terms:
+  #   - value: "term:2026-2030"
+  #     label: "Raadsperiode 2026–2030"
+  #     start_date: "2026-04-01"
+  #     end_date: "2030-03-31"
 
 source_system:
+  id: my-municipality-gemeenteoplossingen
   vendor: GemeenteOplossingen
   connector: gemeenteoplossingen
-  base_url: https://ris.gemeenteraadhuizen.nl/api/v2/
   api_version: v2
+  base_url: https://ris.my-municipality.nl/api/v2/
   timeout_seconds: 30
   retry_attempts: 3
   retry_backoff_seconds: 1.0
   max_retry_delay_seconds: 60.0
-  user_agent: OpenRISMonitor/0.1 (+https://github.com/your-account/open-ris-monitor)
+  user_agent: OpenRISMonitor/2.1 (+https://github.com/your-account/open-ris-monitor)
   allowed_redirect_hosts: []
 
+harvest:
+  strategy: document_first
+  fetch_limit: 500
+  download_documents_temporarily: false
+  extract_text: false
+
 storage:
+  mode: metadata_only
+  commit_raw_api: false
   commit_pdf_files: false
+
+publication:
+  formats:
+    - jsonl
+    - json
+  github_pages: true
 ```
 
-Keep `commit_pdf_files` false. Open RIS Monitor does not store PDFs in Git.
+Keep `commit_pdf_files: false`. Open RIS Monitor never stores PDFs in Git.
 
-## Step 4, verify the source API
+### How viewer customization works automatically
 
-For a GemeenteOplossingen municipality, confirm that the public API exposes the routes needed by the current connector. The Huizen implementation relies on routes such as:
+You do **not** need to edit `site/index.html` or TypeScript code for a new municipality:
+
+- `municipality.name` and `municipality.slug` are exported to `data/public/latest.json` (`municipality_name` and `municipality`).
+- On load, the viewer updates `<title>`, the top-bar `Gemeente <Name>` label, `#page-title`, and metadata cards automatically.
+- Subject-lineage stopwords and political Q&A topic stopwords dynamically include the active municipality name and slug.
+- Fraction matching (`Partij vermeld in titel`) dynamically reads `organization_groups.jsonl` (`type: fractie`) and strips local suffixes such as `D66 <Municipality>` -> `D66`.
+- Council-term filtering (`Raadsperiode`) uses standard Dutch 4-year council terms (`2018–2022`, `2022–2026`, `2026–2030`) by default and overrides them automatically when `municipality.council_terms` is present in the profile.
+
+## Step 4 — Verify the source API with preflight
+
+Confirm that the public GemeenteOplossingen API exposes the standard v2 routes:
 
 ```text
 GET /documents
@@ -108,11 +137,14 @@ GET /meetings/{meetingId}/documents
 GET /meetings/{meetingId}/meetingitems
 GET /meetingitems/{meetingItemId}
 GET /meetingitems/{meetingItemId}/documents
+GET /groups
+GET /groups/{groupId}/persons
+GET /persons
+GET /roles
+GET /positions
 ```
 
-Some source systems expose different historical and future meeting coverage. A missing individual meeting detail may be source variation rather than a fatal error, but a collection-level 403, 404, HTML response or challenge page is not valid empty data.
-
-Run the preflight before the first harvest:
+Run the preflight check before your first harvest:
 
 ```bash
 python -m open_ris_monitor.diagnostics.gemeenteoplossingen_preflight \
@@ -120,181 +152,90 @@ python -m open_ris_monitor.diagnostics.gemeenteoplossingen_preflight \
   --output data/diagnostics/preflight.json
 ```
 
-For an upstream incident, run the bounded full probe. It uses known IDs from the current public exports and limits the download test to one 512-byte chunk:
+If preflight fails or you need to inspect endpoint behavior in detail, run the bounded diagnostic probe:
 
 ```bash
 python -m open_ris_monitor.diagnostics.gemeenteoplossingen_probe \
   --municipality my-municipality \
-  --public-dir data/public \
-  --scope full \
+  --scope core \
   --output data/diagnostics/probe.json
 ```
 
-To compare a supplier-confirmed API version or base-path candidate without enabling it for harvesting, add `--additional-base-url`. Treat the result as evidence for a branch-only configuration test, never as an automatic fallback.
+Do not add silent fallbacks from a failed route to a guessed path.
 
-Before changing a base URL or API version on `main`:
+## Step 5 — Seed initial data locally (or via workflow dispatch)
 
-1. add the proposed value to a branch-only municipality profile;
-2. run preflight and inspect final URLs, redirects, Content-Type and JSON structure;
-3. run a bounded `quick` profile without committing;
-4. validate staged exports and compare counts with the last successful dataset;
-5. merge only after the route is documented or its production behavior is reproducible.
+Note: when switching a clone that currently holds Huizen's `data/public/` baseline to a brand-new municipality for the very first time, clear `data/public/` (or run your initial `backfill` with `--allow-output-shrink` / fresh staging) so the fail-closed identity guard does not compare your municipality's IDs against `huizen-*` IDs.
 
-Do not add a silent fallback from a failed route to a guessed path.
-
-## Step 5, run a small local harvest
-
-Start with a small smoke test:
-
-```bash
-python -m open_ris_monitor.pipeline.run \
-  --municipality huizen \
-  --profile quick
-```
-
-Replace `huizen` with the new slug after the profile exists.
-
-Then run a bounded public-style test:
+1. Run a small smoke test first:
 
 ```bash
 python -m open_ris_monitor.pipeline.run \
   --municipality my-municipality \
-  --profile public \
-  --max-documents 100 \
-  --meeting-scan-limit 100
+  --profile quick
 ```
 
-Use explicit limits while onboarding. This keeps runtime, API load and review scope predictable.
+2. Fetch council organisation context (fractions, council members, committees, roles, and positions):
 
-## Step 6, inspect the public exports
-
-Check that `data/public/` contains the expected files. At minimum:
-
-```text
-data/public/documents.jsonl
-data/public/harvest_runs.jsonl
-data/public/latest.json
+```bash
+python -m open_ris_monitor.pipeline.run \
+  --municipality my-municipality \
+  --profile organization
 ```
 
-For the normal relational public workflow, also expect:
+3. Seed full documents and historical meeting/agenda relations. Either run `--profile backfill` directly, or load all documents once and backfill historical relation windows year-by-year using `relations_window`:
 
-```text
-data/public/meetings.jsonl
-data/public/meeting_items.jsonl
-data/public/meeting_documents.jsonl
-data/public/meeting_item_documents.jsonl
-data/public/quality/summary.json
-data/public/quality/issues.jsonl
+```bash
+python -m open_ris_monitor.pipeline.run \
+  --municipality my-municipality \
+  --profile relations_window \
+  --meeting-date-from 2024-01-01 \
+  --meeting-date-to 2024-12-31
 ```
 
-Validate that:
+## Step 6 — Generate public reports & progressive shards
 
-- JSONL files contain valid JSON per line;
-- `latest.json` points to existing output files;
-- the municipality name and slug are correct;
-- document counts are plausible;
-- relation counts are plausible for the selected source window;
-- no PDFs or raw API dumps were added to Git.
-
-## Step 7, generate quality reports
+Generate the quality reports (`summary.json`, `dashboard.json`, `unlinked_documents.json`, `meetings_without_documents.json`, `political_attribution.json`) and progressive document shards (`documents_recent.jsonl` and `documents_archive.jsonl`):
 
 ```bash
 python -m open_ris_monitor.analysis.generate_public_reports \
   --public-dir data/public
 ```
 
-Review the summary and issues files. Warnings do not automatically mean the dataset is unusable. They should be interpreted as signals about source quality, relation coverage and freshness.
-
-## Step 8, run validation
-
-Run the local checks again:
+## Step 7 — Validate the public export contract
 
 ```bash
-python -m pytest
-ruff check .
 python -m open_ris_monitor.exporters.validate_exports
 ```
 
-If export validation fails, do not publish the dataset. Fix the profile, connector or normalization issue first.
+Verify that:
 
-## Step 9, enable GitHub Actions
+- all JSONL and JSON files validate against `schemas/*.schema.json`;
+- `data/public/latest.json` shows your `municipality`, `municipality_name`, and `municipality_id`;
+- no `is_confidential: true` records, raw dumps (`data/raw/`), or PDFs exist in `data/public/`.
 
-In the forked repository, enable GitHub Actions.
+## Step 8 — Configure GitHub Actions (`RIS_MUNICIPALITY`) & GitHub Pages
 
-Use `.github/workflows/harvest.yml` for scheduled public harvesting. The default scheduled profile is intended to be `public`, not `backfill`.
+1. In your GitHub fork, open **Settings -> Secrets and variables -> Actions -> Variables** and create a repository variable:
 
-Recommended cadence for a fork:
+   ```text
+   Name:  RIS_MUNICIPALITY
+   Value: my-municipality
+   ```
 
-```text
-23 3 * * *
-```
+   `.github/workflows/harvest.yml`, `.github/workflows/discover-ris-api.yml`, and `.github/workflows/discover-ris-relations.yml` read `vars.RIS_MUNICIPALITY` automatically on both scheduled runs and manual `workflow_dispatch` runs (when the `municipality` input is left blank).
 
-Choose a non-hourly minute, for example 17, 23, 41 or 52. This reduces the chance that many forks hit the same upstream API at exactly the same time.
+2. Adjust the cron minutes in `.github/workflows/harvest.yml` (for example `19 3 * * *`, `33 4 1 * *`, `47 3 1 * *`) so multiple forks do not hit GemeenteOplossingen at the exact same minute.
 
-## Step 10, configure GitHub Pages
-
-Publish the static viewer from the repository settings. The current viewer lives under:
-
-```text
-site/index.html
-```
-
-After publication, open the site and check:
-
-- the viewer loads without console errors;
-- documents are visible;
-- meetings are visible when relational exports exist;
-- the dataset footer shows the expected municipality and generation timestamp;
-- links to source documents work.
-
-## Step 11, avoid accidental generated-data commits
-
-During docs-only or code-only changes, avoid committing generated public data accidentally.
-
-Before committing:
-
-```bash
-git status --short
-```
-
-Only include `data/public/` when the PR is intentionally updating the public dataset. Never commit:
-
-```text
-data/raw/
-*.pdf
-local caches
-temporary downloads
-```
-
-## Latest, public and backfill usage
-
-Use `quick` for smoke tests and diagnostics.
-
-Use `public` for the regular public dataset.
-
-Use `backfill` only for controlled historical filling, recovery or initial broad loading. Do not schedule daily backfills. Prefer manual backfill runs with explicit limits.
+3. Open **Settings -> Pages** and set **Build and deployment -> Source** to **GitHub Actions**. `.github/workflows/publish.yml` builds the TypeScript viewer, verifies bundle parity, and deploys the root repository (`site/` + `data/public/`) to GitHub Pages whenever `main` updates.
 
 ## Troubleshooting checklist
 
-- Wrong or empty dataset: check the profile slug and `base_url`.
-- 404 on a collection: confirm the final URL and upstream routing, do not treat it as an empty collection.
-- 403 or HTML access-denied page: inspect WAF, reverse-proxy, IP and bot-protection policy with the municipality or supplier.
-- HTTP 200 with HTML or the wrong Content-Type: stop publication and retain the previous dataset.
-- API timeout or 429: inspect `Retry-After`, reduce limits and retry later.
-- Missing meetings: verify whether the source uses `/meetings`, `/events`, `/dmus` or `/meetingsessions` differently.
-- Missing agenda-item relations: inspect nested meeting item routes for the selected meeting window.
-- Export validation failure: inspect the failing file and line number.
-- Viewer shows stale data: check `data/public/latest.json` and the last successful harvest workflow.
-- GitHub Pages asset errors: confirm relative paths and repository Pages settings.
-- Unexpected generated files in Git: reset raw output, PDFs and local caches before committing.
-
-## Known limitations
-
-- GemeenteOplossingen is the proven connector path today.
-- Other RIS vendors require adapter work.
-- Source data quality varies by municipality and by meeting status.
-- Planned or future meetings may have incomplete document and agenda relations.
-- Open RIS Monitor does not archive PDFs, perform OCR or redact source documents.
+- **KeyError on `id`**: verify both `municipality.id` and `source_system.id` are set in `config/municipalities/<slug>.yml`.
+- **Shrink guard rejects first run on a fork**: `data/public/` still contains `huizen-*` records from upstream; clear `data/public/` before seeding the new municipality baseline.
+- **403 or HTML challenge page**: inspect WAF / reverse-proxy policy with the municipality or supplier (`gemeenteoplossingen_probe`).
+- **HTTP 500 on `/groups`**: some GemeenteOplossingen instances fail on large `/groups` pages; the connector automatically falls back to smaller page sizes and skips broken individual group sub-routes where safe.
+- **Unscoped `/documents/{id}/persons`**: some GemeenteOplossingen deployments return the entire council directory on document person subroutes; `detect_unscoped_person_subcollection()` automatically blocks false attributions and falls back to explicit title provenance.
 
 ## Related documentation
 
