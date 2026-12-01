@@ -1,4 +1,4 @@
-import { buildAttributionIndex, outcomeLabel, personLookupKeys, provenanceBadgeText, } from "./data/attribution.js";
+import { buildAttributionIndex, classifyInstrumentKind, outcomeLabel, personLookupKeys, provenanceBadgeText, } from "./data/attribution.js";
 import { bodyKindLabel, buildDocumentLineage, buildSubjectIndex, compareAgendaItems, getMeetingBodyKind, isAgendaHeading, } from "./data/lineage.js";
 import { parseJsonl } from "./data/jsonl.js";
 import { DATA_BASE, datasetVersionToken, loadPublicDataProgressively, withVersionParam, } from "./data/loaders.js";
@@ -529,17 +529,53 @@ function getDocumentAttribution(documentRecord) {
     }
     return undefined;
 }
-function createAttributionBadges(attr, detailed = false) {
-    if (!attr)
+function getDocumentQaStatus(documentRecord) {
+    if (!state.attributionIndex)
+        return undefined;
+    for (const id of documentIds(documentRecord)) {
+        const found = state.attributionIndex.questionStatusByDocumentId.get(id);
+        if (found)
+            return found;
+    }
+    return undefined;
+}
+function documentHasBesluitbladWithoutTitleOutcome(documentRecord) {
+    if (!state.attributionIndex)
+        return false;
+    return documentIds(documentRecord).some((id) => state.attributionIndex?.hasBesluitbladByDocumentId.has(id));
+}
+function createQaStatusBadge(qaStatus, compact = false) {
+    if (!qaStatus)
         return null;
-    const hasOutcome = Boolean(attr.outcome);
-    const hasGroups = attr.group_names.length > 0;
-    const hasPersons = attr.person_names.length > 0;
-    if (!hasOutcome && !hasGroups && !hasPersons)
+    const badge = document.createElement("span");
+    if (qaStatus === "answered") {
+        badge.className = "badge badge--qa-answered";
+        badge.title = "In het RIS is een bijbehorende schriftelijke beantwoording door het college gevonden.";
+        badge.textContent = compact ? "Beantwoord" : "Beantwoord · antwoordbrief gevonden";
+        return badge;
+    }
+    if (qaStatus === "answer_doc") {
+        badge.className = "badge badge--qa-answer";
+        badge.title = "Dit stuk is de schriftelijke beantwoording door het college.";
+        badge.textContent = "Antwoordbrief college";
+        return badge;
+    }
+    badge.className = "badge badge--qa-postponed";
+    badge.title = "Tussenbericht of uitstelbrief over de beantwoording.";
+    badge.textContent = "Uitstelbericht";
+    return badge;
+}
+function createAttributionBadges(attr, detailed = false, documentRecord) {
+    const qaStatus = documentRecord ? getDocumentQaStatus(documentRecord) : undefined;
+    const showBesluitblad = Boolean(!attr?.outcome && documentRecord && documentHasBesluitbladWithoutTitleOutcome(documentRecord));
+    const hasOutcome = Boolean(attr?.outcome);
+    const hasGroups = (attr?.group_names.length ?? 0) > 0;
+    const hasPersons = (attr?.person_names.length ?? 0) > 0;
+    if (!hasOutcome && !showBesluitblad && !qaStatus && !hasGroups && !hasPersons)
         return null;
     const wrapper = document.createElement("div");
     wrapper.className = "attribution-badges";
-    if (attr.outcome) {
+    if (attr?.outcome) {
         const provText = provenanceBadgeText("outcome", attr.outcome_provenance);
         const badge = document.createElement("span");
         badge.className = `badge badge--outcome-${attr.outcome}`;
@@ -549,16 +585,26 @@ function createAttributionBadges(attr, detailed = false) {
             : `${outcomeLabel(attr.outcome)} · uit titel`;
         wrapper.appendChild(badge);
     }
-    for (const groupName of attr.group_names) {
-        const provText = provenanceBadgeText("party", attr.actor_provenance);
+    else if (showBesluitblad) {
+        const badge = document.createElement("span");
+        badge.className = "badge badge--besluitblad";
+        badge.title = "Er is een besluitblad gekoppeld; de stemuitslag staat in de PDF en niet in de documenttitel.";
+        badge.textContent = "Met besluitblad · uitslag in PDF";
+        wrapper.appendChild(badge);
+    }
+    const qaBadge = createQaStatusBadge(qaStatus, false);
+    if (qaBadge)
+        wrapper.appendChild(qaBadge);
+    for (const groupName of attr?.group_names ?? []) {
+        const provText = provenanceBadgeText("party", attr?.actor_provenance);
         const badge = document.createElement("span");
         badge.className = "badge badge--party";
         badge.title = `Herkomst: ${provText}`;
         badge.textContent = detailed ? `${provText}: ${groupName}` : groupName;
         wrapper.appendChild(badge);
     }
-    for (const pName of attr.person_names) {
-        const provText = provenanceBadgeText("person", attr.actor_provenance);
+    for (const pName of attr?.person_names ?? []) {
+        const provText = provenanceBadgeText("person", attr?.actor_provenance);
         const badge = document.createElement("span");
         badge.className = "badge badge--person";
         badge.title = `Herkomst: ${provText}`;
@@ -584,7 +630,7 @@ function createDocumentList(documentIdsToRender, emptyLabel) {
         meta.className = "muted";
         meta.textContent = [formatDate(getDocumentDate(documentRecord)), getCompactTypeLabel(documentRecord)].filter(Boolean).join(" · ");
         article.append(heading, meta);
-        const badges = createAttributionBadges(getDocumentAttribution(documentRecord), false);
+        const badges = createAttributionBadges(getDocumentAttribution(documentRecord), false, documentRecord);
         if (badges)
             article.appendChild(badges);
         const actions = document.createElement("div");
@@ -636,6 +682,16 @@ function createCompactStreamList(documentIdsToRender, emptyLabel) {
             outcomeBadge.textContent = outcomeLabel(attr.outcome);
             meta.appendChild(outcomeBadge);
         }
+        else if (documentHasBesluitbladWithoutTitleOutcome(documentRecord)) {
+            const besluitBadge = document.createElement("span");
+            besluitBadge.className = "badge badge--besluitblad";
+            besluitBadge.title = "Besluitblad gekoppeld; de stemuitslag staat in het PDF-bestand.";
+            besluitBadge.textContent = "Met besluitblad";
+            meta.appendChild(besluitBadge);
+        }
+        const qaBadge = createQaStatusBadge(getDocumentQaStatus(documentRecord), true);
+        if (qaBadge)
+            meta.appendChild(qaBadge);
         for (const groupName of (attr?.group_names ?? []).slice(0, 2)) {
             const partyBadge = document.createElement("span");
             partyBadge.className = "badge badge--party";
@@ -921,10 +977,15 @@ function renderActiveDocumentFilterChips() {
         }));
     }
     if (state.documentOutcomeFilter) {
-        const outLabel = state.documentOutcomeFilter === "__any__"
-            ? "Met vermelde uitkomst"
-            : outcomeLabel(state.documentOutcomeFilter);
-        chips.push(createFilterChip(`Uitkomst: ${outLabel}`, () => {
+        const outLabelMap = {
+            __any__: "Met vermelde uitkomst in titel",
+            besluitblad: "Met besluitblad (uitslag in PDF)",
+            qa_answered: "Vragen met gekoppelde beantwoording",
+            qa_unanswered: "Vragen zonder gekoppelde antwoordbrief",
+            qa_answer_doc: "Alleen antwoordbrieven college",
+        };
+        const outLabel = outLabelMap[state.documentOutcomeFilter] ?? outcomeLabel(state.documentOutcomeFilter);
+        chips.push(createFilterChip(`Status: ${outLabel}`, () => {
             state.documentOutcomeFilter = "";
             elements.outcomeFilter.value = "";
             state.currentPage = 1;
@@ -1049,17 +1110,35 @@ function documentMatchesPoliticalFilters(documentRecord) {
         return true;
     }
     const attr = getDocumentAttribution(documentRecord);
-    if (!attr)
-        return false;
-    if (state.documentPartyFilter && !attr.group_ids.includes(state.documentPartyFilter)) {
-        return false;
+    if (state.documentPartyFilter) {
+        if (!attr || !attr.group_ids.includes(state.documentPartyFilter))
+            return false;
     }
     if (state.documentOutcomeFilter) {
-        if (state.documentOutcomeFilter === "__any__") {
-            if (!attr.outcome)
+        const outFilter = state.documentOutcomeFilter;
+        if (outFilter === "besluitblad") {
+            if (!documentHasBesluitbladWithoutTitleOutcome(documentRecord))
                 return false;
         }
-        else if (attr.outcome !== state.documentOutcomeFilter) {
+        else if (outFilter === "qa_answered") {
+            if (getDocumentQaStatus(documentRecord) !== "answered")
+                return false;
+        }
+        else if (outFilter === "qa_answer_doc") {
+            if (getDocumentQaStatus(documentRecord) !== "answer_doc")
+                return false;
+        }
+        else if (outFilter === "qa_unanswered") {
+            const kind = attr?.instrument_kind ?? classifyInstrumentKind(documentRecord);
+            const qaStatus = getDocumentQaStatus(documentRecord);
+            if (kind !== "question" || qaStatus === "answered" || qaStatus === "answer_doc")
+                return false;
+        }
+        else if (outFilter === "__any__") {
+            if (!attr?.outcome)
+                return false;
+        }
+        else if (attr?.outcome !== outFilter) {
             return false;
         }
     }
@@ -1122,7 +1201,7 @@ function createDocumentTitleCell(documentRecord) {
     button.textContent = getDocumentTitle(documentRecord);
     button.addEventListener("click", () => focusDocumentFromDocumentList(documentRecord));
     cell.appendChild(button);
-    const badges = createAttributionBadges(getDocumentAttribution(documentRecord), false);
+    const badges = createAttributionBadges(getDocumentAttribution(documentRecord), false, documentRecord);
     if (badges)
         cell.appendChild(badges);
     const labels = relationLabelsForDocument(documentRecord).slice(0, 3);
@@ -1252,7 +1331,7 @@ function renderDocumentDetail(documentRecord) {
     else {
         actions.appendChild(renderEmptyRelation("Geen veilige documentlink beschikbaar in de metadata."));
     }
-    const detailBadges = createAttributionBadges(docAttribution, true);
+    const detailBadges = createAttributionBadges(docAttribution, true, documentRecord);
     if (detailBadges)
         actions.appendChild(detailBadges);
     if (docAttribution && docAttribution.group_ids.length > 0) {
@@ -1278,6 +1357,39 @@ function renderDocumentDetail(documentRecord) {
     }
     grid.appendChild(actions);
     elements.documentDetailBody.appendChild(grid);
+    const matchedAnswerId = ids
+        .map((id) => state.attributionIndex?.answeredByDocumentId.get(id) ?? "")
+        .find(Boolean);
+    const matchedAnswerDoc = matchedAnswerId ? findDocumentById(matchedAnswerId) : undefined;
+    if (matchedAnswerDoc) {
+        const qaBox = document.createElement("div");
+        qaBox.className = "qa-pair-box";
+        const info = document.createElement("span");
+        info.innerHTML = "";
+        const strong = document.createElement("strong");
+        strong.textContent = "Schriftelijke beantwoording gevonden: ";
+        const titleText = document.createElement("span");
+        titleText.textContent = `${getDocumentTitle(matchedAnswerDoc)} (${formatDate(getDocumentDate(matchedAnswerDoc))})`;
+        info.append(strong, titleText);
+        const openAnsBtn = createDocumentAction(matchedAnswerDoc, "Open beantwoording →", false);
+        qaBox.append(info, openAnsBtn);
+        elements.documentDetailBody.appendChild(qaBox);
+    }
+    const matchedQuestionIds = uniqueValues(ids.flatMap((id) => state.attributionIndex?.questionIdsByAnswerId.get(id) ?? []));
+    const matchedQuestionDocs = matchedQuestionIds
+        .map((qId) => findDocumentById(qId))
+        .filter((doc) => Boolean(doc));
+    if (matchedQuestionDocs.length > 0) {
+        const qaBox = document.createElement("div");
+        qaBox.className = "qa-pair-box";
+        const strong = document.createElement("strong");
+        strong.textContent = "Bijbehorende vragen:";
+        qaBox.appendChild(strong);
+        for (const qDoc of matchedQuestionDocs.slice(0, 3)) {
+            qaBox.appendChild(createDocumentAction(qDoc, `${getDocumentTitle(qDoc)} (${formatDate(getDocumentDate(qDoc))})`, false));
+        }
+        elements.documentDetailBody.appendChild(qaBox);
+    }
     const metadataIssues = [
         isUnknownType(pick(documentRecord.normalized_document_type, documentRecord.normalized_document_type_label, documentRecord.type)) ? "compact documenttype ontbreekt" : "",
         getDocumentFilename(documentRecord) ? "" : "bestandsnaam ontbreekt",
@@ -2094,6 +2206,7 @@ function renderBarChart(title, description, items, maxOverride) {
             meta.className = "dashboard-bar-meta";
             const label = document.createElement("span");
             label.textContent = item.label;
+            label.title = item.label;
             const value = document.createElement("strong");
             value.textContent = item.displayValue ?? formatNumber(item.value);
             meta.append(label, value);
@@ -2825,6 +2938,10 @@ function renderOverview() {
     const scopedDocs = data.documents.filter((doc) => state.overviewScope === "all" ? true : !isCollegeOnlyDocument(doc));
     const proposalIds = scopedDocs
         .filter((doc) => {
+        const kind = classifyInstrumentKind(doc);
+        if (kind === "motion" || kind === "amendment" || kind === "question" || kind === "answer") {
+            return false;
+        }
         const cType = getCompactType(doc);
         return cType === "proposal" || cType === "decision" || cType === "raadsvoorstel" || cType === "raadsbesluit";
     })
@@ -2834,6 +2951,9 @@ function renderOverview() {
     elements.overviewProposalsList.replaceChildren(createCompactStreamList(proposalIds, "Geen recente raadsvoorstellen of besluiten gevonden."));
     const motionIds = scopedDocs
         .filter((doc) => {
+        const kind = classifyInstrumentKind(doc);
+        if (kind === "motion" || kind === "amendment")
+            return true;
         const cType = getCompactType(doc);
         const sType = foldDiacritics(pick(doc.document_type));
         return cType === "motion" || cType === "amendment" || sType.includes("motie") || sType.includes("amendement");
@@ -2844,9 +2964,8 @@ function renderOverview() {
     elements.overviewMotionsList.replaceChildren(createCompactStreamList(motionIds, "Geen recente moties of amendementen gevonden."));
     const questionIds = scopedDocs
         .filter((doc) => {
-        const cType = getCompactType(doc);
-        const sType = foldDiacritics(pick(doc.document_type));
-        return cType === "question" || cType === "answer" || sType.includes("vragen") || sType.includes("beantwoording");
+        const kind = classifyInstrumentKind(doc);
+        return kind === "question" || kind === "answer";
     })
         .sort(byNewest)
         .slice(0, 6)
@@ -3226,7 +3345,7 @@ function hydrateViewerFromDataset(dataset, isInitialPaint) {
     state.data = dataset;
     state.indexes = buildRelationIndexes(dataset.documents, dataset.meetings, dataset.agendaItems, dataset.meetingDocumentRelations, dataset.meetingItemDocumentRelations);
     state.subjectIndex = buildSubjectIndex(dataset.agendaItems);
-    state.attributionIndex = buildAttributionIndex(dataset.documents, dataset.organizationGroups, dataset.organizationPersons, dataset.organizationGroupMemberships, dataset.meetings, dataset.politicalAttribution, pick(dataset.latest?.municipality) || "huizen");
+    state.attributionIndex = buildAttributionIndex(dataset.documents, dataset.organizationGroups, dataset.organizationPersons, dataset.organizationGroupMemberships, dataset.meetings, dataset.politicalAttribution, pick(dataset.latest?.municipality) || "huizen", state.indexes);
     clearDerivedCaches();
     populateTypeFilter();
     populateFilterDropdowns();

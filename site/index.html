@@ -208,14 +208,22 @@
                     <select id="party-filter"><option value="">Alle fracties</option></select>
                   </label>
                   <label class="control">
-                    <span>Uitkomst (in titel)</span>
+                    <span>Status / beantwoording</span>
                     <select id="outcome-filter">
-                      <option value="">Alle uitkomsten</option>
-                      <option value="aangenomen">Aangenomen</option>
-                      <option value="verworpen">Verworpen</option>
-                      <option value="ingetrokken">Ingetrokken</option>
-                      <option value="aangehouden">Aangehouden</option>
-                      <option value="__any__">Met vermelde uitkomst</option>
+                      <option value="">Alle statussen</option>
+                      <optgroup label="Moties &amp; amendementen">
+                        <option value="aangenomen">Aangenomen (in titel)</option>
+                        <option value="verworpen">Verworpen (in titel)</option>
+                        <option value="ingetrokken">Ingetrokken (in titel)</option>
+                        <option value="aangehouden">Aangehouden (in titel)</option>
+                        <option value="__any__">Met vermelde uitkomst in titel</option>
+                        <option value="besluitblad">Met besluitblad (uitslag in PDF)</option>
+                      </optgroup>
+                      <optgroup label="Raadsvragen &amp; antwoorden">
+                        <option value="qa_answered">Vragen met gekoppelde beantwoording</option>
+                        <option value="qa_unanswered">Vragen zonder gekoppelde antwoordbrief</option>
+                        <option value="qa_answer_doc">Alleen antwoordbrieven college</option>
+                      </optgroup>
                     </select>
                   </label>
                 </div>

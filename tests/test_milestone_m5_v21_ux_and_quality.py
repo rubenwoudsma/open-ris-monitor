@@ -103,12 +103,103 @@ def test_orm19_datakwaliteit_v21_dimensions_and_harvest_runs_table() -> None:
     assert 'id="harvest-runs-title"' in index
     assert 'id="harvest-runs-body"' in index
 
+    styles = _read("site/assets/styles.css")
+    assert "grid-template-columns: minmax(0, 1fr);" in styles
+    assert "min-width: 0;" in styles
+
     for content in (main_ts, main_js):
         assert "Koppelingsdekking per jaar (%)" in content
         assert "Metadata-volledigheid (%)" in content
         assert "Vergaderingen per bestuurslaag" in content
         assert "${DATA_BASE}/harvest_runs.jsonl" in content
         assert "Trend documenten per jaar" not in content
+
+
+def test_v211_qa_pairing_besluitblad_indicator_and_answer_classification() -> None:
+    from open_ris_monitor.analysis.political_attribution import classify_political_instrument
+
+    # Misfiled motion under 'Vragen van raadsleden' is recognized as motion
+    assert (
+        classify_political_instrument(
+            {
+                "document_type": "Vragen van raadsleden",
+                "normalized_document_type": "question",
+                "title": "Besluitblad + VERWORPEN motie M4 - Integrale verkeersveiligheid",
+            }
+        )
+        == "motion"
+    )
+    # College answer under 'Besluit' or 'Vragen van raadsleden' is recognized as answer
+    assert (
+        classify_political_instrument(
+            {
+                "document_type": "Besluit",
+                "normalized_document_type": "decision",
+                "title": "Besluitblad 5.8 Beantwoording door het college van de raadsvragen de heer Ormel (VVD) over Uitspraak AP",
+            }
+        )
+        == "answer"
+    )
+    # Citizen B-list letter is excluded from council instruments
+    assert (
+        classify_political_instrument(
+            {
+                "document_type": "Overig",
+                "normalized_document_type": "answer",
+                "title": "Beantwoordingsbrief B4 Kwetsbaarheid OV (Privé persoon) geanonimiseerd",
+            }
+        )
+        is None
+    )
+
+    node_bin = shutil.which("node")
+    if not node_bin:
+        return
+
+    script = """
+import assert from "node:assert/strict";
+import { buildAttributionIndex } from "./site/assets/build/data/attribution.js";
+
+const groups = [{ id: "g-vvd", name: "VVD", type: "Fractie" }];
+const persons = [{ id: "p-ormel", first_name: "J.", last_name: "Ormel", display_name: "J. Ormel" }];
+const memberships = [{ group_id: "g-vvd", person_id: "p-ormel" }];
+const docs = [
+  {
+    id: "m-voted",
+    document_type: "Moties",
+    normalized_document_type: "motion",
+    title: "Besluitblad en Motie M1 5-11-2026 VVD Transparante beoordeling opvanglocaties",
+  },
+  {
+    id: "q-1",
+    publication_date: "2026-02-10",
+    document_type: "Vragen van raadsleden",
+    normalized_document_type: "question",
+    title: "Raadsvragen de heer Ormel (VVD) over Uitspraak Autoriteit Persoonsgegevens",
+  },
+  {
+    id: "a-1",
+    publication_date: "2026-02-12",
+    document_type: "Vragen van raadsleden",
+    normalized_document_type: "question",
+    title: "Beantwoording raadsvragen de heer Ormel (VVD) over Uitspraak Autoriteit Persoonsgegevens",
+  },
+];
+
+const idx = buildAttributionIndex(docs, groups, persons, memberships, [], null, "huizen");
+assert.equal(idx.hasBesluitbladByDocumentId.has("m-voted"), true);
+assert.equal(idx.questionStatusByDocumentId.get("q-1"), "answered");
+assert.equal(idx.questionStatusByDocumentId.get("a-1"), "answer_doc");
+assert.equal(idx.answeredByDocumentId.get("q-1"), "a-1");
+assert.deepEqual(idx.questionIdsByAnswerId.get("a-1"), ["q-1"]);
+"""
+    completed = subprocess.run(
+        [node_bin, "--input-type=module", "-e", script],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    assert completed.returncode == 0, completed.stderr
 
 
 def test_compiled_m5_period_matching_and_overview_titles_in_node_if_available() -> None:

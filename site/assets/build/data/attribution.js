@@ -1,12 +1,48 @@
 import { getDocumentIdentifiers } from "./relations.js";
 import { pick } from "../ui/format.js";
-import { foldDiacritics } from "../ui/search.js";
+import { extractIsoDate, foldDiacritics } from "../ui/search.js";
 const OUTCOME_RULES = [
     ["aangenomen", /\baangenomen\b/i],
     ["verworpen", /\bverworpen\b/i],
     ["ingetrokken", /\bingetrokken\b/i],
     ["aangehouden", /\baangehouden\b/i],
 ];
+const MOTION_TITLE_START_RE = /^(?:[a-z]?\d+[.\s-]+)?(?:(?:\(aangepast\)\s*)?(?:getekend\s+)?besluitblad(?:\s+(?:nr\.?|en|\+|-))?(?:\s+[\d.a-z]+)?\s*(?:[-+]\s*)?)?(?:(?:aangenomen|verworpen|ingetrokken|aangehouden)\s*[-:]?\s*)?motie\b/i;
+const AMENDMENT_TITLE_START_RE = /^(?:[a-z]?\d+[.\s-]+)?(?:(?:\(aangepast\)\s*)?(?:getekend\s+)?besluitblad(?:\s+(?:nr\.?|en|\+|-))?(?:\s+[\d.a-z]+)?\s*(?:[-+]\s*)?)?(?:(?:aangenomen|verworpen|ingetrokken|aangehouden)\s*[-:]?\s*)?amendement(?:svoorstel)?\b/i;
+const ANSWER_TITLE_START_RE = /^(?:[a-z]?\d+[.\s-]+)?(?:(?:getekend\s+)?besluitblad(?:\s+nr\.?)?(?:\s+[\d.a-z]+)?\s*(?:[-+]\s*)?)?(?:brief\s+|collegebrief\s+|memo\s+|raadsinformatiebrief\s+)?(?:beantwoording|beantwoordingsbrief|antwoord(?:en|brief|nota)?|memorie van antwoord|nadere beantwoording)\b/i;
+const UITSTEL_TITLE_RE = /\b(?:tussenbericht|uitstelbrief|uitstel\s+beantwoording)\b/i;
+const QA_TOPIC_STOPWORDS = new Set([
+    "de",
+    "het",
+    "een",
+    "van",
+    "en",
+    "in",
+    "op",
+    "voor",
+    "bij",
+    "tot",
+    "met",
+    "naar",
+    "aan",
+    "over",
+    "huizen",
+    "gemeente",
+    "college",
+    "raad",
+    "vragen",
+    "raadsvragen",
+    "commissievragen",
+    "schriftelijke",
+    "aanvullende",
+    "beantwoording",
+    "mededeling",
+    "wethouder",
+    "wethouders",
+    "agendapunt",
+    "inzake",
+    "betreffende",
+]);
 export function outcomeLabel(outcome) {
     switch (outcome) {
         case "aangenomen":
@@ -39,13 +75,35 @@ function normalizeHyphensAndFold(value) {
 export function classifyInstrumentKind(documentRecord) {
     const normType = pick(documentRecord.normalized_document_type, documentRecord.type).toLowerCase();
     const sourceType = pick(documentRecord.document_type).toLowerCase();
-    if (normType === "motion" || sourceType.includes("motie"))
+    const title = pick(documentRecord.title, documentRecord.description).replace(/\u00a0/g, " ").trim();
+    const filename = pick(documentRecord.filename).replace(/\u00a0/g, " ").trim();
+    const foldedTitle = normalizeHyphensAndFold(title);
+    if (normType === "incoming_document" || sourceType === "ingekomen stuk")
+        return null;
+    if (foldedTitle.includes("prive persoon") || foldedTitle.includes("privepersoon"))
+        return null;
+    if (normType === "motion" || sourceType.includes("motie") || MOTION_TITLE_START_RE.test(title)) {
         return "motion";
-    if (normType === "amendment" || sourceType.includes("amendement"))
+    }
+    if (normType === "amendment" ||
+        sourceType.includes("amendement") ||
+        AMENDMENT_TITLE_START_RE.test(title)) {
         return "amendment";
-    if (normType === "answer" || sourceType.includes("beantwoording"))
+    }
+    if (normType === "answer" ||
+        sourceType.includes("beantwoording") ||
+        ((ANSWER_TITLE_START_RE.test(title) || ANSWER_TITLE_START_RE.test(filename)) &&
+            (foldedTitle.includes("vragen") ||
+                normType === "question" ||
+                normType === "answer" ||
+                normType === "decision" ||
+                normType === "other" ||
+                normType === ""))) {
         return "answer";
+    }
     if (normType === "question" || sourceType.includes("vragen"))
+        return "question";
+    if (/\b(?:raads|commissie)vragen\b/i.test(foldedTitle))
         return "question";
     return null;
 }
@@ -86,7 +144,11 @@ export function buildFractieRegexes(group, municipalitySlug = "huizen") {
     if (words.length >= 2) {
         const firstWord = words[0] ?? "";
         const lastWord = words[words.length - 1] ?? "";
-        if (muni && lastWord.toLowerCase() === muni && words.length === 2 && firstWord.toUpperCase() === firstWord && firstWord.length >= 2) {
+        if (muni &&
+            lastWord.toLowerCase() === muni &&
+            words.length === 2 &&
+            firstWord.toUpperCase() === firstWord &&
+            firstWord.length >= 2) {
             if (firstWord === "PRO" || firstWord.length <= 2)
                 acronymsCs.add(firstWord);
             else
@@ -94,7 +156,9 @@ export function buildFractieRegexes(group, municipalitySlug = "huizen") {
         }
         else {
             const acroMixed = words
-                .map((w) => (w.toLowerCase() === "voor" || w.toLowerCase() === "van" ? w.charAt(0).toLowerCase() : w.charAt(0).toUpperCase()))
+                .map((w) => w.toLowerCase() === "voor" || w.toLowerCase() === "van"
+                ? w.charAt(0).toLowerCase()
+                : w.charAt(0).toUpperCase())
                 .join("");
             const acroUpper = acroMixed.toUpperCase();
             if (acroUpper.length === 2 && !["TH", "DH", "PH"].includes(acroUpper)) {
@@ -153,13 +217,42 @@ function pushUnique(map, key, value) {
         map.set(key, list);
     }
 }
-export function buildAttributionIndex(documents, groups, persons, memberships, meetings, precomputedReport, municipalitySlug = "huizen") {
+function extractDocumentIsoDate(doc) {
+    return extractIsoDate(pick(doc.publication_datetime, doc.date_published, doc.publication_date, doc.document_date, doc.date, doc.retrieved_at));
+}
+function extractQaTopicTokens(rawTitle) {
+    let cleaned = foldDiacritics(rawTitle.replace(/\u00a0/g, " "));
+    cleaned = cleaned.replace(/\((?:geanonimiseerd|versie[^)]*|kopie|copy)\)/g, " ");
+    cleaned = cleaned.replace(/\b(?:geanonimiseerd|copy)\b/g, " ");
+    const topicMatch = cleaned.match(/\b(?:over|inzake|m\.?b\.?t\.?|betreffende|naar aanleiding van|n\.?a\.?v\.?)\s+(.+)$/);
+    const rawTopic = (topicMatch?.[1] ?? cleaned).replace(/[^a-z0-9\s]/g, " ");
+    const words = rawTopic
+        .split(/\s+/)
+        .filter((w) => (w.length >= 3 || /\d/.test(w)) && !QA_TOPIC_STOPWORDS.has(w));
+    return {
+        phrase: words.join(" "),
+        tokens: new Set(words),
+    };
+}
+function daysBetweenIsoDates(startIso, endIso) {
+    if (!startIso || !endIso)
+        return null;
+    const startMs = Date.parse(`${startIso}T00:00:00Z`);
+    const endMs = Date.parse(`${endIso}T00:00:00Z`);
+    if (Number.isNaN(startMs) || Number.isNaN(endMs))
+        return null;
+    return Math.round((endMs - startMs) / 86400000);
+}
+export function buildAttributionIndex(documents, groups, persons, memberships, meetings, precomputedReport, municipalitySlug = "huizen", relationIndexes) {
     const byDocumentId = new Map();
     const documentIdsByGroupId = new Map();
     const documentIdsByPersonKey = new Map();
     const dmuNameByGroupId = new Map();
     const meetingCountByGroupId = new Map();
-    // Map Organisatie groups (Commissie / Gemeenteraad) to meeting dmu_name safely by name
+    const hasBesluitbladByDocumentId = new Set();
+    const questionStatusByDocumentId = new Map();
+    const answeredByDocumentId = new Map();
+    const questionIdsByAnswerId = new Map();
     const dmuCounts = new Map();
     for (const meeting of meetings) {
         const dmu = pick(meeting.dmu_name);
@@ -183,7 +276,8 @@ export function buildAttributionIndex(documents, groups, persons, memberships, m
         else {
             const partial = dmuEntries.find(([dmu]) => {
                 const dFolded = foldDiacritics(dmu);
-                return dFolded === gFolded || (gFolded.length >= 12 && (dFolded.includes(gFolded) || gFolded.includes(dFolded)));
+                return (dFolded === gFolded ||
+                    (gFolded.length >= 12 && (dFolded.includes(gFolded) || gFolded.includes(dFolded))));
             });
             if (partial)
                 matchedDmu = partial[0];
@@ -211,7 +305,6 @@ export function buildAttributionIndex(documents, groups, persons, memberships, m
             registerItem(pre);
         }
     }
-    // Client-side fallback attribution for any political documents not yet in precomputedReport
     const fracties = groups.filter((g) => pick(g.type).toLowerCase() === "fractie");
     const fractieIds = new Set(fracties.map((g) => pick(g.id)).filter(Boolean));
     const compiledFracties = fracties.map((g) => ({
@@ -244,7 +337,10 @@ export function buildAttributionIndex(documents, groups, persons, memberships, m
         else {
             const prevId = pick(existing.id);
             const curId = pick(person.id);
-            const merged = new Set([...(personFractieIds.get(prevId) ?? []), ...(personFractieIds.get(curId) ?? [])]);
+            const merged = new Set([
+                ...(personFractieIds.get(prevId) ?? []),
+                ...(personFractieIds.get(curId) ?? []),
+            ]);
             if (prevId)
                 personFractieIds.set(prevId, merged);
         }
@@ -256,104 +352,224 @@ export function buildAttributionIndex(documents, groups, persons, memberships, m
         list.push(person);
         personsBySurname.set(sur, list);
     }
+    const questionCandidates = [];
+    const answerCandidates = [];
     for (const doc of documents) {
         const docId = getDocumentIdentifiers(doc)[0] ?? "";
-        if (!docId || byDocumentId.has(docId))
+        if (!docId)
             continue;
         const kind = classifyInstrumentKind(doc);
         if (!kind)
             continue;
-        const combined = `${pick(doc.title, doc.description)} ${pick(doc.filename)}`.trim();
+        const rawTitle = pick(doc.title, doc.description);
+        const combined = `${rawTitle} ${pick(doc.filename)}`.trim();
         const folded = normalizeHyphensAndFold(combined);
-        let outcome = null;
-        if (kind === "motion" || kind === "amendment") {
-            for (const [code, re] of OUTCOME_RULES) {
-                if (re.test(combined)) {
-                    outcome = code;
-                    break;
+        let item = byDocumentId.get(docId);
+        if (!item) {
+            let outcome = null;
+            if (kind === "motion" || kind === "amendment") {
+                for (const [code, re] of OUTCOME_RULES) {
+                    if (re.test(combined)) {
+                        outcome = code;
+                        break;
+                    }
                 }
             }
-        }
-        const matchedGroupIds = [];
-        const matchedGroupNames = [];
-        const matchedGroupIdSet = new Set();
-        for (const entry of compiledFracties) {
-            if (entry.id && entry.regexes.some((re) => re.test(combined))) {
-                matchedGroupIds.push(entry.id);
-                matchedGroupNames.push(entry.name);
-                matchedGroupIdSet.add(entry.id);
+            const matchedGroupIds = [];
+            const matchedGroupNames = [];
+            const matchedGroupIdSet = new Set();
+            for (const entry of compiledFracties) {
+                if (entry.id && entry.regexes.some((re) => re.test(combined))) {
+                    matchedGroupIds.push(entry.id);
+                    matchedGroupNames.push(entry.name);
+                    matchedGroupIdSet.add(entry.id);
+                }
             }
-        }
-        const matchedPersonIds = [];
-        const matchedPersonNames = [];
-        const matchedPersonIdSet = new Set();
-        for (const person of uniquePersons.values()) {
-            const pId = pick(person.id);
-            const disp = personDisplayName(person);
-            const dispFolded = normalizeHyphensAndFold(disp);
-            if (pId &&
-                dispFolded.length >= 6 &&
-                new RegExp(`(?<![a-z0-9\\-])${escapeRegExp(dispFolded)}(?![a-z0-9\\-])`).test(folded)) {
-                matchedPersonIdSet.add(pId);
-                matchedPersonIds.push(pId);
-                matchedPersonNames.push(disp);
+            const matchedPersonIds = [];
+            const matchedPersonNames = [];
+            const matchedPersonIdSet = new Set();
+            for (const person of uniquePersons.values()) {
+                const pId = pick(person.id);
+                const disp = personDisplayName(person);
+                const dispFolded = normalizeHyphensAndFold(disp);
+                if (pId &&
+                    dispFolded.length >= 6 &&
+                    new RegExp(`(?<![a-z0-9\\-])${escapeRegExp(dispFolded)}(?![a-z0-9\\-])`).test(folded)) {
+                    matchedPersonIdSet.add(pId);
+                    matchedPersonIds.push(pId);
+                    matchedPersonNames.push(disp);
+                }
             }
-        }
-        for (const [surname, candidates] of personsBySurname.entries()) {
-            const escSur = escapeRegExp(surname);
-            if (new RegExp(`\\bwethouders?\\s+[^,;()]*?(?<![a-z0-9\\-])${escSur}(?![a-z0-9\\-])`).test(folded)) {
-                if (!new RegExp(`\\b(?:vragen|motie|amendement)\\s+(?:van\\s+)?(?:de\\s+heer|mevrouw|raadslid)\\s+(?:[a-z]\\.\\s*)*${escSur}(?![a-z0-9\\-])`).test(folded)) {
+            for (const [surname, candidates] of personsBySurname.entries()) {
+                const escSur = escapeRegExp(surname);
+                if (new RegExp(`\\bwethouders?\\s+[^,;()]*?(?<![a-z0-9\\-])${escSur}(?![a-z0-9\\-])`).test(folded)) {
+                    if (!new RegExp(`\\b(?:vragen|motie|amendement)\\s+(?:van\\s+)?(?:de\\s+heer|mevrouw|raadslid)\\s+(?:[a-z]\\.\\s*)*${escSur}(?![a-z0-9\\-])`).test(folded)) {
+                        continue;
+                    }
+                }
+                const initRe = new RegExp(`(?<![a-z0-9])([a-z])\\.(?:[a-z]\\.)*\\s*${escSur}(?![a-z0-9\\-])`);
+                const initMatch = folded.match(initRe);
+                if (initMatch) {
+                    const initial = initMatch[1] ?? "";
+                    let narrowed = candidates.filter((p) => personFirstInitial(p) === initial);
+                    if (narrowed.length > 1 && matchedGroupIdSet.size > 0) {
+                        narrowed = narrowed.filter((p) => [...(personFractieIds.get(pick(p.id)) ?? [])].some((gId) => matchedGroupIdSet.has(gId)));
+                    }
+                    if (narrowed.length === 1) {
+                        const chosen = narrowed[0];
+                        const pId = pick(chosen.id);
+                        if (pId && !matchedPersonIdSet.has(pId)) {
+                            matchedPersonIdSet.add(pId);
+                            matchedPersonIds.push(pId);
+                            matchedPersonNames.push(personDisplayName(chosen));
+                        }
+                    }
                     continue;
                 }
-            }
-            const initRe = new RegExp(`(?<![a-z0-9])([a-z])\\.(?:[a-z]\\.)*\\s*${escSur}(?![a-z0-9\\-])`);
-            const initMatch = folded.match(initRe);
-            if (initMatch) {
-                const initial = initMatch[1] ?? "";
-                let narrowed = candidates.filter((p) => personFirstInitial(p) === initial);
-                if (narrowed.length > 1 && matchedGroupIdSet.size > 0) {
-                    narrowed = narrowed.filter((p) => [...(personFractieIds.get(pick(p.id)) ?? [])].some((gId) => matchedGroupIdSet.has(gId)));
-                }
-                if (narrowed.length === 1) {
-                    const chosen = narrowed[0];
-                    const pId = pick(chosen.id);
-                    if (pId && !matchedPersonIdSet.has(pId)) {
-                        matchedPersonIdSet.add(pId);
-                        matchedPersonIds.push(pId);
-                        matchedPersonNames.push(personDisplayName(chosen));
+                const bareRe = new RegExp(`\\b(?:heer|mevrouw|mw\\.?|dhr\\.?|raadslid|fractievoorzitter)\\s+${escSur}(?![a-z0-9\\-])`);
+                if (bareRe.test(folded)) {
+                    let narrowed = candidates;
+                    if (narrowed.length > 1 && matchedGroupIdSet.size > 0) {
+                        narrowed = narrowed.filter((p) => [...(personFractieIds.get(pick(p.id)) ?? [])].some((gId) => matchedGroupIdSet.has(gId)));
+                    }
+                    if (narrowed.length === 1) {
+                        const chosen = narrowed[0];
+                        const pId = pick(chosen.id);
+                        if (pId && !matchedPersonIdSet.has(pId)) {
+                            matchedPersonIdSet.add(pId);
+                            matchedPersonIds.push(pId);
+                            matchedPersonNames.push(personDisplayName(chosen));
+                        }
                     }
                 }
-                continue;
             }
-            const bareRe = new RegExp(`\\b(?:heer|mevrouw|mw\\.?|dhr\\.?|raadslid|fractievoorzitter)\\s+${escSur}(?![a-z0-9\\-])`);
-            if (bareRe.test(folded)) {
-                let narrowed = candidates;
-                if (narrowed.length > 1 && matchedGroupIdSet.size > 0) {
-                    narrowed = narrowed.filter((p) => [...(personFractieIds.get(pick(p.id)) ?? [])].some((gId) => matchedGroupIdSet.has(gId)));
-                }
-                if (narrowed.length === 1) {
-                    const chosen = narrowed[0];
-                    const pId = pick(chosen.id);
-                    if (pId && !matchedPersonIdSet.has(pId)) {
-                        matchedPersonIdSet.add(pId);
-                        matchedPersonIds.push(pId);
-                        matchedPersonNames.push(personDisplayName(chosen));
+            if (outcome || matchedGroupIds.length > 0 || matchedPersonIds.length > 0) {
+                item = {
+                    document_id: docId,
+                    instrument_kind: kind,
+                    outcome,
+                    outcome_provenance: outcome ? "title_match" : null,
+                    group_ids: matchedGroupIds,
+                    group_names: matchedGroupNames,
+                    person_ids: matchedPersonIds,
+                    person_names: matchedPersonNames,
+                    actor_provenance: matchedGroupIds.length > 0 || matchedPersonIds.length > 0 ? "title_match" : null,
+                };
+                registerItem(item);
+            }
+        }
+        else if (item.instrument_kind !== kind) {
+            item = { ...item, instrument_kind: kind };
+            byDocumentId.set(docId, item);
+        }
+        const effectiveKind = item?.instrument_kind ?? kind;
+        if (effectiveKind === "motion" || effectiveKind === "amendment") {
+            if (!item?.outcome) {
+                let hasBesluitblad = /\bbesluitblad\b/i.test(combined);
+                if (!hasBesluitblad && relationIndexes) {
+                    const itemIds = relationIndexes.agendaItemIdsByDocumentId.get(docId) ?? [];
+                    for (const iId of itemIds) {
+                        const sibIds = relationIndexes.documentIdsByAgendaItemId.get(iId) ?? [];
+                        if (sibIds.some((sId) => {
+                            if (sId === docId)
+                                return false;
+                            const sib = relationIndexes.documentsById.get(sId);
+                            return Boolean(sib &&
+                                /\bbesluitblad\b/i.test(`${pick(sib.title, sib.description)} ${pick(sib.filename)}`));
+                        })) {
+                            hasBesluitblad = true;
+                            break;
+                        }
                     }
+                }
+                if (hasBesluitblad) {
+                    hasBesluitbladByDocumentId.add(docId);
                 }
             }
         }
-        if (outcome || matchedGroupIds.length > 0 || matchedPersonIds.length > 0) {
-            registerItem({
-                document_id: docId,
-                instrument_kind: kind,
-                outcome,
-                outcome_provenance: outcome ? "title_match" : null,
-                group_ids: matchedGroupIds,
-                group_names: matchedGroupNames,
-                person_ids: matchedPersonIds,
-                person_names: matchedPersonNames,
-                actor_provenance: matchedGroupIds.length > 0 || matchedPersonIds.length > 0 ? "title_match" : null,
+        else if (effectiveKind === "answer") {
+            questionStatusByDocumentId.set(docId, "answer_doc");
+            const { phrase, tokens } = extractQaTopicTokens(rawTitle);
+            answerCandidates.push({
+                docId,
+                title: rawTitle,
+                isoDate: extractDocumentIsoDate(doc),
+                groupIds: new Set(item?.group_ids ?? []),
+                personIds: new Set(item?.person_ids ?? []),
+                phrase,
+                tokens,
+                isPostponed: false,
             });
+        }
+        else if (effectiveKind === "question") {
+            const isPostponed = UITSTEL_TITLE_RE.test(rawTitle);
+            if (isPostponed) {
+                questionStatusByDocumentId.set(docId, "postponed");
+            }
+            const { phrase, tokens } = extractQaTopicTokens(rawTitle);
+            questionCandidates.push({
+                docId,
+                title: rawTitle,
+                isoDate: extractDocumentIsoDate(doc),
+                groupIds: new Set(item?.group_ids ?? []),
+                personIds: new Set(item?.person_ids ?? []),
+                phrase,
+                tokens,
+                isPostponed,
+            });
+        }
+    }
+    for (const q of questionCandidates) {
+        if (q.tokens.size === 0)
+            continue;
+        let bestAnswerId = "";
+        let bestScore = 0;
+        for (const a of answerCandidates) {
+            if (a.tokens.size === 0)
+                continue;
+            const deltaDays = daysBetweenIsoDates(q.isoDate, a.isoDate);
+            if (deltaDays !== null && (deltaDays < -14 || deltaDays > 240))
+                continue;
+            if (q.personIds.size > 0 && a.personIds.size > 0) {
+                const sharesPerson = [...q.personIds].some((pId) => a.personIds.has(pId));
+                if (!sharesPerson)
+                    continue;
+            }
+            if (q.groupIds.size > 0 && a.groupIds.size > 0) {
+                const sharesGroup = [...q.groupIds].some((gId) => a.groupIds.has(gId));
+                if (!sharesGroup)
+                    continue;
+            }
+            const overlap = [];
+            for (const tok of q.tokens) {
+                if (a.tokens.has(tok))
+                    overlap.push(tok);
+            }
+            if (overlap.length === 0)
+                continue;
+            const sharedActor = [...q.personIds].some((pId) => a.personIds.has(pId)) ||
+                [...q.groupIds].some((gId) => a.groupIds.has(gId));
+            if (overlap.length < 2) {
+                const onlyWord = overlap[0] ?? "";
+                if (!(sharedActor && onlyWord.length >= 6))
+                    continue;
+            }
+            const unionSize = new Set([...q.tokens, ...a.tokens]).size;
+            const containment = overlap.length / Math.min(q.tokens.size, a.tokens.size);
+            const jaccard = unionSize > 0 ? overlap.length / unionSize : 0;
+            let score = 0.6 * containment + 0.4 * jaccard + (sharedActor ? 0.15 : 0);
+            if (q.phrase && q.phrase === a.phrase)
+                score += 0.25;
+            const minThreshold = sharedActor ? 0.65 : 0.85;
+            if (score >= minThreshold && score > bestScore) {
+                bestScore = score;
+                bestAnswerId = a.docId;
+            }
+        }
+        if (bestAnswerId) {
+            answeredByDocumentId.set(q.docId, bestAnswerId);
+            questionStatusByDocumentId.set(q.docId, "answered");
+            pushUnique(questionIdsByAnswerId, bestAnswerId, q.docId);
         }
     }
     return {
@@ -362,6 +578,10 @@ export function buildAttributionIndex(documents, groups, persons, memberships, m
         documentIdsByPersonKey,
         dmuNameByGroupId,
         meetingCountByGroupId,
+        hasBesluitbladByDocumentId,
+        questionStatusByDocumentId,
+        answeredByDocumentId,
+        questionIdsByAnswerId,
     };
 }
 //# sourceMappingURL=attribution.js.map

@@ -25,6 +25,23 @@ OUTCOME_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("aangehouden", re.compile(r"\baangehouden\b", re.IGNORECASE)),
 )
 
+MOTION_TITLE_START_RE = re.compile(
+    r"^(?:[a-z]?\d+[\.\s-]+)?(?:(?:\(aangepast\)\s*)?(?:getekend\s+)?besluitblad(?:\s+(?:nr\.?|en|\+|-))?(?:\s+[\d\.a-z]+)?\s*(?:[-+]\s*)?)?"
+    r"(?:(?:aangenomen|verworpen|ingetrokken|aangehouden)\s*[-:]?\s*)?motie\b",
+    re.IGNORECASE,
+)
+AMENDMENT_TITLE_START_RE = re.compile(
+    r"^(?:[a-z]?\d+[\.\s-]+)?(?:(?:\(aangepast\)\s*)?(?:getekend\s+)?besluitblad(?:\s+(?:nr\.?|en|\+|-))?(?:\s+[\d\.a-z]+)?\s*(?:[-+]\s*)?)?"
+    r"(?:(?:aangenomen|verworpen|ingetrokken|aangehouden)\s*[-:]?\s*)?amendement(?:svoorstel)?\b",
+    re.IGNORECASE,
+)
+ANSWER_TITLE_START_RE = re.compile(
+    r"^(?:[a-z]?\d+[\.\s-]+)?(?:(?:getekend\s+)?besluitblad(?:\s+nr\.?)?(?:\s+[\d\.a-z]+)?\s*(?:[-+]\s*)?)?"
+    r"(?:brief\s+|collegebrief\s+|memo\s+|raadsinformatiebrief\s+)?"
+    r"(?:beantwoording|beantwoordingsbrief|antwoord(?:en|brief|nota)?|memorie van antwoord|nadere beantwoording)\b",
+    re.IGNORECASE,
+)
+
 
 def _fold_text(value: str) -> str:
     nfd = unicodedata.normalize("NFD", value)
@@ -40,13 +57,39 @@ def classify_political_instrument(record: dict[str, Any]) -> str | None:
         str(record.get("normalized_document_type") or record.get("type") or "").strip().lower()
     )
     source_type = str(record.get("document_type") or "").strip().lower()
-    if norm_type == "motion" or "motie" in source_type:
+    title = str(record.get("title") or "").replace("\xa0", " ").strip()
+    filename = str(record.get("filename") or "").replace("\xa0", " ").strip()
+    folded_title = _fold_text(title)
+
+    # Incoming letters from external municipalities/citizens are not local council instruments
+    if norm_type == "incoming_document" or source_type == "ingekomen stuk":
+        return None
+    if "prive persoon" in folded_title or "privepersoon" in folded_title:
+        return None
+
+    if norm_type == "motion" or "motie" in source_type or MOTION_TITLE_START_RE.search(title):
         return "motion"
-    if norm_type == "amendment" or "amendement" in source_type:
+    if (
+        norm_type == "amendment"
+        or "amendement" in source_type
+        or AMENDMENT_TITLE_START_RE.search(title)
+    ):
         return "amendment"
-    if norm_type == "answer" or "beantwoording" in source_type:
+    if (
+        norm_type == "answer"
+        or "beantwoording" in source_type
+        or (
+            (ANSWER_TITLE_START_RE.search(title) or ANSWER_TITLE_START_RE.search(filename))
+            and (
+                "vragen" in folded_title
+                or norm_type in {"question", "answer", "decision", "other", ""}
+            )
+        )
+    ):
         return "answer"
     if norm_type == "question" or "vragen" in source_type:
+        return "question"
+    if re.search(r"\b(?:raads|commissie)vragen\b", folded_title):
         return "question"
     return None
 

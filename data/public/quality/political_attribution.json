@@ -1,6 +1,21 @@
 {
-  "attributed_instruments_count": 650,
+  "attributed_instruments_count": 960,
   "attributions": [
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-10064",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
     {
       "actor_provenance": "title_match",
       "document_id": "huizen-document-10087",
@@ -19,6 +34,21 @@
       "person_names": [
         "Margot Leeuwin"
       ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-10445",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
     },
     {
       "actor_provenance": "title_match",
@@ -118,6 +148,51 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-10599",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-10600",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-10601",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-1065",
       "group_ids": [
         "huizen-group-17"
@@ -134,6 +209,36 @@
       "person_names": [
         "Edwin Koning"
       ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-10703",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-10704",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
     },
     {
       "actor_provenance": "title_match",
@@ -190,6 +295,55 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-10838",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-10863",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-44"
+      ],
+      "person_names": [
+        "Margot Leeuwin"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-11009",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-1101",
       "group_ids": [
         "huizen-group-3"
@@ -206,6 +360,96 @@
       "person_names": [
         "Kerem Gencer"
       ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-11012",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-11016",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-11017",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-11035",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-11106",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-11129",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
     },
     {
       "actor_provenance": "title_match",
@@ -292,6 +536,25 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-11299",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-66"
+      ],
+      "person_names": [
+        "Marcel Vreedeveld"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-11364",
       "group_ids": [
         "huizen-group-6"
@@ -304,6 +567,25 @@
       "outcome_provenance": null,
       "person_ids": [],
       "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-11370",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-53"
+      ],
+      "person_names": [
+        "Marijke Terlouw"
+      ]
     },
     {
       "actor_provenance": "title_match",
@@ -367,6 +649,40 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-11579",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-44"
+      ],
+      "person_names": [
+        "Margot Leeuwin"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-1162",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-11621",
       "group_ids": [
         "huizen-group-16"
@@ -382,7 +698,60 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-11640",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-1165",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-45"
+      ],
+      "person_names": [
+        "Kerem Gencer"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-11690",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-39"
+      ],
+      "person_names": [
+        "Rutger Rebel"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-11702",
       "group_ids": [
         "huizen-group-2"
       ],
@@ -392,12 +761,8 @@
       "instrument_kind": "question",
       "outcome": null,
       "outcome_provenance": null,
-      "person_ids": [
-        "huizen-person-39"
-      ],
-      "person_names": [
-        "Rutger Rebel"
-      ]
+      "person_ids": [],
+      "person_names": []
     },
     {
       "actor_provenance": "title_match",
@@ -423,7 +788,7 @@
       "group_names": [
         "Leefbaar Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -442,7 +807,7 @@
       "group_names": [
         "ChristenUnie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -476,7 +841,7 @@
       "group_names": [
         "PvdA"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -489,6 +854,36 @@
     {
       "actor_provenance": "title_match",
       "document_id": "huizen-document-11914",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-12017",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-12026",
       "group_ids": [
         "huizen-group-3"
       ],
@@ -533,7 +928,26 @@
     },
     {
       "actor_provenance": "title_match",
-      "document_id": "huizen-document-1218",
+      "document_id": "huizen-document-12157",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-44"
+      ],
+      "person_names": [
+        "Margot Leeuwin"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-12177",
       "group_ids": [
         "huizen-group-4"
       ],
@@ -541,6 +955,21 @@
         "GroenLinks"
       ],
       "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-1218",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -552,6 +981,21 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-12185",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-1219",
       "group_ids": [
         "huizen-group-2"
@@ -559,11 +1003,30 @@
       "group_names": [
         "CDA"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
       "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-1220",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-49"
+      ],
+      "person_names": [
+        "Rik de Bruijn"
+      ]
     },
     {
       "actor_provenance": "title_match",
@@ -574,7 +1037,7 @@
       "group_names": [
         "Leefbaar Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -583,6 +1046,66 @@
       "person_names": [
         "Edwin Koning"
       ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-12216",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-12217",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-12249",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-1231",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
     },
     {
       "actor_provenance": "title_match",
@@ -620,6 +1143,66 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-12323",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-12374",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-12570",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-1260",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-12715",
       "group_ids": [
         "huizen-group-6"
@@ -636,6 +1219,104 @@
     {
       "actor_provenance": "title_match",
       "document_id": "huizen-document-12811",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-47"
+      ],
+      "person_names": [
+        "Marian van den Berge"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-1291",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-13002",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-44"
+      ],
+      "person_names": [
+        "Margot Leeuwin"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-13005",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-13036",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-13050",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-13081",
       "group_ids": [
         "huizen-group-4"
       ],
@@ -726,6 +1407,66 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-13195",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-13196",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-13267",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-13358",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-13370",
       "group_ids": [
         "huizen-group-18"
@@ -748,7 +1489,7 @@
       "group_names": [
         "ChristenUnie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -767,7 +1508,79 @@
       "group_names": [
         "Leefbaar Huizen"
       ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-50"
+      ],
+      "person_names": [
+        "Edwin Koning"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-13426",
+      "group_ids": [],
+      "group_names": [],
       "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-93"
+      ],
+      "person_names": [
+        "Paul Lekkerkerker"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-13448",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-54"
+      ],
+      "person_names": [
+        "Rob Bource"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-13459",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-53"
+      ],
+      "person_names": [
+        "Marijke Terlouw"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-13460",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -869,7 +1682,7 @@
       "group_names": [
         "CDA"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -878,6 +1691,40 @@
       "person_names": [
         "Daniëlle van Deutekom"
       ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-13557",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-52"
+      ],
+      "person_names": [
+        "Wessel Doorn"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-13559",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
     },
     {
       "actor_provenance": "title_match",
@@ -900,7 +1747,143 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-13641",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-44"
+      ],
+      "person_names": [
+        "Margot Leeuwin"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-13642",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-13643",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-13644",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-52"
+      ],
+      "person_names": [
+        "Wessel Doorn"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-13645",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-13646",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-40"
+      ],
+      "person_names": [
+        "Daniëlle van Deutekom"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-13795",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-13797",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-50"
+      ],
+      "person_names": [
+        "Edwin Koning"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-13899",
       "group_ids": [
         "huizen-group-17"
       ],
@@ -961,6 +1944,116 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-13935",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-92"
+      ],
+      "person_names": [
+        "Corinne Loenen"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-13939",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-53"
+      ],
+      "person_names": [
+        "Marijke Terlouw"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-13940",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-54"
+      ],
+      "person_names": [
+        "Rob Bource"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-13941",
+      "group_ids": [
+        "huizen-group-5"
+      ],
+      "group_names": [
+        "D66"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-104"
+      ],
+      "person_names": [
+        "Sawan Bruins"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-13942",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-52"
+      ],
+      "person_names": [
+        "Wessel Doorn"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-14118",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-14120",
       "group_ids": [
         "huizen-group-18"
@@ -991,6 +2084,42 @@
       ],
       "person_names": [
         "Rob Bource"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-14192",
+      "group_ids": [],
+      "group_names": [],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-52",
+        "huizen-person-44"
+      ],
+      "person_names": [
+        "Wessel Doorn",
+        "Margot Leeuwin"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-14193",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-53"
+      ],
+      "person_names": [
+        "Marijke Terlouw"
       ]
     },
     {
@@ -1108,7 +2237,7 @@
       "group_names": [
         "VVD"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -1117,6 +2246,74 @@
       "person_names": [
         "Sjoerd van Klink"
       ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-14478",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-36"
+      ],
+      "person_names": [
+        "Sjoerd van Klink"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-14479",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-50"
+      ],
+      "person_names": [
+        "Edwin Koning"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-14481",
+      "group_ids": [
+        "huizen-group-5"
+      ],
+      "group_names": [
+        "D66"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-14602",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
     },
     {
       "actor_provenance": "title_match",
@@ -1180,7 +2377,7 @@
       "group_names": [
         "VVD"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -1199,11 +2396,30 @@
       "group_names": [
         "D66"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
       "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-14686",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-50"
+      ],
+      "person_names": [
+        "Edwin Koning"
+      ]
     },
     {
       "actor_provenance": "title_match",
@@ -1245,6 +2461,36 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-14761",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-14788",
+      "group_ids": [
+        "huizen-group-5"
+      ],
+      "group_names": [
+        "D66"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-14830",
       "group_ids": [
         "huizen-group-7"
@@ -1260,6 +2506,74 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-14853",
+      "group_ids": [
+        "huizen-group-5"
+      ],
+      "group_names": [
+        "D66"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-14897",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-54"
+      ],
+      "person_names": [
+        "Rob Bource"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-14898",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-54"
+      ],
+      "person_names": [
+        "Rob Bource"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-14940",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-15009",
       "group_ids": [
         "huizen-group-7"
@@ -1267,7 +2581,7 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -1297,8 +2611,38 @@
       ]
     },
     {
+      "actor_provenance": null,
+      "document_id": "huizen-document-15039",
+      "group_ids": [],
+      "group_names": [],
+      "instrument_kind": "motion",
+      "outcome": "aangenomen",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
       "actor_provenance": "title_match",
       "document_id": "huizen-document-15068",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-44"
+      ],
+      "person_names": [
+        "Margot Leeuwin"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-15146",
       "group_ids": [
         "huizen-group-3"
       ],
@@ -1308,12 +2652,8 @@
       "instrument_kind": "question",
       "outcome": null,
       "outcome_provenance": null,
-      "person_ids": [
-        "huizen-person-44"
-      ],
-      "person_names": [
-        "Margot Leeuwin"
-      ]
+      "person_ids": [],
+      "person_names": []
     },
     {
       "actor_provenance": "title_match",
@@ -1326,7 +2666,7 @@
         "PvdA",
         "GroenLinks"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -1345,7 +2685,7 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -1353,6 +2693,137 @@
       ],
       "person_names": [
         "Gerard Horst"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-15219",
+      "group_ids": [
+        "huizen-group-5"
+      ],
+      "group_names": [
+        "D66"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-15220",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-91"
+      ],
+      "person_names": [
+        "Erwin Ormel"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-15221",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-44"
+      ],
+      "person_names": [
+        "Margot Leeuwin"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-15222",
+      "group_ids": [
+        "huizen-group-7"
+      ],
+      "group_names": [
+        "Dorpsbelangen Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-63"
+      ],
+      "person_names": [
+        "Gerard Horst"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-15223",
+      "group_ids": [
+        "huizen-group-3",
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "PvdA",
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-44"
+      ],
+      "person_names": [
+        "Margot Leeuwin"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-15280",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-54"
+      ],
+      "person_names": [
+        "Rob Bource"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-15281",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-54"
+      ],
+      "person_names": [
+        "Rob Bource"
       ]
     },
     {
@@ -1395,6 +2866,25 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-15337",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-145"
+      ],
+      "person_names": [
+        "Yvonne Vos"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-15351",
       "group_ids": [
         "huizen-group-18"
@@ -1421,7 +2911,7 @@
       "group_names": [
         "SGP"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -1471,6 +2961,44 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-15358",
+      "group_ids": [
+        "huizen-group-7"
+      ],
+      "group_names": [
+        "Dorpsbelangen Huizen"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-95"
+      ],
+      "person_names": [
+        "Theo Erbé"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-15359",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-53"
+      ],
+      "person_names": [
+        "Marijke Terlouw"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-15386",
       "group_ids": [
         "huizen-group-18"
@@ -1497,7 +3025,7 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -1516,11 +3044,75 @@
       "group_names": [
         "GroenLinks"
       ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-15399",
+      "group_ids": [
+        "huizen-group-7"
+      ],
+      "group_names": [
+        "Dorpsbelangen Huizen"
+      ],
       "instrument_kind": "question",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
       "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-15402",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-15404",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-15431",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-54"
+      ],
+      "person_names": [
+        "Rob Bource"
+      ]
     },
     {
       "actor_provenance": "title_match",
@@ -1539,6 +3131,78 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-15547",
+      "group_ids": [
+        "huizen-group-7"
+      ],
+      "group_names": [
+        "Dorpsbelangen Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-63"
+      ],
+      "person_names": [
+        "Gerard Horst"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-15549",
+      "group_ids": [
+        "huizen-group-7"
+      ],
+      "group_names": [
+        "Dorpsbelangen Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-63"
+      ],
+      "person_names": [
+        "Gerard Horst"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-15550",
+      "group_ids": [
+        "huizen-group-7"
+      ],
+      "group_names": [
+        "Dorpsbelangen Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-63"
+      ],
+      "person_names": [
+        "Gerard Horst"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-15560",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-15561",
       "group_ids": [
         "huizen-group-17"
@@ -1546,7 +3210,7 @@
       "group_names": [
         "Leefbaar Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
@@ -1555,6 +3219,63 @@
     {
       "actor_provenance": "title_match",
       "document_id": "huizen-document-15684",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-50"
+      ],
+      "person_names": [
+        "Edwin Koning"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-15692",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-52"
+      ],
+      "person_names": [
+        "Wessel Doorn"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-15693",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-40"
+      ],
+      "person_names": [
+        "Daniëlle van Deutekom"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-15694",
       "group_ids": [
         "huizen-group-17"
       ],
@@ -1588,6 +3309,143 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-15746",
+      "group_ids": [
+        "huizen-group-5"
+      ],
+      "group_names": [
+        "D66"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-104"
+      ],
+      "person_names": [
+        "Sawan Bruins"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-15765",
+      "group_ids": [
+        "huizen-group-3",
+        "huizen-group-4",
+        "huizen-group-16",
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "PvdA",
+        "GroenLinks",
+        "ChristenUnie",
+        "SGP"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-54",
+        "huizen-person-44",
+        "huizen-person-53"
+      ],
+      "person_names": [
+        "Rob Bource",
+        "Margot Leeuwin",
+        "Marijke Terlouw"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-15845",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-40"
+      ],
+      "person_names": [
+        "Daniëlle van Deutekom"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-15846",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-40"
+      ],
+      "person_names": [
+        "Daniëlle van Deutekom"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-15936",
+      "group_ids": [
+        "huizen-group-3",
+        "huizen-group-4",
+        "huizen-group-16",
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "PvdA",
+        "GroenLinks",
+        "ChristenUnie",
+        "SGP"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-15959",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-15961",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-1598",
       "group_ids": [
         "huizen-group-3"
@@ -1605,6 +3463,55 @@
       "person_names": [
         "Kerem Gencer",
         "Niek Honing"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-16092",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "motion",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-16166",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-16167",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-50"
+      ],
+      "person_names": [
+        "Edwin Koning"
       ]
     },
     {
@@ -1677,7 +3584,45 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-16708",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-90"
+      ],
+      "person_names": [
+        "Ria van Kempen"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-16716",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-54"
+      ],
+      "person_names": [
+        "Rob Bource"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-16717",
       "group_ids": [
         "huizen-group-18"
       ],
@@ -1703,7 +3648,7 @@
       "group_names": [
         "GroenLinks"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -1730,6 +3675,21 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-1697",
+      "group_ids": [
+        "huizen-group-5"
+      ],
+      "group_names": [
+        "D66"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-16989",
       "group_ids": [
         "huizen-group-7"
@@ -1737,7 +3697,7 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -1775,7 +3735,7 @@
       "group_names": [
         "PvdA"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -1844,6 +3804,105 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-17160",
+      "group_ids": [
+        "huizen-group-7"
+      ],
+      "group_names": [
+        "Dorpsbelangen Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-63"
+      ],
+      "person_names": [
+        "Gerard Horst"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-17161",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-44"
+      ],
+      "person_names": [
+        "Margot Leeuwin"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-17162",
+      "group_ids": [
+        "huizen-group-2",
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "CDA",
+        "PvdA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-40",
+        "huizen-person-44"
+      ],
+      "person_names": [
+        "Daniëlle van Deutekom",
+        "Margot Leeuwin"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-17169",
+      "group_ids": [
+        "huizen-group-7"
+      ],
+      "group_names": [
+        "Dorpsbelangen Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-63"
+      ],
+      "person_names": [
+        "Gerard Horst"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-17170",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-47"
+      ],
+      "person_names": [
+        "Marian van den Berge"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-1718",
       "group_ids": [
         "huizen-group-6"
@@ -1889,7 +3948,7 @@
       "group_names": [
         "ChristenUnie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -1961,7 +4020,7 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -1970,6 +4029,21 @@
       "person_names": [
         "Gerard Horst"
       ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-17490",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
     },
     {
       "actor_provenance": "title_match",
@@ -1992,6 +4066,21 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-1755",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-17716",
       "group_ids": [
         "huizen-group-16"
@@ -1999,7 +4088,7 @@
       "group_names": [
         "ChristenUnie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -2033,7 +4122,7 @@
       "group_names": [
         "PvdA"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -2105,7 +4194,7 @@
       "group_names": [
         "ChristenUnie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -2136,6 +4225,21 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-1781",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-17844",
       "group_ids": [
         "huizen-group-16"
@@ -2162,7 +4266,7 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -2170,6 +4274,25 @@
       ],
       "person_names": [
         "Theo Erbé"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-17931",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-52"
+      ],
+      "person_names": [
+        "Wessel Doorn"
       ]
     },
     {
@@ -2200,7 +4323,7 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -2257,7 +4380,7 @@
       "group_names": [
         "D66"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -2337,6 +4460,25 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-18317",
+      "group_ids": [
+        "huizen-group-7"
+      ],
+      "group_names": [
+        "Dorpsbelangen Huizen"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-63"
+      ],
+      "person_names": [
+        "Gerard Horst"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-18340",
       "group_ids": [
         "huizen-group-17"
@@ -2378,7 +4520,22 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-18580",
+      "group_ids": [
+        "huizen-group-7"
+      ],
+      "group_names": [
+        "Dorpsbelangen Huizen"
+      ],
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
@@ -2393,7 +4550,7 @@
       "group_names": [
         "D66"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -2427,7 +4584,7 @@
       "group_names": [
         "Transparant Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -2436,6 +4593,36 @@
       "person_names": [
         "Bert Schaap"
       ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-1895",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-1896",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
     },
     {
       "actor_provenance": "title_match",
@@ -2484,6 +4671,21 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-1902",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
       "instrument_kind": "question",
       "outcome": null,
       "outcome_provenance": null,
@@ -2511,6 +4713,21 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-1906",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-19078",
       "group_ids": [
         "huizen-group-6"
@@ -2518,7 +4735,64 @@
       "group_names": [
         "VVD"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-90"
+      ],
+      "person_names": [
+        "Ria van Kempen"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-19119",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-45"
+      ],
+      "person_names": [
+        "Kerem Gencer"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-1912",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-47"
+      ],
+      "person_names": [
+        "Marian van den Berge"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-19120",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -2541,7 +4815,7 @@
         "GroenLinks",
         "ChristenUnie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -2617,7 +4891,7 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -2636,7 +4910,7 @@
       "group_names": [
         "VVD"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -2689,7 +4963,7 @@
       "group_names": [
         "ChristenUnie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -2708,7 +4982,7 @@
       "group_names": [
         "CDA"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
@@ -2723,7 +4997,7 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -2742,7 +5016,7 @@
       "group_names": [
         "GroenLinks"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -2792,6 +5066,29 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-19543",
+      "group_ids": [
+        "huizen-group-3",
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "PvdA",
+        "ChristenUnie"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-52",
+        "huizen-person-45"
+      ],
+      "person_names": [
+        "Wessel Doorn",
+        "Kerem Gencer"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-19561",
       "group_ids": [
         "huizen-group-4"
@@ -2799,7 +5096,7 @@
       "group_names": [
         "GroenLinks"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
@@ -2944,6 +5241,80 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-19799",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-19800",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-19801",
+      "group_ids": [
+        "huizen-group-6",
+        "huizen-group-16",
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "VVD",
+        "ChristenUnie",
+        "SGP"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-54",
+        "huizen-person-91"
+      ],
+      "person_names": [
+        "Rob Bource",
+        "Erwin Ormel"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-19802",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-54"
+      ],
+      "person_names": [
+        "Rob Bource"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-19814",
       "group_ids": [
         "huizen-group-17"
@@ -2970,7 +5341,7 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
@@ -2985,7 +5356,7 @@
       "group_names": [
         "ChristenUnie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -3004,7 +5375,7 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -3111,6 +5482,82 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-20008",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-53"
+      ],
+      "person_names": [
+        "Marijke Terlouw"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-20009",
+      "group_ids": [
+        "huizen-group-7"
+      ],
+      "group_names": [
+        "Dorpsbelangen Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-63"
+      ],
+      "person_names": [
+        "Gerard Horst"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-20010",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-54"
+      ],
+      "person_names": [
+        "Rob Bource"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-20011",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-54"
+      ],
+      "person_names": [
+        "Rob Bource"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-2021",
       "group_ids": [
         "huizen-group-4"
@@ -3137,7 +5584,7 @@
       "group_names": [
         "GroenLinks"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -3158,7 +5605,7 @@
         "GroenLinks",
         "Leefbaar Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -3223,6 +5670,82 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-20413",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-47"
+      ],
+      "person_names": [
+        "Marian van den Berge"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-20414",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-50"
+      ],
+      "person_names": [
+        "Edwin Koning"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-20416",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-44"
+      ],
+      "person_names": [
+        "Margot Leeuwin"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-20417",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-54"
+      ],
+      "person_names": [
+        "Rob Bource"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-20573",
       "group_ids": [
         "huizen-group-18"
@@ -3230,7 +5753,7 @@
       "group_names": [
         "SGP"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -3268,7 +5791,7 @@
       "group_names": [
         "VVD"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -3280,6 +5803,21 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-2095",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-21058",
       "group_ids": [
         "huizen-group-18"
@@ -3287,7 +5825,7 @@
       "group_names": [
         "SGP"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -3306,7 +5844,7 @@
       "group_names": [
         "PvdA"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -3325,7 +5863,7 @@
       "group_names": [
         "VVD"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -3344,7 +5882,7 @@
       "group_names": [
         "GroenLinks"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -3353,6 +5891,21 @@
       "person_names": [
         "Peter Korzelius"
       ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-2123",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
     },
     {
       "actor_provenance": "title_match",
@@ -3382,7 +5935,7 @@
       "group_names": [
         "ChristenUnie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -3405,7 +5958,7 @@
         "GroenLinks",
         "ChristenUnie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
@@ -3420,7 +5973,7 @@
       "group_names": [
         "PvdA"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -3439,7 +5992,7 @@
       "group_names": [
         "ChristenUnie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -3458,7 +6011,7 @@
       "group_names": [
         "ChristenUnie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -3477,7 +6030,7 @@
       "group_names": [
         "CDA"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
@@ -3492,7 +6045,7 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -3511,7 +6064,7 @@
       "group_names": [
         "Leefbaar Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -3602,7 +6155,7 @@
       "group_names": [
         "ChristenUnie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -3626,6 +6179,101 @@
       "outcome_provenance": null,
       "person_ids": [],
       "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-21690",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-91"
+      ],
+      "person_names": [
+        "Erwin Ormel"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-21691",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-68"
+      ],
+      "person_names": [
+        "Peter Korzelius"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-21692",
+      "group_ids": [
+        "huizen-group-3",
+        "huizen-group-4",
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "PvdA",
+        "GroenLinks",
+        "ChristenUnie"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-21693",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-54"
+      ],
+      "person_names": [
+        "Rob Bource"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-21694",
+      "group_ids": [
+        "huizen-group-5"
+      ],
+      "group_names": [
+        "D66"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-104"
+      ],
+      "person_names": [
+        "Sawan Bruins"
+      ]
     },
     {
       "actor_provenance": "title_match",
@@ -3708,7 +6356,7 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -3873,7 +6521,7 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -3881,6 +6529,141 @@
       ],
       "person_names": [
         "Gerard Horst"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-21899",
+      "group_ids": [
+        "huizen-group-7"
+      ],
+      "group_names": [
+        "Dorpsbelangen Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-63"
+      ],
+      "person_names": [
+        "Gerard Horst"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-2190",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-49"
+      ],
+      "person_names": [
+        "Rik de Bruijn"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-21900",
+      "group_ids": [
+        "huizen-group-3",
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "PvdA",
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-21901",
+      "group_ids": [],
+      "group_names": [],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-63"
+      ],
+      "person_names": [
+        "Gerard Horst"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-21902",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-54"
+      ],
+      "person_names": [
+        "Rob Bource"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-21923",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-74"
+      ],
+      "person_names": [
+        "Bas van Woerkom"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-21924",
+      "group_ids": [
+        "huizen-group-2",
+        "huizen-group-3",
+        "huizen-group-4",
+        "huizen-group-16",
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "CDA",
+        "PvdA",
+        "GroenLinks",
+        "ChristenUnie",
+        "SGP"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-44"
+      ],
+      "person_names": [
+        "Margot Leeuwin"
       ]
     },
     {
@@ -3915,7 +6698,7 @@
       "group_names": [
         "CDA"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -3936,7 +6719,7 @@
         "VVD",
         "Leefbaar Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -3970,7 +6753,7 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -3989,7 +6772,7 @@
       "group_names": [
         "Leefbaar Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -4012,7 +6795,7 @@
         "GroenLinks",
         "ChristenUnie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -4035,7 +6818,7 @@
       "group_names": [
         "CDA"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
@@ -4069,7 +6852,7 @@
       "group_names": [
         "Leefbaar Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -4088,7 +6871,7 @@
       "group_names": [
         "CDA"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
@@ -4103,7 +6886,7 @@
       "group_names": [
         "ChristenUnie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -4122,7 +6905,7 @@
       "group_names": [
         "D66"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -4179,7 +6962,7 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -4247,7 +7030,7 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -4315,6 +7098,156 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-22313",
+      "group_ids": [
+        "huizen-group-5"
+      ],
+      "group_names": [
+        "D66"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-105"
+      ],
+      "person_names": [
+        "Maarten Baltus"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-22314",
+      "group_ids": [
+        "huizen-group-6",
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "VVD",
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-50"
+      ],
+      "person_names": [
+        "Edwin Koning"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-22315",
+      "group_ids": [
+        "huizen-group-7"
+      ],
+      "group_names": [
+        "Dorpsbelangen Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-63"
+      ],
+      "person_names": [
+        "Gerard Horst"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-22316",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-22317",
+      "group_ids": [
+        "huizen-group-7"
+      ],
+      "group_names": [
+        "Dorpsbelangen Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-63"
+      ],
+      "person_names": [
+        "Gerard Horst"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-22318",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-50"
+      ],
+      "person_names": [
+        "Edwin Koning"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-22319",
+      "group_ids": [
+        "huizen-group-7"
+      ],
+      "group_names": [
+        "Dorpsbelangen Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-93"
+      ],
+      "person_names": [
+        "Paul Lekkerkerker"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-22321",
+      "group_ids": [
+        "huizen-group-7"
+      ],
+      "group_names": [
+        "Dorpsbelangen Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-63"
+      ],
+      "person_names": [
+        "Gerard Horst"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-22347",
       "group_ids": [
         "huizen-group-2"
@@ -4322,7 +7255,7 @@
       "group_names": [
         "CDA"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
@@ -4339,7 +7272,7 @@
         "PvdA",
         "GroenLinks"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -4358,7 +7291,7 @@
       "group_names": [
         "Leefbaar Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
@@ -4392,7 +7325,7 @@
       "group_names": [
         "ChristenUnie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -4502,7 +7435,7 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -4590,6 +7523,51 @@
       "person_names": [
         "Margot Leeuwin"
       ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-22624",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-22625",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-22626",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
     },
     {
       "actor_provenance": "title_match",
@@ -4705,7 +7683,7 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -4809,6 +7787,35 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-22900",
+      "group_ids": [
+        "huizen-group-3",
+        "huizen-group-4",
+        "huizen-group-16",
+        "huizen-group-18",
+        "huizen-group-137"
+      ],
+      "group_names": [
+        "PvdA",
+        "GroenLinks",
+        "ChristenUnie",
+        "SGP",
+        "PIT Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-90",
+        "huizen-person-44"
+      ],
+      "person_names": [
+        "Ria van Kempen",
+        "Margot Leeuwin"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-22910",
       "group_ids": [
         "huizen-group-16"
@@ -4835,7 +7842,7 @@
       "group_names": [
         "ChristenUnie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -4854,7 +7861,7 @@
       "group_names": [
         "GroenLinks"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -4863,6 +7870,21 @@
       "person_names": [
         "Peter Korzelius"
       ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-2301",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
     },
     {
       "actor_provenance": "title_match",
@@ -4892,7 +7914,7 @@
       "group_names": [
         "SGP"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -4904,6 +7926,25 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-23052",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-44"
+      ],
+      "person_names": [
+        "Margot Leeuwin"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-23054",
       "group_ids": [
         "huizen-group-3"
@@ -4911,7 +7952,7 @@
       "group_names": [
         "PvdA"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -4950,6 +7991,101 @@
         "PvdA"
       ],
       "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-44"
+      ],
+      "person_names": [
+        "Margot Leeuwin"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-23115",
+      "group_ids": [
+        "huizen-group-7"
+      ],
+      "group_names": [
+        "Dorpsbelangen Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-63"
+      ],
+      "person_names": [
+        "Gerard Horst"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-23116",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-68"
+      ],
+      "person_names": [
+        "Peter Korzelius"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-23118",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-54"
+      ],
+      "person_names": [
+        "Rob Bource"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-23119",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-54"
+      ],
+      "person_names": [
+        "Rob Bource"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-23120",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -5063,7 +8199,7 @@
       "group_names": [
         "Leefbaar Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -5082,7 +8218,7 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -5101,7 +8237,7 @@
       "group_names": [
         "VVD"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -5139,7 +8275,7 @@
       "group_names": [
         "CDA"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -5367,7 +8503,7 @@
       "group_names": [
         "GroenLinks"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -5386,7 +8522,7 @@
       "group_names": [
         "PvdA"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -5405,7 +8541,7 @@
       "group_names": [
         "D66"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -5417,6 +8553,44 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-23702",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-50"
+      ],
+      "person_names": [
+        "Edwin Koning"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-23703",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-91"
+      ],
+      "person_names": [
+        "Erwin Ormel"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-23752",
       "group_ids": [
         "huizen-group-5"
@@ -5424,7 +8598,7 @@
       "group_names": [
         "D66"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -5443,7 +8617,7 @@
       "group_names": [
         "D66"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -5462,7 +8636,7 @@
       "group_names": [
         "Leefbaar Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
@@ -5494,7 +8668,7 @@
         "PvdA",
         "GroenLinks"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -5515,7 +8689,7 @@
       "group_names": [
         "Transparant Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -5534,7 +8708,7 @@
       "group_names": [
         "D66"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -5574,7 +8748,7 @@
         "ChristenUnie",
         "SGP"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -5633,7 +8807,7 @@
       "group_names": [
         "Leefbaar Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -5700,6 +8874,94 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-24188",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-91"
+      ],
+      "person_names": [
+        "Erwin Ormel"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-24189",
+      "group_ids": [
+        "huizen-group-5"
+      ],
+      "group_names": [
+        "D66"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-104"
+      ],
+      "person_names": [
+        "Sawan Bruins"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-24190",
+      "group_ids": [
+        "huizen-group-5"
+      ],
+      "group_names": [
+        "D66"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-104"
+      ],
+      "person_names": [
+        "Sawan Bruins"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-24191",
+      "group_ids": [
+        "huizen-group-3",
+        "huizen-group-4",
+        "huizen-group-16",
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "PvdA",
+        "GroenLinks",
+        "ChristenUnie",
+        "SGP"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-54",
+        "huizen-person-52",
+        "huizen-person-68",
+        "huizen-person-44"
+      ],
+      "person_names": [
+        "Rob Bource",
+        "Wessel Doorn",
+        "Peter Korzelius",
+        "Margot Leeuwin"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-242",
       "group_ids": [
         "huizen-group-4"
@@ -5745,7 +9007,7 @@
       "group_names": [
         "VVD"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -5839,7 +9101,7 @@
       "group_names": [
         "GroenLinks"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -5877,7 +9139,7 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -5958,6 +9220,99 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-2445",
+      "group_ids": [],
+      "group_names": [],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-49"
+      ],
+      "person_names": [
+        "Rik de Bruijn"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-24501",
+      "group_ids": [
+        "huizen-group-7"
+      ],
+      "group_names": [
+        "Dorpsbelangen Huizen"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-63"
+      ],
+      "person_names": [
+        "Gerard Horst"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-24502",
+      "group_ids": [
+        "huizen-group-139"
+      ],
+      "group_names": [
+        "De Toekomst van Huizen"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-50"
+      ],
+      "person_names": [
+        "Edwin Koning"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-24503",
+      "group_ids": [
+        "huizen-group-3",
+        "huizen-group-4",
+        "huizen-group-16",
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "PvdA",
+        "GroenLinks",
+        "ChristenUnie",
+        "SGP"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-24504",
+      "group_ids": [
+        "huizen-group-5"
+      ],
+      "group_names": [
+        "D66"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-104"
+      ],
+      "person_names": [
+        "Sawan Bruins"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-24532",
       "group_ids": [
         "huizen-group-4"
@@ -6005,7 +9360,7 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -6024,7 +9379,7 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -6043,7 +9398,7 @@
       "group_names": [
         "VVD"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -6062,7 +9417,7 @@
       "group_names": [
         "SGP"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -6119,7 +9474,7 @@
       "group_names": [
         "ChristenUnie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -6169,6 +9524,25 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-24640",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-53"
+      ],
+      "person_names": [
+        "Marijke Terlouw"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-24641",
       "group_ids": [
         "huizen-group-18"
@@ -6214,7 +9588,7 @@
       "group_names": [
         "VVD"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -6290,7 +9664,7 @@
       "group_names": [
         "Transparant Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -6328,7 +9702,7 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -6347,7 +9721,7 @@
       "group_names": [
         "De Toekomst van Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -6366,7 +9740,7 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -6387,7 +9761,7 @@
         "PvdA",
         "GroenLinks"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -6419,6 +9793,21 @@
       ]
     },
     {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-24817",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "motion",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
       "actor_provenance": null,
       "document_id": "huizen-document-24819",
       "group_ids": [],
@@ -6428,6 +9817,105 @@
       "outcome_provenance": "title_match",
       "person_ids": [],
       "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-24859",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-53"
+      ],
+      "person_names": [
+        "Marijke Terlouw"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-24861",
+      "group_ids": [
+        "huizen-group-3",
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "PvdA",
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-44",
+        "huizen-person-69"
+      ],
+      "person_names": [
+        "Margot Leeuwin",
+        "Mohammed Mdaghri"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-24863",
+      "group_ids": [
+        "huizen-group-7"
+      ],
+      "group_names": [
+        "Dorpsbelangen Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-63"
+      ],
+      "person_names": [
+        "Gerard Horst"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-24864",
+      "group_ids": [
+        "huizen-group-139"
+      ],
+      "group_names": [
+        "De Toekomst van Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-50"
+      ],
+      "person_names": [
+        "Edwin Koning"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-24865",
+      "group_ids": [
+        "huizen-group-7"
+      ],
+      "group_names": [
+        "Dorpsbelangen Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-63"
+      ],
+      "person_names": [
+        "Gerard Horst"
+      ]
     },
     {
       "actor_provenance": "title_match",
@@ -6457,7 +9945,7 @@
       "group_names": [
         "De Toekomst van Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -6495,7 +9983,7 @@
       "group_names": [
         "De Toekomst van Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -6514,7 +10002,7 @@
       "group_names": [
         "Dorpsbelangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -6533,7 +10021,7 @@
       "group_names": [
         "ChristenUnie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -6552,7 +10040,7 @@
       "group_names": [
         "De Toekomst van Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -6617,6 +10105,25 @@
       ],
       "person_names": [
         "Sawan Bruins"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-25108",
+      "group_ids": [
+        "huizen-group-139"
+      ],
+      "group_names": [
+        "De Toekomst van Huizen"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-50"
+      ],
+      "person_names": [
+        "Edwin Koning"
       ]
     },
     {
@@ -6856,7 +10363,7 @@
       "group_names": [
         "De Toekomst van Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -6875,7 +10382,7 @@
       "group_names": [
         "PIT Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -6896,7 +10403,7 @@
         "PvdA",
         "GroenLinks"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -6936,7 +10443,7 @@
       "group_names": [
         "VVD"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -6974,7 +10481,7 @@
       "group_names": [
         "D66"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -7054,6 +10561,190 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-25331",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-40"
+      ],
+      "person_names": [
+        "Daniëlle van Deutekom"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-25334",
+      "group_ids": [
+        "huizen-group-137"
+      ],
+      "group_names": [
+        "PIT Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-90"
+      ],
+      "person_names": [
+        "Ria van Kempen"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-25335",
+      "group_ids": [
+        "huizen-group-3",
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "PvdA",
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-25336",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-91"
+      ],
+      "person_names": [
+        "Erwin Ormel"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-25337",
+      "group_ids": [
+        "huizen-group-5"
+      ],
+      "group_names": [
+        "D66"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-105"
+      ],
+      "person_names": [
+        "Maarten Baltus"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-25339",
+      "group_ids": [
+        "huizen-group-7"
+      ],
+      "group_names": [
+        "Dorpsbelangen Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-63"
+      ],
+      "person_names": [
+        "Gerard Horst"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-25340",
+      "group_ids": [
+        "huizen-group-84"
+      ],
+      "group_names": [
+        "Transparant Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-14"
+      ],
+      "person_names": [
+        "Bert Schaap"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-25341",
+      "group_ids": [
+        "huizen-group-139"
+      ],
+      "group_names": [
+        "De Toekomst van Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-50"
+      ],
+      "person_names": [
+        "Edwin Koning"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-25342",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-25343",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-53"
+      ],
+      "person_names": [
+        "Marijke Terlouw"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-25372",
       "group_ids": [
         "huizen-group-6"
@@ -7080,7 +10771,7 @@
       "group_names": [
         "SGP"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -7118,7 +10809,7 @@
       "group_names": [
         "SGP"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -7289,7 +10980,7 @@
       "group_names": [
         "ChristenUnie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -7308,7 +10999,7 @@
       "group_names": [
         "PIT Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -7327,7 +11018,7 @@
       "group_names": [
         "PIT Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -7346,7 +11037,7 @@
       "group_names": [
         "SGP"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -7399,7 +11090,7 @@
       "group_names": [
         "PRO"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -7411,6 +11102,25 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-25694",
+      "group_ids": [
+        "huizen-group-137"
+      ],
+      "group_names": [
+        "PIT Huizen"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-90"
+      ],
+      "person_names": [
+        "Ria van Kempen"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-25719",
       "group_ids": [
         "huizen-group-166"
@@ -7418,7 +11128,7 @@
       "group_names": [
         "PRO"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -7452,7 +11162,7 @@
       "group_names": [
         "Forum voor Democratie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -7471,7 +11181,7 @@
       "group_names": [
         "CDA"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
@@ -7636,7 +11346,7 @@
       "group_names": [
         "CDA"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -7705,6 +11415,25 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-26050",
+      "group_ids": [
+        "huizen-group-167"
+      ],
+      "group_names": [
+        "Forum voor Democratie"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-144"
+      ],
+      "person_names": [
+        "Vlad Sadykov"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-26063",
       "group_ids": [
         "huizen-group-165"
@@ -7712,7 +11441,7 @@
       "group_names": [
         "Gemeente Belangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -7731,7 +11460,7 @@
       "group_names": [
         "Transparant Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -7765,7 +11494,7 @@
       "group_names": [
         "CDA"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -7783,6 +11512,21 @@
       ],
       "group_names": [
         "Forum voor Democratie"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-26113",
+      "group_ids": [
+        "huizen-group-137"
+      ],
+      "group_names": [
+        "PIT Huizen"
       ],
       "instrument_kind": "answer",
       "outcome": null,
@@ -7837,7 +11581,7 @@
       "group_names": [
         "PRO"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -8190,7 +11934,7 @@
       "group_names": [
         "PRO"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -8224,7 +11968,7 @@
       "group_names": [
         "Gemeente Belangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -8292,7 +12036,7 @@
       "group_names": [
         "Forum voor Democratie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -8311,7 +12055,7 @@
       "group_names": [
         "PRO"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -8330,7 +12074,7 @@
       "group_names": [
         "D66"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -8368,7 +12112,7 @@
       "group_names": [
         "VVD"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -8387,7 +12131,7 @@
       "group_names": [
         "Forum voor Democratie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -8443,6 +12187,17 @@
     },
     {
       "actor_provenance": null,
+      "document_id": "huizen-document-26631",
+      "group_ids": [],
+      "group_names": [],
+      "instrument_kind": "motion",
+      "outcome": "verworpen",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": null,
       "document_id": "huizen-document-26632",
       "group_ids": [],
       "group_names": [],
@@ -8472,7 +12227,7 @@
       "group_names": [
         "ChristenUnie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -8525,7 +12280,7 @@
       "document_id": "huizen-document-26887",
       "group_ids": [],
       "group_names": [],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -8544,7 +12299,7 @@
       "group_names": [
         "PRO"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -8563,7 +12318,7 @@
       "group_names": [
         "Forum voor Democratie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -8582,7 +12337,7 @@
       "group_names": [
         "Forum voor Democratie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
@@ -8787,7 +12542,7 @@
       "group_names": [
         "VVD"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -9202,6 +12957,21 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-2801",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-2830",
       "group_ids": [
         "huizen-group-2"
@@ -9209,7 +12979,7 @@
       "group_names": [
         "CDA"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -9236,6 +13006,104 @@
       ],
       "person_names": [
         "Fleur van der Kleij"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-2847",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-2887",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-39"
+      ],
+      "person_names": [
+        "Rutger Rebel"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-2940",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-3274",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-40"
+      ],
+      "person_names": [
+        "Daniëlle van Deutekom"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-3275",
+      "group_ids": [],
+      "group_names": [],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-51"
+      ],
+      "person_names": [
+        "Fleur van der Kleij"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-3276",
+      "group_ids": [],
+      "group_names": [],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-39"
+      ],
+      "person_names": [
+        "Rutger Rebel"
       ]
     },
     {
@@ -9370,6 +13238,36 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-3517",
+      "group_ids": [
+        "huizen-group-5"
+      ],
+      "group_names": [
+        "D66"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-3518",
+      "group_ids": [],
+      "group_names": [],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-41"
+      ],
+      "person_names": [
+        "Karin van Werven"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-3529",
       "group_ids": [
         "huizen-group-3"
@@ -9389,6 +13287,51 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-3596",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-3622",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-3690",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-3704",
       "group_ids": [
         "huizen-group-6"
@@ -9397,6 +13340,21 @@
         "VVD"
       ],
       "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-3723",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
@@ -9453,6 +13411,21 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-3838",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-3847",
       "group_ids": [
         "huizen-group-5"
@@ -9475,7 +13448,7 @@
       "group_names": [
         "GroenLinks"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
@@ -9505,7 +13478,7 @@
       "group_names": [
         "GroenLinks"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -9524,7 +13497,7 @@
       "group_names": [
         "Leefbaar Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -9562,7 +13535,7 @@
       "group_names": [
         "CDA"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
@@ -9603,6 +13576,21 @@
       "person_names": [
         "Marian van den Berge"
       ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-4217",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
     },
     {
       "actor_provenance": "title_match",
@@ -9738,6 +13726,21 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-4439",
+      "group_ids": [],
+      "group_names": [],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-53"
+      ],
+      "person_names": [
+        "Marijke Terlouw"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-444",
       "group_ids": [
         "huizen-group-3"
@@ -9746,6 +13749,40 @@
         "PvdA"
       ],
       "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-4445",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-66"
+      ],
+      "person_names": [
+        "Marcel Vreedeveld"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-4448",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
@@ -9769,6 +13806,21 @@
       "person_names": [
         "Margot Leeuwin"
       ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-4454",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
     },
     {
       "actor_provenance": "title_match",
@@ -9810,6 +13862,55 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-447",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-448",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-4500",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-50"
+      ],
+      "person_names": [
+        "Edwin Koning"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-4586",
       "group_ids": [
         "huizen-group-4"
@@ -9822,6 +13923,25 @@
       "outcome_provenance": null,
       "person_ids": [],
       "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-460",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-50"
+      ],
+      "person_names": [
+        "Edwin Koning"
+      ]
     },
     {
       "actor_provenance": "title_match",
@@ -9847,7 +13967,7 @@
       "group_names": [
         "CDA"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
@@ -9856,6 +13976,25 @@
     {
       "actor_provenance": "title_match",
       "document_id": "huizen-document-472",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-44"
+      ],
+      "person_names": [
+        "Margot Leeuwin"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-4724",
       "group_ids": [
         "huizen-group-3"
       ],
@@ -9881,7 +14020,7 @@
       "group_names": [
         "ChristenUnie"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -9890,6 +14029,36 @@
       "person_names": [
         "Wessel Doorn"
       ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-4879",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-4880",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
     },
     {
       "actor_provenance": "title_match",
@@ -9927,6 +14096,21 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-4986",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-500",
       "group_ids": [
         "huizen-group-2"
@@ -9934,7 +14118,7 @@
       "group_names": [
         "CDA"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
@@ -9957,6 +14141,21 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-515",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-5408",
       "group_ids": [],
       "group_names": [],
@@ -9969,6 +14168,21 @@
       "person_names": [
         "Margot Leeuwin"
       ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-5543",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
     },
     {
       "actor_provenance": "title_match",
@@ -10006,6 +14220,21 @@
       ],
       "person_names": [
         "Kerem Gencer"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-5733",
+      "group_ids": [],
+      "group_names": [],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-39"
+      ],
+      "person_names": [
+        "Rutger Rebel"
       ]
     },
     {
@@ -10131,12 +14360,95 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-5937",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-5961",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-5974",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-50"
+      ],
+      "person_names": [
+        "Edwin Koning"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-5976",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-50"
+      ],
+      "person_names": [
+        "Edwin Koning"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-6058",
       "group_ids": [
         "huizen-group-3"
       ],
       "group_names": [
         "PvdA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-6189",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
       ],
       "instrument_kind": "answer",
       "outcome": null,
@@ -10162,6 +14474,55 @@
       "person_names": [
         "Marian van den Berge"
       ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-6191",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-6192",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-53"
+      ],
+      "person_names": [
+        "Marijke Terlouw"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-6193",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
     },
     {
       "actor_provenance": "title_match",
@@ -10295,6 +14656,36 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-6418",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-6419",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-6478",
       "group_ids": [
         "huizen-group-3"
@@ -10303,6 +14694,300 @@
         "PvdA"
       ],
       "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-654",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-47"
+      ],
+      "person_names": [
+        "Marian van den Berge"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-655",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-36"
+      ],
+      "person_names": [
+        "Sjoerd van Klink"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-656",
+      "group_ids": [
+        "huizen-group-5"
+      ],
+      "group_names": [
+        "D66"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-657",
+      "group_ids": [
+        "huizen-group-5"
+      ],
+      "group_names": [
+        "D66"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-6580",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-6581",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-54"
+      ],
+      "person_names": [
+        "Rob Bource"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-6582",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-54"
+      ],
+      "person_names": [
+        "Rob Bource"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-6583",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-661",
+      "group_ids": [],
+      "group_names": [],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-44"
+      ],
+      "person_names": [
+        "Margot Leeuwin"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-662",
+      "group_ids": [],
+      "group_names": [],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-52"
+      ],
+      "person_names": [
+        "Wessel Doorn"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-664",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-665",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-36"
+      ],
+      "person_names": [
+        "Sjoerd van Klink"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-667",
+      "group_ids": [],
+      "group_names": [],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-50"
+      ],
+      "person_names": [
+        "Edwin Koning"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-6674",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-6685",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-50"
+      ],
+      "person_names": [
+        "Edwin Koning"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-6686",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-6696",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-6699",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "question",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
@@ -10375,6 +15060,21 @@
     {
       "actor_provenance": "title_match",
       "document_id": "huizen-document-6764",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-6789",
       "group_ids": [
         "huizen-group-17"
       ],
@@ -10480,6 +15180,25 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-682",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-44"
+      ],
+      "person_names": [
+        "Margot Leeuwin"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-6828",
       "group_ids": [
         "huizen-group-3"
@@ -10548,6 +15267,55 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-693",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-36"
+      ],
+      "person_names": [
+        "Sjoerd van Klink"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-6930",
+      "group_ids": [],
+      "group_names": [],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-54"
+      ],
+      "person_names": [
+        "Rob Bource"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-6931",
+      "group_ids": [],
+      "group_names": [],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-54"
+      ],
+      "person_names": [
+        "Rob Bource"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-705",
       "group_ids": [
         "huizen-group-6"
@@ -10567,6 +15335,44 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-7071",
+      "group_ids": [
+        "huizen-group-3",
+        "huizen-group-4",
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "PvdA",
+        "GroenLinks",
+        "ChristenUnie"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-7074",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-47"
+      ],
+      "person_names": [
+        "Marian van den Berge"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-719",
       "group_ids": [
         "huizen-group-2"
@@ -10574,7 +15380,7 @@
       "group_names": [
         "CDA"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
@@ -10634,7 +15440,7 @@
       "group_names": [
         "GroenLinks"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -10654,6 +15460,78 @@
       "outcome_provenance": "title_match",
       "person_ids": [],
       "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-7471",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-7652",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-44"
+      ],
+      "person_names": [
+        "Margot Leeuwin"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-7683",
+      "group_ids": [
+        "huizen-group-84"
+      ],
+      "group_names": [
+        "Transparant Huizen"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-14"
+      ],
+      "person_names": [
+        "Bert Schaap"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-7685",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-52"
+      ],
+      "person_names": [
+        "Wessel Doorn"
+      ]
     },
     {
       "actor_provenance": "title_match",
@@ -10747,6 +15625,42 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-7883",
+      "group_ids": [
+        "huizen-group-4",
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "GroenLinks",
+        "ChristenUnie"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-8108",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-52"
+      ],
+      "person_names": [
+        "Wessel Doorn"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-814",
       "group_ids": [
         "huizen-group-2"
@@ -10834,6 +15748,147 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-8417",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-8471",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-8473",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-8474",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-8475",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": null,
+      "document_id": "huizen-document-8482",
+      "group_ids": [],
+      "group_names": [],
+      "instrument_kind": "amendment",
+      "outcome": "ingetrokken",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-853",
+      "group_ids": [
+        "huizen-group-2",
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "CDA",
+        "VVD"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-39"
+      ],
+      "person_names": [
+        "Rutger Rebel"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-855",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-39"
+      ],
+      "person_names": [
+        "Rutger Rebel"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-857",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-8692",
       "group_ids": [],
       "group_names": [],
@@ -10846,6 +15901,21 @@
       "person_names": [
         "Rob Bource"
       ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-8733",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
     },
     {
       "actor_provenance": "title_match",
@@ -10925,6 +15995,21 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-8779",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-8865",
       "group_ids": [
         "huizen-group-2"
@@ -10993,6 +16078,153 @@
         "CDA"
       ],
       "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-9105",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-39"
+      ],
+      "person_names": [
+        "Rutger Rebel"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-9106",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-9107",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-9108",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-9110",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-9162",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-54"
+      ],
+      "person_names": [
+        "Rob Bource"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-9163",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-54"
+      ],
+      "person_names": [
+        "Rob Bource"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-9197",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-9198",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "question",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
@@ -11069,6 +16301,21 @@
       "person_names": [
         "Marian van den Berge"
       ]
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-9305",
+      "group_ids": [
+        "huizen-group-4"
+      ],
+      "group_names": [
+        "GroenLinks"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
     },
     {
       "actor_provenance": "title_match",
@@ -11167,6 +16414,21 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-941",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-9414",
       "group_ids": [
         "huizen-group-17"
@@ -11243,6 +16505,51 @@
         "CDA"
       ],
       "instrument_kind": "amendment",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-9566",
+      "group_ids": [
+        "huizen-group-6"
+      ],
+      "group_names": [
+        "VVD"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-9652",
+      "group_ids": [
+        "huizen-group-3"
+      ],
+      "group_names": [
+        "PvdA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-9657",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "question",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [],
@@ -11382,42 +16689,57 @@
       "outcome_provenance": null,
       "person_ids": [],
       "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-9928",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
     }
   ],
-  "generated_at": "2026-11-30T19:58:00.860611+00:00",
-  "instruments_total": 1062,
+  "generated_at": "2026-12-01T06:17:31.379845+00:00",
+  "instruments_total": 1576,
   "schema_version": "1.0.0",
   "source_endpoint_note": "GemeenteOplossingen API v2 /documents/{id}/persons returns the unscoped global /persons directory rather than document authors; attribution uses conservative official title/filename metadata matching only.",
   "summary": {
     "by_fractie": {
-      "CDA": 68,
-      "ChristenUnie": 82,
-      "D66": 19,
-      "De Toekomst van Huizen": 15,
-      "Dorpsbelangen Huizen": 49,
-      "Forum voor Democratie": 25,
+      "CDA": 104,
+      "ChristenUnie": 118,
+      "D66": 35,
+      "De Toekomst van Huizen": 19,
+      "Dorpsbelangen Huizen": 70,
+      "Forum voor Democratie": 26,
       "Gemeente Belangen Huizen": 8,
-      "GroenLinks": 73,
-      "Leefbaar Huizen": 56,
-      "PIT Huizen": 39,
+      "GroenLinks": 125,
+      "Leefbaar Huizen": 91,
+      "PIT Huizen": 43,
       "PRO": 18,
-      "PvdA": 74,
-      "SGP": 69,
-      "Transparant Huizen": 10,
-      "VVD": 59
+      "PvdA": 127,
+      "SGP": 106,
+      "Transparant Huizen": 12,
+      "VVD": 90
     },
     "by_instrument_kind": {
-      "amendment": 165,
-      "answer": 175,
-      "motion": 295,
-      "question": 427
+      "amendment": 217,
+      "answer": 557,
+      "motion": 391,
+      "question": 411
     },
     "by_outcome": {
-      "aangenomen": 7,
-      "ingetrokken": 34,
-      "verworpen": 17
+      "aangenomen": 8,
+      "ingetrokken": 35,
+      "verworpen": 18
     },
-    "with_party_count": 615,
-    "with_person_count": 407
+    "with_party_count": 908,
+    "with_person_count": 569
   }
 }
