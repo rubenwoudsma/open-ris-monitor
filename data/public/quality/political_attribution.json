@@ -1,5 +1,5 @@
 {
-  "attributed_instruments_count": 960,
+  "attributed_instruments_count": 961,
   "attributions": [
     {
       "actor_provenance": "title_match",
@@ -12976,6 +12976,25 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-28053",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "question",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [
+        "huizen-person-40"
+      ],
+      "person_names": [
+        "Daniëlle van Deutekom"
+      ]
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-2830",
       "group_ids": [
         "huizen-group-2"
@@ -16710,13 +16729,13 @@
       "person_names": []
     }
   ],
-  "generated_at": "2026-12-01T22:46:52.882803+00:00",
-  "instruments_total": 1576,
+  "generated_at": "2026-12-03T02:46:06.353493+00:00",
+  "instruments_total": 1577,
   "schema_version": "1.0.0",
   "source_endpoint_note": "GemeenteOplossingen API v2 /documents/{id}/persons returns the unscoped global /persons directory rather than document authors; attribution uses conservative official title/filename metadata matching only.",
   "summary": {
     "by_fractie": {
-      "CDA": 104,
+      "CDA": 105,
       "ChristenUnie": 118,
       "D66": 35,
       "De Toekomst van Huizen": 19,
@@ -16736,14 +16755,14 @@
       "amendment": 217,
       "answer": 557,
       "motion": 391,
-      "question": 411
+      "question": 412
     },
     "by_outcome": {
       "aangenomen": 8,
       "ingetrokken": 35,
       "verworpen": 18
     },
-    "with_party_count": 908,
-    "with_person_count": 570
+    "with_party_count": 909,
+    "with_person_count": 571
   }
 }
