@@ -1,15 +1,15 @@
 {
   "coverage": {
-    "documents_with_any_meeting_context": 10543,
-    "documents_with_any_meeting_context_ratio": 0.5931,
-    "documents_without_meeting_context": 7232
+    "documents_with_any_meeting_context": 10347,
+    "documents_with_any_meeting_context_ratio": 0.5817,
+    "documents_without_meeting_context": 7439
   },
-  "dataset_generated_at": "2026-12-03T02:46:02.363032+00:00",
+  "dataset_generated_at": "2026-12-04T04:38:44.435298+00:00",
   "document_file_size": {
-    "average_bytes": 1125545,
-    "known_count": 17775,
+    "average_bytes": 1124898,
+    "known_count": 17786,
     "largest_bytes": 162614430,
-    "total_bytes": 20006569436,
+    "total_bytes": 20007441657,
     "unknown_count": 0
   },
   "documents_by_size_bucket": [
@@ -19,11 +19,11 @@
     },
     {
       "bucket": "0-100 KB",
-      "count": 6172
+      "count": 6182
     },
     {
       "bucket": "100 KB-1 MB",
-      "count": 8525
+      "count": 8526
     },
     {
       "bucket": "1-5 MB",
@@ -44,19 +44,19 @@
       "document_type": "Bijlage"
     },
     {
-      "count": 1984,
+      "count": 1989,
       "document_type": "Overig"
     },
     {
-      "count": 1754,
+      "count": 1756,
       "document_type": "Besluit"
     },
     {
-      "count": 1714,
+      "count": 1717,
       "document_type": "Ingekomen stuk"
     },
     {
-      "count": 1341,
+      "count": 1342,
       "document_type": "Mededeling"
     },
     {
@@ -118,16 +118,16 @@
       "year": "2025"
     },
     {
-      "count": 2099,
+      "count": 2110,
       "year": "2026"
     }
   ],
   "freshness": {
     "age_days": 0,
-    "generated_at": "2026-12-03T02:46:02.363032+00:00",
+    "generated_at": "2026-12-04T04:38:44.435298+00:00",
     "status": "fresh"
   },
-  "generated_at": "2026-12-03T02:46:06.579994+00:00",
+  "generated_at": "2026-12-04T04:38:50.825743+00:00",
   "meeting_items_by_year": [
     {
       "count": 354,
@@ -225,16 +225,16 @@
   "schema_version": 1,
   "totals": {
     "document_versions": 25,
-    "documents": 17775,
-    "linked_documents": 10543,
-    "meeting_documents": 509,
-    "meeting_item_documents": 14698,
+    "documents": 17786,
+    "linked_documents": 10347,
+    "meeting_documents": 511,
+    "meeting_item_documents": 14703,
     "meeting_items": 8984,
     "meetings": 746,
     "organization_groups": 24,
     "organization_persons": 101,
     "organization_positions": 315,
     "organization_roles": 32,
-    "unlinked_documents": 7232
+    "unlinked_documents": 7439
   }
 }
