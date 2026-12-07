@@ -1,6 +1,6 @@
 {
-  "documents_total": 17805,
-  "generated_at": "2026-12-06T12:18:08.302852+00:00",
+  "documents_total": 17807,
+  "generated_at": "2026-12-07T13:55:07.559004+00:00",
   "mapping": {
     "Aankondiging toezicht (Inkomend)": {
       "count": 1,
@@ -663,7 +663,7 @@
       "normalized_document_type_label": "Vraag"
     },
     "Vragen van raadsleden": {
-      "count": 349,
+      "count": 351,
       "normalized_document_type": "question",
       "normalized_document_type_label": "Vraag"
     },
@@ -786,7 +786,7 @@
       ]
     },
     {
-      "count": 424,
+      "count": 426,
       "normalized_document_type": "question",
       "normalized_document_type_label": "Vraag",
       "source_document_types": [
@@ -1031,7 +1031,7 @@
       "normalized_document_type_label": "Verzoek of aanvullende gegevens"
     },
     {
-      "count": 349,
+      "count": 351,
       "document_type": "Vragen van raadsleden",
       "normalized_document_type": "question",
       "normalized_document_type_label": "Vraag"

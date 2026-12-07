@@ -1,5 +1,5 @@
 {
-  "attributed_instruments_count": 962,
+  "attributed_instruments_count": 964,
   "attributions": [
     {
       "actor_provenance": "title_match",
@@ -13014,6 +13014,36 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-28099",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28100",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "answer",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-2830",
       "group_ids": [
         "huizen-group-2"
@@ -16748,13 +16778,13 @@
       "person_names": []
     }
   ],
-  "generated_at": "2026-12-06T12:18:11.465648+00:00",
-  "instruments_total": 1578,
+  "generated_at": "2026-12-07T13:55:09.711334+00:00",
+  "instruments_total": 1580,
   "schema_version": "1.0.0",
   "source_endpoint_note": "GemeenteOplossingen API v2 /documents/{id}/persons returns the unscoped global /persons directory rather than document authors; attribution uses conservative official title/filename metadata matching only.",
   "summary": {
     "by_fractie": {
-      "CDA": 105,
+      "CDA": 107,
       "ChristenUnie": 118,
       "D66": 35,
       "De Toekomst van Huizen": 19,
@@ -16772,7 +16802,7 @@
     },
     "by_instrument_kind": {
       "amendment": 217,
-      "answer": 557,
+      "answer": 559,
       "motion": 391,
       "question": 413
     },
@@ -16781,7 +16811,7 @@
       "ingetrokken": 35,
       "verworpen": 18
     },
-    "with_party_count": 910,
+    "with_party_count": 912,
     "with_person_count": 572
   }
 }

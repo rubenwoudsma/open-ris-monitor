@@ -1,15 +1,15 @@
 {
   "coverage": {
-    "documents_with_any_meeting_context": 10179,
-    "documents_with_any_meeting_context_ratio": 0.5717,
-    "documents_without_meeting_context": 7626
+    "documents_with_any_meeting_context": 10130,
+    "documents_with_any_meeting_context_ratio": 0.5689,
+    "documents_without_meeting_context": 7677
   },
-  "dataset_generated_at": "2026-12-06T12:18:06.090896+00:00",
+  "dataset_generated_at": "2026-12-07T13:55:06.041455+00:00",
   "document_file_size": {
-    "average_bytes": 1124594,
-    "known_count": 17805,
+    "average_bytes": 1124471,
+    "known_count": 17807,
     "largest_bytes": 162614430,
-    "total_bytes": 20023404965,
+    "total_bytes": 20023460719,
     "unknown_count": 0
   },
   "documents_by_size_bucket": [
@@ -19,7 +19,7 @@
     },
     {
       "bucket": "0-100 KB",
-      "count": 6192
+      "count": 6194
     },
     {
       "bucket": "100 KB-1 MB",
@@ -64,7 +64,7 @@
       "document_type": "Notulen, verslag of samenvatting"
     },
     {
-      "count": 428,
+      "count": 430,
       "document_type": "Vraag"
     },
     {
@@ -118,16 +118,16 @@
       "year": "2025"
     },
     {
-      "count": 2129,
+      "count": 2131,
       "year": "2026"
     }
   ],
   "freshness": {
     "age_days": 0,
-    "generated_at": "2026-12-06T12:18:06.090896+00:00",
+    "generated_at": "2026-12-07T13:55:06.041455+00:00",
     "status": "fresh"
   },
-  "generated_at": "2026-12-06T12:18:11.749826+00:00",
+  "generated_at": "2026-12-07T13:55:09.919627+00:00",
   "meeting_items_by_year": [
     {
       "count": 354,
@@ -225,16 +225,16 @@
   "schema_version": 1,
   "totals": {
     "document_versions": 25,
-    "documents": 17805,
-    "linked_documents": 10179,
+    "documents": 17807,
+    "linked_documents": 10130,
     "meeting_documents": 512,
-    "meeting_item_documents": 14755,
+    "meeting_item_documents": 14757,
     "meeting_items": 9012,
     "meetings": 747,
     "organization_groups": 24,
     "organization_persons": 101,
     "organization_positions": 315,
     "organization_roles": 32,
-    "unlinked_documents": 7626
+    "unlinked_documents": 7677
   }
 }
