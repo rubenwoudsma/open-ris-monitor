@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-07T13:55:09.900265+00:00",
+  "generated_at": "2026-12-08T14:44:54.427231+00:00",
   "counts": {
-    "documents": 17807,
+    "documents": 17812,
     "document_versions": 25,
-    "harvest_runs": 122,
+    "harvest_runs": 123,
     "meetings": 747,
-    "meeting_items": 9012,
+    "meeting_items": 9013,
     "meeting_documents": 512,
-    "meeting_item_documents": 14757
+    "meeting_item_documents": 14760
   },
   "coverage": {
-    "documents_with_relations": 10130,
-    "documents_without_relations": 7677,
-    "coverage_pct": 56.89
+    "documents_with_relations": 10102,
+    "documents_without_relations": 7710,
+    "coverage_pct": 56.71
   },
   "integrity": {
     "orphan_meeting_document_relations": 0,
@@ -20,7 +20,7 @@
   },
   "activity": {
     "meetings_without_items": 42,
-    "items_without_documents": 3264
+    "items_without_documents": 3263
   },
   "document_types": {
     "source": {
@@ -71,7 +71,7 @@
       "Document ter kennisname (Inkomend)": 229,
       "Evaluatie (Intern)": 2,
       "Financiële overzichten commissie": 61,
-      "Ingekomen stuk": 1717,
+      "Ingekomen stuk": 1720,
       "Inkoopopdracht (Intern)": 5,
       "Intern advies": 2,
       "Jaarverslag (Intern)": 3,
@@ -103,7 +103,7 @@
       "Onderhoudsrapport (Intern)": 1,
       "Onderzoeksstuk (Intern)": 3,
       "Opdracht (Intern)": 2,
-      "Overig": 2166,
+      "Overig": 2167,
       "Overig stuk inkomend": 4,
       "Overig stuk intern": 82,
       "Overig stuk uitgaand": 1,
@@ -155,7 +155,7 @@
       "Voorstel definitieve bekostiging (Intern)": 3,
       "Voorstel planschadeovereenkomst (Intern)": 2,
       "Vraag van raadslid (Inkomend)": 7,
-      "Vragen van raadsleden": 351,
+      "Vragen van raadsleden": 352,
       "Zienswijze (Inkomend)": 8,
       "Zienswijzeadvies": 1
     },
@@ -167,17 +167,17 @@
       "attachment": 2486,
       "commitment": 212,
       "decision": 1758,
-      "incoming_document": 1717,
+      "incoming_document": 1720,
       "invitation": 150,
       "memo_or_advice": 74,
       "minutes_or_summary": 1029,
       "motion": 295,
       "notice": 270,
       "objection_or_response": 15,
-      "other": 1991,
+      "other": 1992,
       "policy_or_plan": 91,
       "proposal": 4585,
-      "question": 430,
+      "question": 431,
       "report": 160,
       "request": 412,
       "unknown": 35
@@ -185,40 +185,40 @@
     "unknown_count": 35
   },
   "document_metadata": {
-    "documents_with_file_url": 17807,
+    "documents_with_file_url": 17812,
     "documents_without_file_url": 0,
-    "documents_with_file_size": 17807,
+    "documents_with_file_size": 17812,
     "documents_without_file_size": 0
   },
   "export_diagnostics": {
-    "documents_seen": 17807,
-    "documents_published": 17807,
+    "documents_seen": 17812,
+    "documents_published": 17812,
     "documents_seen_minus_published": 0,
     "raw_meeting_document_relations_seen": 512,
-    "raw_meeting_item_document_relations_seen": 14757,
+    "raw_meeting_item_document_relations_seen": 14760,
     "published_meeting_document_relations": 512,
-    "published_meeting_item_document_relations": 14757,
+    "published_meeting_item_document_relations": 14760,
     "dropped_meeting_document_relations": 0,
     "dropped_meeting_item_document_relations": 0
   },
   "harvest": {
     "latest_run_status": "success",
     "latest_run": {
-      "agenda_items_seen": 319,
+      "agenda_items_seen": 303,
       "batch_size": null,
       "documents_committed": 0,
       "documents_downloaded_temporarily": 0,
       "documents_normalized": 250,
       "documents_seen": 250,
-      "finished_at": "2026-12-07T13:55:05.263648+00:00",
-      "id": "harvest-huizen-20261207T135324Z",
+      "finished_at": "2026-12-08T14:44:49.485508+00:00",
+      "id": "harvest-huizen-20261208T144159Z",
       "max_documents": null,
-      "meetings_seen": 25,
+      "meetings_seen": 23,
       "mode": "latest",
       "municipality_id": "gm0406",
       "quality_issues_detected": 0,
       "source_system_id": "huizen-gemeenteoplossingen",
-      "started_at": "2026-12-07T13:53:24.273646+00:00",
+      "started_at": "2026-12-08T14:41:59.328242+00:00",
       "status": "success"
     }
   },
