@@ -16797,7 +16797,7 @@
       "person_names": []
     }
   ],
-  "generated_at": "2026-12-08T14:44:54.226743+00:00",
+  "generated_at": "2026-12-09T17:05:04.033377+00:00",
   "instruments_total": 1581,
   "schema_version": "1.0.0",
   "source_endpoint_note": "GemeenteOplossingen API v2 /documents/{id}/persons returns the unscoped global /persons directory rather than document authors; attribution uses conservative official title/filename metadata matching only.",

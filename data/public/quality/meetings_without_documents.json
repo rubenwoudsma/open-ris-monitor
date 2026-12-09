@@ -313,14 +313,6 @@
       "url": "https://ris.gemeenteraadhuizen.nl/Vergaderingen/Raadsvergadering/2027/11-februari/19:30"
     },
     {
-      "date": "2027-01-26",
-      "dmu_name": "Commissie Sociaal Domein",
-      "meeting_id": "huizen-meeting-1202",
-      "meeting_source_id": "1202",
-      "title": "Commissie Sociaal Domein 26 februari 2027",
-      "url": "https://ris.gemeenteraadhuizen.nl/Vergaderingen/Commissie-Sociaal-Domein/2027/26-januari/20:00"
-    },
-    {
       "date": "2027-01-21",
       "dmu_name": "Raadsvergadering",
       "meeting_id": "huizen-meeting-1437",
@@ -497,7 +489,7 @@
       "url": "https://ris.gemeenteraadhuizen.nl/Vergaderingen/Werkgroep-Kunst-en-Cultuur/2019/3-april/20:00"
     }
   ],
-  "generated_at": "2026-12-08T14:44:51.907671Z",
-  "meetings_total": 747,
-  "meetings_without_documents_count": 62
+  "generated_at": "2026-12-09T17:05:00.348741Z",
+  "meetings_total": 749,
+  "meetings_without_documents_count": 61
 }
