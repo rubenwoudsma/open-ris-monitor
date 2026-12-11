@@ -1,5 +1,5 @@
 {
-  "attributed_instruments_count": 965,
+  "attributed_instruments_count": 992,
   "attributions": [
     {
       "actor_provenance": "title_match",
@@ -13063,6 +13063,411 @@
     },
     {
       "actor_provenance": "title_match",
+      "document_id": "huizen-document-28155",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "motion",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28156",
+      "group_ids": [
+        "huizen-group-137"
+      ],
+      "group_names": [
+        "PIT Huizen"
+      ],
+      "instrument_kind": "motion",
+      "outcome": "ingetrokken",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28157",
+      "group_ids": [
+        "huizen-group-137"
+      ],
+      "group_names": [
+        "PIT Huizen"
+      ],
+      "instrument_kind": "motion",
+      "outcome": "verworpen",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28158",
+      "group_ids": [
+        "huizen-group-137"
+      ],
+      "group_names": [
+        "PIT Huizen"
+      ],
+      "instrument_kind": "motion",
+      "outcome": "ingetrokken",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28159",
+      "group_ids": [
+        "huizen-group-166"
+      ],
+      "group_names": [
+        "PRO Huizen"
+      ],
+      "instrument_kind": "motion",
+      "outcome": "verworpen",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28161",
+      "group_ids": [
+        "huizen-group-16",
+        "huizen-group-166"
+      ],
+      "group_names": [
+        "ChristenUnie",
+        "PRO Huizen"
+      ],
+      "instrument_kind": "amendment",
+      "outcome": "ingetrokken",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28162",
+      "group_ids": [
+        "huizen-group-166"
+      ],
+      "group_names": [
+        "PRO Huizen"
+      ],
+      "instrument_kind": "amendment",
+      "outcome": "aangenomen",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28163",
+      "group_ids": [
+        "huizen-group-16",
+        "huizen-group-166"
+      ],
+      "group_names": [
+        "ChristenUnie",
+        "PRO Huizen"
+      ],
+      "instrument_kind": "amendment",
+      "outcome": "aangenomen",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28164",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "amendment",
+      "outcome": "aangenomen",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28165",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "amendment",
+      "outcome": "aangenomen",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28166",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "amendment",
+      "outcome": "aangenomen",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28167",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "amendment",
+      "outcome": "verworpen",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28168",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "amendment",
+      "outcome": "verworpen",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28169",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "amendment",
+      "outcome": "verworpen",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28170",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "amendment",
+      "outcome": "aangenomen",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28171",
+      "group_ids": [
+        "huizen-group-16"
+      ],
+      "group_names": [
+        "ChristenUnie"
+      ],
+      "instrument_kind": "amendment",
+      "outcome": "aangenomen",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28172",
+      "group_ids": [
+        "huizen-group-17"
+      ],
+      "group_names": [
+        "Leefbaar Huizen"
+      ],
+      "instrument_kind": "amendment",
+      "outcome": "aangenomen",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28173",
+      "group_ids": [
+        "huizen-group-167"
+      ],
+      "group_names": [
+        "Forum voor Democratie"
+      ],
+      "instrument_kind": "amendment",
+      "outcome": "verworpen",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28174",
+      "group_ids": [
+        "huizen-group-167"
+      ],
+      "group_names": [
+        "Forum voor Democratie"
+      ],
+      "instrument_kind": "amendment",
+      "outcome": "verworpen",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": null,
+      "document_id": "huizen-document-28175",
+      "group_ids": [],
+      "group_names": [],
+      "instrument_kind": "amendment",
+      "outcome": "verworpen",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28176",
+      "group_ids": [
+        "huizen-group-167"
+      ],
+      "group_names": [
+        "Forum voor Democratie"
+      ],
+      "instrument_kind": "amendment",
+      "outcome": "verworpen",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28177",
+      "group_ids": [
+        "huizen-group-167"
+      ],
+      "group_names": [
+        "Forum voor Democratie"
+      ],
+      "instrument_kind": "amendment",
+      "outcome": "verworpen",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28179",
+      "group_ids": [
+        "huizen-group-18"
+      ],
+      "group_names": [
+        "SGP"
+      ],
+      "instrument_kind": "motion",
+      "outcome": "aangenomen",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28180",
+      "group_ids": [
+        "huizen-group-165"
+      ],
+      "group_names": [
+        "Gemeente Belangen Huizen"
+      ],
+      "instrument_kind": "motion",
+      "outcome": "verworpen",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28181",
+      "group_ids": [
+        "huizen-group-165"
+      ],
+      "group_names": [
+        "Gemeente Belangen Huizen"
+      ],
+      "instrument_kind": "motion",
+      "outcome": "verworpen",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28182",
+      "group_ids": [
+        "huizen-group-165"
+      ],
+      "group_names": [
+        "Gemeente Belangen Huizen"
+      ],
+      "instrument_kind": "motion",
+      "outcome": "verworpen",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28183",
+      "group_ids": [
+        "huizen-group-165"
+      ],
+      "group_names": [
+        "Gemeente Belangen Huizen"
+      ],
+      "instrument_kind": "motion",
+      "outcome": "verworpen",
+      "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
       "document_id": "huizen-document-2830",
       "group_ids": [
         "huizen-group-2"
@@ -16797,40 +17202,40 @@
       "person_names": []
     }
   ],
-  "generated_at": "2026-12-10T18:40:10.748665+00:00",
-  "instruments_total": 1581,
+  "generated_at": "2026-12-11T19:54:52.855880+00:00",
+  "instruments_total": 1608,
   "schema_version": "1.0.0",
   "source_endpoint_note": "GemeenteOplossingen API v2 /documents/{id}/persons returns the unscoped global /persons directory rather than document authors; attribution uses conservative official title/filename metadata matching only.",
   "summary": {
     "by_fractie": {
-      "CDA": 107,
-      "ChristenUnie": 118,
+      "CDA": 111,
+      "ChristenUnie": 125,
       "D66": 35,
       "De Toekomst van Huizen": 19,
       "Dorpsbelangen Huizen": 70,
-      "Forum voor Democratie": 26,
-      "Gemeente Belangen Huizen": 9,
+      "Forum voor Democratie": 30,
+      "Gemeente Belangen Huizen": 13,
       "GroenLinks": 125,
-      "Leefbaar Huizen": 91,
-      "PIT Huizen": 43,
-      "PRO Huizen": 19,
+      "Leefbaar Huizen": 92,
+      "PIT Huizen": 46,
+      "PRO Huizen": 23,
       "PvdA": 127,
-      "SGP": 106,
+      "SGP": 107,
       "Transparant Huizen": 12,
       "VVD": 90
     },
     "by_instrument_kind": {
-      "amendment": 217,
+      "amendment": 234,
       "answer": 559,
-      "motion": 391,
+      "motion": 401,
       "question": 414
     },
     "by_outcome": {
-      "aangenomen": 8,
-      "ingetrokken": 35,
-      "verworpen": 18
+      "aangenomen": 17,
+      "ingetrokken": 38,
+      "verworpen": 32
     },
-    "with_party_count": 913,
+    "with_party_count": 939,
     "with_person_count": 573
   }
 }

@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-10T18:40:10.939062+00:00",
+  "generated_at": "2026-12-11T19:54:53.050480+00:00",
   "counts": {
-    "documents": 17841,
+    "documents": 17872,
     "document_versions": 25,
-    "harvest_runs": 125,
-    "meetings": 750,
-    "meeting_items": 9032,
+    "harvest_runs": 126,
+    "meetings": 751,
+    "meeting_items": 9045,
     "meeting_documents": 512,
-    "meeting_item_documents": 14786
+    "meeting_item_documents": 14842
   },
   "coverage": {
-    "documents_with_relations": 10063,
-    "documents_without_relations": 7778,
-    "coverage_pct": 56.4
+    "documents_with_relations": 10093,
+    "documents_without_relations": 7779,
+    "coverage_pct": 56.47
   },
   "integrity": {
     "orphan_meeting_document_relations": 0,
@@ -20,7 +20,7 @@
   },
   "activity": {
     "meetings_without_items": 42,
-    "items_without_documents": 3263
+    "items_without_documents": 3265
   },
   "document_types": {
     "source": {
@@ -34,7 +34,7 @@
       "Advies ontbinding overeenkomst (Intern)": 1,
       "Advies verhuur pand (Intern)": 1,
       "Agenda": 410,
-      "Amendementen": 163,
+      "Amendementen": 180,
       "Beantwoording door B&W (Uitgaand)": 42,
       "Beleidsadvies (Intern)": 2,
       "Beleidsnota's Algemene dekkingsmiddelen en onvoorzien": 5,
@@ -71,7 +71,7 @@
       "Document ter kennisname (Inkomend)": 229,
       "Evaluatie (Intern)": 2,
       "Financiële overzichten commissie": 61,
-      "Ingekomen stuk": 1726,
+      "Ingekomen stuk": 1727,
       "Inkoopopdracht (Intern)": 5,
       "Intern advies": 2,
       "Jaarverslag (Intern)": 3,
@@ -90,7 +90,7 @@
       "Melding (Intern)": 2,
       "Memo": 45,
       "Motie (Inkomend)": 7,
-      "Moties": 287,
+      "Moties": 297,
       "Nazending (Inkomend)": 1,
       "Notulen (Intern)": 1,
       "Notulen ABM": 30,
@@ -103,7 +103,7 @@
       "Onderhoudsrapport (Intern)": 1,
       "Onderzoeksstuk (Intern)": 3,
       "Opdracht (Intern)": 2,
-      "Overig": 2171,
+      "Overig": 2174,
       "Overig stuk inkomend": 4,
       "Overig stuk intern": 82,
       "Overig stuk uitgaand": 1,
@@ -161,20 +161,20 @@
     },
     "normalized": {
       "agenda": 414,
-      "amendment": 165,
+      "amendment": 182,
       "announcement": 1343,
       "answer": 175,
       "attachment": 2486,
       "commitment": 212,
       "decision": 1759,
-      "incoming_document": 1726,
+      "incoming_document": 1727,
       "invitation": 150,
       "memo_or_advice": 74,
       "minutes_or_summary": 1029,
-      "motion": 295,
+      "motion": 305,
       "notice": 270,
       "objection_or_response": 15,
-      "other": 1996,
+      "other": 1999,
       "policy_or_plan": 91,
       "proposal": 4603,
       "question": 431,
@@ -185,40 +185,40 @@
     "unknown_count": 35
   },
   "document_metadata": {
-    "documents_with_file_url": 17841,
+    "documents_with_file_url": 17872,
     "documents_without_file_url": 0,
-    "documents_with_file_size": 17841,
+    "documents_with_file_size": 17872,
     "documents_without_file_size": 0
   },
   "export_diagnostics": {
-    "documents_seen": 17841,
-    "documents_published": 17841,
+    "documents_seen": 17872,
+    "documents_published": 17872,
     "documents_seen_minus_published": 0,
     "raw_meeting_document_relations_seen": 512,
-    "raw_meeting_item_document_relations_seen": 14786,
+    "raw_meeting_item_document_relations_seen": 14842,
     "published_meeting_document_relations": 512,
-    "published_meeting_item_document_relations": 14786,
+    "published_meeting_item_document_relations": 14842,
     "dropped_meeting_document_relations": 0,
     "dropped_meeting_item_document_relations": 0
   },
   "harvest": {
     "latest_run_status": "success",
     "latest_run": {
-      "agenda_items_seen": 322,
+      "agenda_items_seen": 335,
       "batch_size": null,
       "documents_committed": 0,
       "documents_downloaded_temporarily": 0,
       "documents_normalized": 250,
       "documents_seen": 250,
-      "finished_at": "2026-12-10T18:40:06.304176+00:00",
-      "id": "harvest-huizen-20261210T183633Z",
+      "finished_at": "2026-12-11T19:54:48.051832+00:00",
+      "id": "harvest-huizen-20261211T195321Z",
       "max_documents": null,
-      "meetings_seen": 26,
+      "meetings_seen": 27,
       "mode": "latest",
       "municipality_id": "gm0406",
       "quality_issues_detected": 0,
       "source_system_id": "huizen-gemeenteoplossingen",
-      "started_at": "2026-12-10T18:36:33.076689+00:00",
+      "started_at": "2026-12-11T19:53:21.697880+00:00",
       "status": "success"
     }
   },

@@ -1,6 +1,6 @@
 {
-  "documents_total": 17841,
-  "generated_at": "2026-12-10T18:40:08.684738+00:00",
+  "documents_total": 17872,
+  "generated_at": "2026-12-11T19:54:50.482687+00:00",
   "mapping": {
     "Aankondiging toezicht (Inkomend)": {
       "count": 1,
@@ -53,7 +53,7 @@
       "normalized_document_type_label": "Agenda"
     },
     "Amendementen": {
-      "count": 163,
+      "count": 180,
       "normalized_document_type": "amendment",
       "normalized_document_type_label": "Amendement"
     },
@@ -238,7 +238,7 @@
       "normalized_document_type_label": "Rapportage of evaluatie"
     },
     "Ingekomen stuk": {
-      "count": 1726,
+      "count": 1727,
       "normalized_document_type": "incoming_document",
       "normalized_document_type_label": "Ingekomen stuk"
     },
@@ -333,7 +333,7 @@
       "normalized_document_type_label": "Motie"
     },
     "Moties": {
-      "count": 287,
+      "count": 297,
       "normalized_document_type": "motion",
       "normalized_document_type_label": "Motie"
     },
@@ -403,7 +403,7 @@
       "normalized_document_type_label": "Document"
     },
     "Overig": {
-      "count": 2171,
+      "count": 2174,
       "normalized_document_type": "other",
       "normalized_document_type_label": "Overig"
     },
@@ -717,7 +717,7 @@
       ]
     },
     {
-      "count": 2258,
+      "count": 2261,
       "normalized_document_type": "other",
       "normalized_document_type_label": "Overig",
       "source_document_types": [
@@ -746,7 +746,7 @@
       ]
     },
     {
-      "count": 1726,
+      "count": 1727,
       "normalized_document_type": "incoming_document",
       "normalized_document_type_label": "Ingekomen stuk",
       "source_document_types": [
@@ -820,7 +820,7 @@
       ]
     },
     {
-      "count": 294,
+      "count": 304,
       "normalized_document_type": "motion",
       "normalized_document_type_label": "Motie",
       "source_document_types": [
@@ -851,7 +851,7 @@
       ]
     },
     {
-      "count": 163,
+      "count": 180,
       "normalized_document_type": "amendment",
       "normalized_document_type_label": "Amendement",
       "source_document_types": [
@@ -983,13 +983,13 @@
       "normalized_document_type_label": "Voorstel"
     },
     {
-      "count": 2171,
+      "count": 2174,
       "document_type": "Overig",
       "normalized_document_type": "other",
       "normalized_document_type_label": "Overig"
     },
     {
-      "count": 1726,
+      "count": 1727,
       "document_type": "Ingekomen stuk",
       "normalized_document_type": "incoming_document",
       "normalized_document_type_label": "Ingekomen stuk"
@@ -1037,7 +1037,7 @@
       "normalized_document_type_label": "Vraag"
     },
     {
-      "count": 287,
+      "count": 297,
       "document_type": "Moties",
       "normalized_document_type": "motion",
       "normalized_document_type_label": "Motie"
@@ -1061,6 +1061,12 @@
       "normalized_document_type_label": "Besluit"
     },
     {
+      "count": 180,
+      "document_type": "Amendementen",
+      "normalized_document_type": "amendment",
+      "normalized_document_type_label": "Amendement"
+    },
+    {
       "count": 179,
       "document_type": "Notulen t/m april 2021",
       "normalized_document_type": "minutes_or_summary",
@@ -1077,12 +1083,6 @@
       "document_type": "Voorstel (Intern)",
       "normalized_document_type": "proposal",
       "normalized_document_type_label": "Voorstel"
-    },
-    {
-      "count": 163,
-      "document_type": "Amendementen",
-      "normalized_document_type": "amendment",
-      "normalized_document_type_label": "Amendement"
     },
     {
       "count": 125,

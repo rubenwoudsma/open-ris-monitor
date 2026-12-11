@@ -3,17 +3,17 @@
     "duplicate_count": 0,
     "duplicates": [],
     "missing_count": 0,
-    "unique_count": 17841
+    "unique_count": 17872
   },
   "composite_source_key": {
     "description": "source_id + source_object_id",
     "duplicate_count": 0,
     "duplicates": [],
     "missing_count": 0,
-    "unique_count": 17841
+    "unique_count": 17872
   },
-  "documents_total": 17841,
-  "generated_at": "2026-12-10T18:40:08.623352+00:00",
+  "documents_total": 17872,
+  "generated_at": "2026-12-11T19:54:50.419551+00:00",
   "notes": [
     "This report only analyses the current public export snapshot.",
     "Longitudinal stability requires comparing multiple harvest outputs over time.",
@@ -24,12 +24,12 @@
     "duplicate_count": 0,
     "duplicates": [],
     "missing_count": 0,
-    "unique_count": 17841
+    "unique_count": 17872
   },
   "source_object_id": {
     "duplicate_count": 0,
     "duplicates": [],
     "missing_count": 0,
-    "unique_count": 17841
+    "unique_count": 17872
   }
 }
