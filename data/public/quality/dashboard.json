@@ -1,10 +1,10 @@
 {
   "coverage": {
-    "documents_with_any_meeting_context": 10093,
+    "documents_with_any_meeting_context": 10092,
     "documents_with_any_meeting_context_ratio": 0.5647,
-    "documents_without_meeting_context": 7779
+    "documents_without_meeting_context": 7780
   },
-  "dataset_generated_at": "2026-12-11T19:54:48.848048+00:00",
+  "dataset_generated_at": "2026-12-12T18:37:51.510479+00:00",
   "document_file_size": {
     "average_bytes": 1121940,
     "known_count": 17872,
@@ -124,10 +124,10 @@
   ],
   "freshness": {
     "age_days": 0,
-    "generated_at": "2026-12-11T19:54:48.848048+00:00",
+    "generated_at": "2026-12-12T18:37:51.510479+00:00",
     "status": "fresh"
   },
-  "generated_at": "2026-12-11T19:54:53.070461+00:00",
+  "generated_at": "2026-12-12T18:37:56.574192+00:00",
   "meeting_items_by_year": [
     {
       "count": 354,
@@ -226,7 +226,7 @@
   "totals": {
     "document_versions": 25,
     "documents": 17872,
-    "linked_documents": 10093,
+    "linked_documents": 10092,
     "meeting_documents": 512,
     "meeting_item_documents": 14842,
     "meeting_items": 9045,
@@ -235,6 +235,6 @@
     "organization_persons": 101,
     "organization_positions": 315,
     "organization_roles": 32,
-    "unlinked_documents": 7779
+    "unlinked_documents": 7780
   }
 }

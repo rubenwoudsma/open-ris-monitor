@@ -3,13 +3,13 @@
   "findings": [
     {
       "date_bucket": "near_current",
-      "document_id": "huizen-document-28138",
+      "document_id": "huizen-document-28140",
       "document_type": "Overig",
       "meeting_date": "2026-12-11",
       "publication_date": "2026-12-11",
-      "source_id": "28138",
+      "source_id": "28140",
       "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
-      "title": "Verzoek commissiebehandeling mevrouw Van Den Berge (PRO) Brief B1 Sociaal Domein inzake een onderzoek naar het Huis van Huizen"
+      "title": "B1 Haalbaarheids-draagvlakonderzoek voor een Huis van Huizen (privé personen) Geanonimiseerd"
     },
     {
       "date_bucket": "near_current",
@@ -33,23 +33,13 @@
     },
     {
       "date_bucket": "near_current",
-      "document_id": "huizen-document-28175",
+      "document_id": "huizen-document-28171",
       "document_type": "Amendementen",
       "meeting_date": "2026-12-10",
       "publication_date": "2026-12-10",
-      "source_id": "28175",
+      "source_id": "28171",
       "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
-      "title": "OPVANG Amendement A15 10-12-2026FVD schaalbegrenzing-en-gezinsinrichting VERWORPEN"
-    },
-    {
-      "date_bucket": "near_current",
-      "document_id": "huizen-document-28168",
-      "document_type": "Amendementen",
-      "meeting_date": "2026-12-10",
-      "publication_date": "2026-12-10",
-      "source_id": "28168",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
-      "title": "OPVANG Amendement A8 10-12-2026 CU Mogelijke kansrijke locatie Graaf Wichman VERWORPEN"
+      "title": "OPVANG Amendement A11 10-12-2026 CU Verduidelijking proces definitieve locatiekeuze beleidkader opvang vluchtelingen AANGENOMEN"
     },
     {
       "date_bucket": "near_current",
@@ -80,6 +70,16 @@
       "source_id": "28162",
       "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
       "title": "OPVANG Amendement A2 10-12-2026 PRO Huizen Vista buiten het traject voor opvanglocaties houden AANGENOMEN"
+    },
+    {
+      "date_bucket": "near_current",
+      "document_id": "huizen-document-28160",
+      "document_type": "Overig",
+      "meeting_date": "2026-12-10",
+      "publication_date": "2026-12-10",
+      "source_id": "28160",
+      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
+      "title": "OPVANG Motie M6 10-12-2026  CDA voor Vista een apart besluitvormingsproces AANGENOMEN"
     },
     {
       "date_bucket": "near_current",
@@ -123,6 +123,16 @@
     },
     {
       "date_bucket": "near_current",
+      "document_id": "huizen-document-28147",
+      "document_type": "Collegevoorstel (BBV)",
+      "meeting_date": "2026-12-10",
+      "publication_date": "2026-12-10",
+      "source_id": "28147",
+      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
+      "title": "Besluit"
+    },
+    {
+      "date_bucket": "near_current",
       "document_id": "huizen-document-28144",
       "document_type": "Collegevoorstel (BBV)",
       "meeting_date": "2026-12-10",
@@ -163,11 +173,31 @@
     },
     {
       "date_bucket": "near_current",
-      "document_id": "huizen-document-28133",
+      "document_id": "huizen-document-28134",
       "document_type": "Collegevoorstel (BBV)",
       "meeting_date": "2026-12-09",
       "publication_date": "2026-12-09",
-      "source_id": "28133",
+      "source_id": "28134",
+      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
+      "title": "Besluit"
+    },
+    {
+      "date_bucket": "near_current",
+      "document_id": "huizen-document-28132",
+      "document_type": "Collegevoorstel (BBV)",
+      "meeting_date": "2026-12-09",
+      "publication_date": "2026-12-09",
+      "source_id": "28132",
+      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
+      "title": "Besluit"
+    },
+    {
+      "date_bucket": "near_current",
+      "document_id": "huizen-document-28131",
+      "document_type": "Collegevoorstel (BBV)",
+      "meeting_date": "2026-12-09",
+      "publication_date": "2026-12-09",
+      "source_id": "28131",
       "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
       "title": "Besluit"
     },
@@ -183,13 +213,13 @@
     },
     {
       "date_bucket": "near_current",
-      "document_id": "huizen-document-28124",
+      "document_id": "huizen-document-28128",
       "document_type": "Ingekomen stuk",
       "meeting_date": "2026-12-09",
       "publication_date": "2026-12-09",
-      "source_id": "28124",
+      "source_id": "28128",
       "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
-      "title": "B1b Beantwoording en reactie daarop Handhaving en rechtsgelijkheid Tijm te Huizen (Privé persoon) geanonimiseerd"
+      "title": "B3b Aanvulling B3 Formele klacht herinrichting speeltuintje Schoolstraat (Privé persoon) Geanonimiseerd"
     },
     {
       "date_bucket": "near_current",
@@ -252,284 +282,274 @@
       "title": "Raadsvragen mevrouw Okkema (Gemeente Belangen Huizen) over Water in de ijsbaan Vista"
     },
     {
-      "date_bucket": "near_current",
+      "date_bucket": "recent_past",
+      "document_id": "huizen-document-28095",
+      "document_type": "Overig",
+      "meeting_date": "2026-12-04",
+      "publication_date": "2026-12-04",
+      "source_id": "28095",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "Veiligheidsregio Gooi en Vechtstreek Reactie dagelijks bestuur op de binnengekomen zienswijzen 1e begrotingswijziging 2026 (Geanonimiseerd)"
+    },
+    {
+      "date_bucket": "recent_past",
       "document_id": "huizen-document-28090",
       "document_type": "Collegevoorstel (BBV)",
       "meeting_date": "2026-12-04",
       "publication_date": "2026-12-04",
       "source_id": "28090",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
+      "suspected_reason": "public_document_from_non_public_college_or_internal_session",
       "title": "Besluit"
     },
     {
-      "date_bucket": "near_current",
+      "date_bucket": "recent_past",
       "document_id": "huizen-document-28089",
       "document_type": "Collegevoorstel (BBV)",
       "meeting_date": "2026-12-04",
       "publication_date": "2026-12-04",
       "source_id": "28089",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
+      "suspected_reason": "public_document_from_non_public_college_or_internal_session",
       "title": "Besluit"
     },
     {
-      "date_bucket": "near_current",
-      "document_id": "huizen-document-28087",
-      "document_type": "Mededelingen",
-      "meeting_date": "2026-12-04",
-      "publication_date": "2026-12-04",
-      "source_id": "28087",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
-      "title": "Aanvullende mededeling wethouder Boom over Verkeersoplossing De Wolfskamer (geanonimiseerd)"
-    },
-    {
-      "date_bucket": "near_current",
-      "document_id": "huizen-document-28085",
-      "document_type": "Raadsvoorstel",
-      "meeting_date": "2026-12-04",
-      "publication_date": "2026-12-04",
-      "source_id": "28085",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
-      "title": "Ingekomen stukken raad"
-    },
-    {
-      "date_bucket": "near_current",
-      "document_id": "huizen-document-28084",
-      "document_type": "Overzicht stand van zaken",
-      "meeting_date": "2026-12-04",
-      "publication_date": "2026-12-04",
-      "source_id": "28084",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
-      "title": "Overzicht van door het college te beantwoorden brieven"
-    },
-    {
-      "date_bucket": "near_current",
+      "date_bucket": "recent_past",
       "document_id": "huizen-document-28074",
       "document_type": "Besluitenlijst raad",
       "meeting_date": "2026-12-04",
       "publication_date": "2026-12-04",
       "source_id": "28074",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
       "title": "Besluitenlijst raadsvergadering 5 november 2026"
     },
     {
-      "date_bucket": "near_current",
-      "document_id": "huizen-document-28044",
-      "document_type": "Raadsvoorstel",
-      "meeting_date": "2026-12-04",
-      "publication_date": "2026-12-04",
-      "source_id": "28044",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
-      "title": "Raadsvoorstel Vaststellen tarieven onroerendezaakbelastingen (OZB) 2027 en overige aanpassingen 2027 n.a.v. Belastingnota 2027"
-    },
-    {
-      "date_bucket": "near_current",
+      "date_bucket": "recent_past",
       "document_id": "huizen-document-28016",
       "document_type": "Ingekomen stuk",
       "meeting_date": "2026-12-04",
       "publication_date": "2026-12-04",
       "source_id": "28016",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
+      "suspected_reason": "standalone_registry_or_correspondence_document",
       "title": "B23 Pleidooi zorgvuldige besluitvorming Vista (Participatiegroep Vista)_Geanonimiseerd"
     },
     {
-      "date_bucket": "near_current",
-      "document_id": "huizen-document-28012",
+      "date_bucket": "recent_past",
+      "document_id": "huizen-document-28008",
       "document_type": "Ingekomen stuk",
       "meeting_date": "2026-12-04",
       "publication_date": "2026-12-04",
-      "source_id": "28012",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
-      "title": "B22 Bezwaar tegen opvanglocatie Goede Herderkerk (Privé persoon)_Geanonimiseerd"
+      "source_id": "28008",
+      "suspected_reason": "standalone_registry_or_correspondence_document",
+      "title": "B21 Afwijzing van tijdelijke woningbouw op de Vista-locatie (Privé persoon)_Geanonimiseerd"
     },
     {
-      "date_bucket": "near_current",
-      "document_id": "huizen-document-27994",
-      "document_type": "Bijlage",
-      "meeting_date": "2026-12-04",
-      "publication_date": "2026-12-04",
-      "source_id": "27994",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
-      "title": "Bijlage 3a Toelichting verruiming participatieproces"
-    },
-    {
-      "date_bucket": "near_current",
+      "date_bucket": "recent_past",
       "document_id": "huizen-document-27941",
       "document_type": "Ingekomen stuk",
       "meeting_date": "2026-12-04",
       "publication_date": "2026-12-04",
       "source_id": "27941",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
+      "suspected_reason": "standalone_registry_or_correspondence_document",
       "title": "B9 Voorstander opvang asielzoekers op Visio terrein (privé persoon) Geanonimiseerd"
     },
     {
-      "date_bucket": "near_current",
+      "date_bucket": "recent_past",
+      "document_id": "huizen-document-27940",
+      "document_type": "Ingekomen stuk",
+      "meeting_date": "2026-12-04",
+      "publication_date": "2026-12-04",
+      "source_id": "27940",
+      "suspected_reason": "standalone_registry_or_correspondence_document",
+      "title": "B8 Bezwaar tegen de Visio locatie (privé persoon) Geanonimiseerd"
+    },
+    {
+      "date_bucket": "recent_past",
       "document_id": "huizen-document-27939",
       "document_type": "Ingekomen stuk",
       "meeting_date": "2026-12-04",
       "publication_date": "2026-12-04",
       "source_id": "27939",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
+      "suspected_reason": "standalone_registry_or_correspondence_document",
       "title": "B7 Asielopvang Huizermaatweg Gooierserf (Privé persoon) Geanonimiseerd"
     },
     {
-      "date_bucket": "near_current",
-      "document_id": "huizen-document-27935",
-      "document_type": "Ingekomen stuk",
-      "meeting_date": "2026-12-04",
-      "publication_date": "2026-12-04",
-      "source_id": "27935",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
-      "title": "B12 Bezwaar opvanglocatie Visio (privé persoon) Geanonimiseerd"
-    },
-    {
-      "date_bucket": "near_current",
+      "date_bucket": "recent_past",
       "document_id": "huizen-document-27934",
       "document_type": "Ingekomen stuk",
       "meeting_date": "2026-12-04",
       "publication_date": "2026-12-04",
       "source_id": "27934",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
+      "suspected_reason": "standalone_registry_or_correspondence_document",
       "title": "B11 Kansrijk versus kansarm (privé persoon) Geanonimiseerd"
     },
     {
-      "date_bucket": "near_current",
+      "date_bucket": "recent_past",
+      "document_id": "huizen-document-27844",
+      "document_type": "Ingekomen stuk",
+      "meeting_date": "2026-12-04",
+      "publication_date": "2026-12-04",
+      "source_id": "27844",
+      "suspected_reason": "standalone_registry_or_correspondence_document",
+      "title": "A5 Nieuwe Ranglijst WC-Vriendelijkheid bij gemeenten gepubliceerd (Maag darm lever Fond)"
+    },
+    {
+      "date_bucket": "recent_past",
       "document_id": "huizen-document-27820",
       "document_type": "Ingekomen stuk",
       "meeting_date": "2026-12-04",
       "publication_date": "2026-12-04",
       "source_id": "27820",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
+      "suspected_reason": "standalone_registry_or_correspondence_document",
       "title": "B3 Formele klacht herinrichting speeltuintje Schoolstraat (Privé persoon) geanonimiseerd"
     },
     {
-      "date_bucket": "near_current",
-      "document_id": "huizen-document-27781",
+      "date_bucket": "recent_past",
+      "document_id": "huizen-document-27785",
       "document_type": "Ingekomen stuk",
       "meeting_date": "2026-12-04",
       "publication_date": "2026-12-04",
-      "source_id": "27781",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
-      "title": "A2 Batterijen = geen aansluit stop Noord-Holland (Privé persoon) geanonimiseerd"
+      "source_id": "27785",
+      "suspected_reason": "standalone_registry_or_correspondence_document",
+      "title": "B2 Ontwikkeling Kalmoes – verzoek om nadere onderbouwing (Privé persoon) geanonimiseerd"
     },
     {
-      "date_bucket": "near_current",
+      "date_bucket": "recent_past",
       "document_id": "huizen-document-27767",
       "document_type": "Ingekomen stuk",
       "meeting_date": "2026-12-04",
       "publication_date": "2026-12-04",
       "source_id": "27767",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
+      "suspected_reason": "standalone_registry_or_correspondence_document",
       "title": "A3 Help mee het onderwijs in Gooi- en Vechtstreek toekomstbestendig te houden (Onderwijsregio Midden Nederland) geanonimiseerd"
     },
     {
-      "date_bucket": "near_current",
+      "date_bucket": "recent_past",
       "document_id": "huizen-document-27735",
       "document_type": "Bijlage",
       "meeting_date": "2026-12-04",
       "publication_date": "2026-12-04",
       "source_id": "27735",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
       "title": "Bijlage 1 Raadsbesluit - participatieverordening 2027 (inclusief toelichting)"
     },
     {
-      "date_bucket": "near_current",
-      "document_id": "huizen-document-27734",
+      "date_bucket": "recent_past",
+      "document_id": "huizen-document-27732",
+      "document_type": "Raadsvoorstel",
+      "meeting_date": "2026-12-04",
+      "publication_date": "2026-12-04",
+      "source_id": "27732",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "Raadsvoorstel vaststelling Participatieverordening gemeente Huizen 2027 en vernieuwde beleidsnota Participatie"
+    },
+    {
+      "date_bucket": "recent_past",
+      "document_id": "huizen-document-27657",
       "document_type": "Bijlage",
       "meeting_date": "2026-12-04",
       "publication_date": "2026-12-04",
-      "source_id": "27734",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
-      "title": "Bijlage 2. Vernieuwde beleidsnota Participatie ‘Wij maken Huizen’ (2026)"
+      "source_id": "27657",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "Bijlage 1 Ruimtelijke onderbouwing (ETFAL onderbouwing) (Geanonimiseerd)"
     },
     {
-      "date_bucket": "near_current",
+      "date_bucket": "recent_past",
+      "document_id": "huizen-document-27654",
+      "document_type": "Bijlage",
+      "meeting_date": "2026-12-04",
+      "publication_date": "2026-12-04",
+      "source_id": "27654",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "Bijlage 3 Lijst bindend adviesrecht raadsbesluit 20 december 2021 (Geanonimiseerd)"
+    },
+    {
+      "date_bucket": "recent_past",
+      "document_id": "huizen-document-27653",
+      "document_type": "Bijlage",
+      "meeting_date": "2026-12-04",
+      "publication_date": "2026-12-04",
+      "source_id": "27653",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "Bijlage 2 Bouwplan (Geanonimiseerd)"
+    },
+    {
+      "date_bucket": "recent_past",
       "document_id": "huizen-document-27641",
       "document_type": "Bijlage",
       "meeting_date": "2026-12-04",
       "publication_date": "2026-12-04",
       "source_id": "27641",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
       "title": "Bijlage 1 Aanbiedingsbrief Bestuursrapportage 2026 Regio Gooi en Vechtstreek (geanonimiseerd)"
     },
     {
-      "date_bucket": "near_current",
+      "date_bucket": "recent_past",
       "document_id": "huizen-document-27639",
       "document_type": "Bijlage",
       "meeting_date": "2026-12-04",
       "publication_date": "2026-12-04",
       "source_id": "27639",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
       "title": "Bijlage 4 Conceptbrief aan de Regio met de Huizer zienswijze op de begrotingswijziging (geanonimiseerd)"
     },
     {
-      "date_bucket": "near_current",
+      "date_bucket": "recent_past",
+      "document_id": "huizen-document-27636",
+      "document_type": "Raadsvoorstel",
+      "meeting_date": "2026-12-04",
+      "publication_date": "2026-12-04",
+      "source_id": "27636",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "Raadsvoorstel Zienswijze begrotingswijziging 2026-001 en bestuursrapportage 2026 Regio Gooi en Vechtstreek"
+    },
+    {
+      "date_bucket": "recent_past",
       "document_id": "huizen-document-27632",
       "document_type": "Ingekomen stuk",
       "meeting_date": "2026-12-04",
       "publication_date": "2026-12-04",
       "source_id": "27632",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
+      "suspected_reason": "standalone_registry_or_correspondence_document",
       "title": "A2 Kennisgeving Onderzoeksprotocol Rekenkamer Huizen (Rekenkamer Huizen) Geanonimiseerd"
     },
     {
-      "date_bucket": "near_current",
-      "document_id": "huizen-document-27624",
+      "date_bucket": "recent_past",
+      "document_id": "huizen-document-27621",
       "document_type": "Ingekomen stuk",
       "meeting_date": "2026-12-04",
       "publication_date": "2026-12-04",
-      "source_id": "27624",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
-      "title": "A1 Vera AI ondersteuning voor de raad (Minerva Digital) Geanonimiseerd"
+      "source_id": "27621",
+      "suspected_reason": "standalone_registry_or_correspondence_document",
+      "title": "A2 Kwaliteitscriteria Gezinshuizen 2026 (Kwaliteitscriteria Gezinshuizen) Geanonimiseerd"
     },
     {
-      "date_bucket": "near_current",
+      "date_bucket": "recent_past",
+      "document_id": "huizen-document-27616",
+      "document_type": "Bijlage",
+      "meeting_date": "2026-12-04",
+      "publication_date": "2026-12-04",
+      "source_id": "27616",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "Bijlage 4. Lijst bindend adviesrecht raadsbesluit 20 december 2021"
+    },
+    {
+      "date_bucket": "recent_past",
       "document_id": "huizen-document-27615",
       "document_type": "Bijlage",
       "meeting_date": "2026-12-04",
       "publication_date": "2026-12-04",
       "source_id": "27615",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
       "title": "Bijlage 3. Ruimtelijke onderbouwing en ETFAL-afweging aangevuld met en toelichting tav bijlage 1 en 2"
     },
     {
-      "date_bucket": "near_current",
-      "document_id": "huizen-document-27228",
-      "document_type": "Mededelingen",
-      "meeting_date": "2026-12-04",
-      "publication_date": "2026-12-04",
-      "source_id": "27228",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
-      "title": "Mededeling wethouder van Werven over Toevoegen locatie Huizermaatweg 560 aan kansrijke opvanglocaties"
-    },
-    {
-      "date_bucket": "near_current",
+      "date_bucket": "recent_past",
       "document_id": "huizen-document-26805",
       "document_type": "Bijlage",
       "meeting_date": "2026-12-04",
       "publication_date": "2026-12-04",
       "source_id": "26805",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
       "title": "Bijlage 4b Antwoordnota raadpleging publieksversie"
-    },
-    {
-      "date_bucket": "near_current",
-      "document_id": "huizen-document-26803",
-      "document_type": "Bijlage",
-      "meeting_date": "2026-12-04",
-      "publication_date": "2026-12-04",
-      "source_id": "26803",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
-      "title": "Bijlage 3b Participatieplan"
-    },
-    {
-      "date_bucket": "near_current",
-      "document_id": "huizen-document-26802",
-      "document_type": "Bijlage",
-      "meeting_date": "2026-12-04",
-      "publication_date": "2026-12-04",
-      "source_id": "26802",
-      "suspected_reason": "near_current_or_future_meeting_relations_may_not_be_final_upstream",
-      "title": "Bijlage 2c Overzichtskaart en toelichting kansrijke locaties"
     },
     {
       "date_bucket": "recent_past",
@@ -573,16 +593,6 @@
     },
     {
       "date_bucket": "recent_past",
-      "document_id": "huizen-document-28073",
-      "document_type": "Overig",
-      "meeting_date": "2026-12-03",
-      "publication_date": "2026-12-03",
-      "source_id": "28073",
-      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
-      "title": "Huis van Huizen antwoord van de inspreker (Geanonimiseerd)"
-    },
-    {
-      "date_bucket": "recent_past",
       "document_id": "huizen-document-28064",
       "document_type": "Overig",
       "meeting_date": "2026-12-02",
@@ -613,6 +623,26 @@
     },
     {
       "date_bucket": "recent_past",
+      "document_id": "huizen-document-28027",
+      "document_type": "Overig",
+      "meeting_date": "2026-11-30",
+      "publication_date": "2026-11-30",
+      "source_id": "28027",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "Inspreekreactie B25 Geen AZC Huizermaatweg Gooierserf (Privé persoon)_Geanonimiseerd"
+    },
+    {
+      "date_bucket": "recent_past",
+      "document_id": "huizen-document-28014",
+      "document_type": "Overig",
+      "meeting_date": "2026-11-30",
+      "publication_date": "2026-11-30",
+      "source_id": "28014",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "Inspreekreactie B22 Bezwaar tegen opvanglocatie Goede Herderkerk (Privé persoon)_Geanonimiseerd"
+    },
+    {
+      "date_bucket": "recent_past",
       "document_id": "huizen-document-28010",
       "document_type": "Overig",
       "meeting_date": "2026-11-30",
@@ -620,6 +650,16 @@
       "source_id": "28010",
       "suspected_reason": "no_exposed_relation_in_current_relation_exports",
       "title": "Inspreekreactie B21 Afwijzing van tijdelijke woningbouw op de Vista-locatie (Privé persoon)_Geanonimiseerd"
+    },
+    {
+      "date_bucket": "recent_past",
+      "document_id": "huizen-document-28006",
+      "document_type": "Overig",
+      "meeting_date": "2026-11-30",
+      "publication_date": "2026-11-30",
+      "source_id": "28006",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "Inspreekreactie B20 Aanvulling reactie over de Viso locatie (Buurtpreventievereniging) Geanonimiseerd"
     },
     {
       "date_bucket": "recent_past",
@@ -723,26 +763,6 @@
     },
     {
       "date_bucket": "recent_past",
-      "document_id": "huizen-document-27951",
-      "document_type": "Overig",
-      "meeting_date": "2026-11-24",
-      "publication_date": "2026-11-24",
-      "source_id": "27951",
-      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
-      "title": "Inspreekreactie B10 Voorkeur voor opvang Vista terrein (privé persoon) Geanonimiseerd"
-    },
-    {
-      "date_bucket": "recent_past",
-      "document_id": "huizen-document-27950",
-      "document_type": "Overig",
-      "meeting_date": "2026-11-24",
-      "publication_date": "2026-11-24",
-      "source_id": "27950",
-      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
-      "title": "Inspreekreactie B9 Voorstander opvang asielzoekers op Visio terrein (privé persoon) Geanonimiseerd"
-    },
-    {
-      "date_bucket": "recent_past",
       "document_id": "huizen-document-27948",
       "document_type": "Overig",
       "meeting_date": "2026-11-24",
@@ -753,33 +773,33 @@
     },
     {
       "date_bucket": "recent_past",
-      "document_id": "huizen-document-27946",
+      "document_id": "huizen-document-27943",
       "document_type": "Overig",
       "meeting_date": "2026-11-24",
       "publication_date": "2026-11-24",
-      "source_id": "27946",
+      "source_id": "27943",
       "suspected_reason": "no_exposed_relation_in_current_relation_exports",
-      "title": "Inspreekreactie B14 Bezwaren Vista locatie (privé persoon) Geanonimiseerd"
+      "title": "Inspreekreactie B11 Kansrijk versus kansarm (privé persoon) Geanonimiseerd"
     },
     {
       "date_bucket": "recent_past",
-      "document_id": "huizen-document-27944",
+      "document_id": "huizen-document-27913",
       "document_type": "Overig",
       "meeting_date": "2026-11-24",
       "publication_date": "2026-11-24",
-      "source_id": "27944",
+      "source_id": "27913",
       "suspected_reason": "no_exposed_relation_in_current_relation_exports",
-      "title": "Inspreekreactie B12 Bezwaar opvanglocatie Visio (privé persoon) Geanonimiseerd"
+      "title": "Verzoek commissiebehandeling de heer Kleinjan (FvD) over Mededeling wethouder Boom over verkeersoplossing gebiedsontwikkeling De Wolfskamer"
     },
     {
       "date_bucket": "recent_past",
-      "document_id": "huizen-document-27910",
+      "document_id": "huizen-document-27912",
       "document_type": "Overig",
       "meeting_date": "2026-11-24",
       "publication_date": "2026-11-24",
-      "source_id": "27910",
+      "source_id": "27912",
       "suspected_reason": "no_exposed_relation_in_current_relation_exports",
-      "title": "Verzoek commissiebehandeling mevrouw Okkema (Gemeente Belangen Huizen) over Mededeling wethouder Boom over Reacties op concept-masterplan Holleblok op website"
+      "title": "Inspreekreactie B1 Haalbaarheids-draagvlakonderzoek voor een Huis van Huizen (privé personen) Geanonimiseerd"
     },
     {
       "date_bucket": "recent_past",
@@ -793,13 +813,13 @@
     },
     {
       "date_bucket": "recent_past",
-      "document_id": "huizen-document-27885",
-      "document_type": "Overig",
+      "document_id": "huizen-document-27887",
+      "document_type": "Vragen van raadsleden",
       "meeting_date": "2026-11-24",
       "publication_date": "2026-11-24",
-      "source_id": "27885",
+      "source_id": "27887",
       "suspected_reason": "no_exposed_relation_in_current_relation_exports",
-      "title": "Verzoek commissiebehandeling mevrouw Van Deutekom (CDA) over Mededeling wethouder Boom over verkeersoplossing gebiedsontwikkeling De Wolfskamer"
+      "title": "Commissievragen mevrouw Van Kempen (PIT Huizen) over Voortgang uitvoering motie M1 Privacy en digitale veiligheid op straat"
     },
     {
       "date_bucket": "recent_past",
@@ -883,26 +903,6 @@
     },
     {
       "date_bucket": "recent_past",
-      "document_id": "huizen-document-27835",
-      "document_type": "Overig",
-      "meeting_date": "2026-11-19",
-      "publication_date": "2026-11-19",
-      "source_id": "27835",
-      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
-      "title": "Verzoek commissiebehandeling mevrouw Leeuwin (PRO Huizen) ingekomen brief A1 ABM raad 5-11-2026 over Nota Kansen met het uitdaagrecht"
-    },
-    {
-      "date_bucket": "recent_past",
-      "document_id": "huizen-document-27832",
-      "document_type": "Toezeggingen",
-      "meeting_date": "2026-11-19",
-      "publication_date": "2026-11-19",
-      "source_id": "27832",
-      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
-      "title": "Toezeggingenlijst"
-    },
-    {
-      "date_bucket": "recent_past",
       "document_id": "huizen-document-27831",
       "document_type": "Toezeggingen",
       "meeting_date": "2026-11-19",
@@ -910,16 +910,6 @@
       "source_id": "27831",
       "suspected_reason": "no_exposed_relation_in_current_relation_exports",
       "title": "Toezeggingenlijst"
-    },
-    {
-      "date_bucket": "recent_past",
-      "document_id": "huizen-document-27827",
-      "document_type": "Mededelingen",
-      "meeting_date": "2026-11-17",
-      "publication_date": "2026-11-17",
-      "source_id": "27827",
-      "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "4. Mededeling wethouder Rebel over Uitslag definitief draagvlakonderzoek BIZ (2027 – 2031)"
     },
     {
       "date_bucket": "recent_past",
@@ -963,16 +953,6 @@
     },
     {
       "date_bucket": "recent_past",
-      "document_id": "huizen-document-27811",
-      "document_type": "Mededelingen",
-      "meeting_date": "2026-11-13",
-      "publication_date": "2026-11-13",
-      "source_id": "27811",
-      "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "3. Mededeling wethouders Van der Kleij en Van Werven over Prognoses sociaal domein 2026 Q4"
-    },
-    {
-      "date_bucket": "recent_past",
       "document_id": "huizen-document-27807",
       "document_type": "Overig",
       "meeting_date": "2026-11-13",
@@ -1013,36 +993,16 @@
     },
     {
       "date_bucket": "recent_past",
-      "document_id": "huizen-document-27795",
-      "document_type": "Resumé ABM",
+      "document_id": "huizen-document-27798",
+      "document_type": "Resumé gecombineerde commissies",
       "meeting_date": "2026-11-12",
       "publication_date": "2026-11-12",
-      "source_id": "27795",
+      "source_id": "27798",
       "suspected_reason": "no_exposed_relation_in_current_relation_exports",
-      "title": "Resumé ABM 22 oktober 2026"
+      "title": "Resumé openbare commissievergadering Gecombineerde Commissie 8 oktober 2026"
     },
     {
-      "date_bucket": "recent_past",
-      "document_id": "huizen-document-27518",
-      "document_type": "Mededelingen",
-      "meeting_date": "2026-11-12",
-      "publication_date": "2026-11-12",
-      "source_id": "27518",
-      "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "1. Mededeling burgemeester Ferraro over Subsidie politieke partijen"
-    },
-    {
-      "date_bucket": "recent_past",
-      "document_id": "huizen-document-27207",
-      "document_type": "Overig",
-      "meeting_date": "2026-11-12",
-      "publication_date": "2026-11-12",
-      "source_id": "27207",
-      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
-      "title": "Maandelijks MRA Raads- en Statenleden Bericht (editie 108)"
-    },
-    {
-      "date_bucket": "recent_past",
+      "date_bucket": "historical",
       "document_id": "huizen-document-28098",
       "document_type": "Resumé Fysiek Domein",
       "meeting_date": "2026-11-11",
@@ -1052,34 +1012,14 @@
       "title": "Resumé Sociaal Domein 20 oktober 2026 (geanonimiseerd)"
     },
     {
-      "date_bucket": "recent_past",
-      "document_id": "huizen-document-27773",
-      "document_type": "Besluit",
+      "date_bucket": "historical",
+      "document_id": "huizen-document-27782",
+      "document_type": "Vragen van raadsleden",
       "meeting_date": "2026-11-11",
       "publication_date": "2026-11-11",
-      "source_id": "27773",
+      "source_id": "27782",
       "suspected_reason": "no_exposed_relation_in_current_relation_exports",
-      "title": "Besluitblad 8 - Actualisering meerjarenonderhouds- en investeringsplan speelplaatsen 2026"
-    },
-    {
-      "date_bucket": "historical",
-      "document_id": "huizen-document-27753",
-      "document_type": "Collegevoorstel (BBV)",
-      "meeting_date": "2026-11-09",
-      "publication_date": "2026-11-09",
-      "source_id": "27753",
-      "suspected_reason": "public_document_from_non_public_college_or_internal_session",
-      "title": "Besluit"
-    },
-    {
-      "date_bucket": "historical",
-      "document_id": "huizen-document-27752",
-      "document_type": "Collegevoorstel (BBV)",
-      "meeting_date": "2026-11-09",
-      "publication_date": "2026-11-09",
-      "source_id": "27752",
-      "suspected_reason": "public_document_from_non_public_college_or_internal_session",
-      "title": "Besluit"
+      "title": "Commissievragen mevrouw Van den Berge (PRO Huizen) over Zorgfraude algemeen en in de jeugdzorg specifiek"
     },
     {
       "date_bucket": "historical",
@@ -1088,6 +1028,16 @@
       "meeting_date": "2026-11-09",
       "publication_date": "2026-11-09",
       "source_id": "27751",
+      "suspected_reason": "public_document_from_non_public_college_or_internal_session",
+      "title": "Besluit"
+    },
+    {
+      "date_bucket": "historical",
+      "document_id": "huizen-document-27750",
+      "document_type": "Collegevoorstel (BBV)",
+      "meeting_date": "2026-11-09",
+      "publication_date": "2026-11-09",
+      "source_id": "27750",
       "suspected_reason": "public_document_from_non_public_college_or_internal_session",
       "title": "Besluit"
     },
@@ -1123,6 +1073,16 @@
     },
     {
       "date_bucket": "historical",
+      "document_id": "huizen-document-27731",
+      "document_type": "Amendementen",
+      "meeting_date": "2026-11-05",
+      "publication_date": "2026-11-05",
+      "source_id": "27731",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "Amendement A2 2026-11-5 FVD Aanvullende verzoeken in de zienswijze op de 1e begrotingswijziging 2026 VRGV INGETROKKEN"
+    },
+    {
+      "date_bucket": "historical",
       "document_id": "huizen-document-27730",
       "document_type": "Amendementen",
       "meeting_date": "2026-11-05",
@@ -1153,33 +1113,13 @@
     },
     {
       "date_bucket": "historical",
-      "document_id": "huizen-document-27723",
+      "document_id": "huizen-document-27719",
       "document_type": "Moties",
       "meeting_date": "2026-11-05",
       "publication_date": "2026-11-05",
-      "source_id": "27723",
+      "source_id": "27719",
       "suspected_reason": "no_exposed_relation_in_current_relation_exports",
-      "title": "Besluitblad en Motie M9 5-11-2026 FvD Vista afzonderlijk behandelen zorgvuldige afweging van woningbouw, sport, groen en leefbaarheid"
-    },
-    {
-      "date_bucket": "historical",
-      "document_id": "huizen-document-27720",
-      "document_type": "Moties",
-      "meeting_date": "2026-11-05",
-      "publication_date": "2026-11-05",
-      "source_id": "27720",
-      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
-      "title": "Motie M 6 2026-11-5 PRO Toevoegen Lumen Lucent-gebouw aan de shortlist voor nader onderzoek naar asielopvang INGETROKKEN"
-    },
-    {
-      "date_bucket": "historical",
-      "document_id": "huizen-document-27716",
-      "document_type": "Moties",
-      "meeting_date": "2026-11-05",
-      "publication_date": "2026-11-05",
-      "source_id": "27716",
-      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
-      "title": "Besluitblad en Motie M2 5-11-2026 PIT Participatie bij asielopvang"
+      "title": "Besluitblad en Motie M5 5-11-2026 PIT Waarborgen veiligheid en ontwikkelingskansen van kinderen in de opvang Huizen"
     },
     {
       "date_bucket": "historical",
@@ -1200,6 +1140,16 @@
       "source_id": "27686",
       "suspected_reason": "no_exposed_relation_in_current_relation_exports",
       "title": "B126 Vragen over de Vista-locatie als kansrijke locatie (prive persoon) Geanonimiseerd"
+    },
+    {
+      "date_bucket": "historical",
+      "document_id": "huizen-document-27681",
+      "document_type": "Mededelingen",
+      "meeting_date": "2026-11-05",
+      "publication_date": "2026-11-05",
+      "source_id": "27681",
+      "suspected_reason": "standalone_registry_or_correspondence_document",
+      "title": "Mededeling wethouder Van Werven verzoek om uitstel behandeling raadsvoorstel ‘Beleidskader opvang vluchtelingen en locatiekeuze’ tot 10 december 2026"
     },
     {
       "date_bucket": "historical",
@@ -1233,23 +1183,63 @@
     },
     {
       "date_bucket": "historical",
-      "document_id": "huizen-document-27634",
-      "document_type": "Overig",
+      "document_id": "huizen-document-27633",
+      "document_type": "Ingekomen stuk",
       "meeting_date": "2026-11-04",
       "publication_date": "2026-11-04",
-      "source_id": "27634",
-      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "source_id": "27633",
+      "suspected_reason": "standalone_registry_or_correspondence_document",
       "title": "B124 Bezwaar aanwijzing Visio locatie voor asielopvang (diverse privé personen) Geanonimiseerd"
     },
     {
       "date_bucket": "historical",
-      "document_id": "huizen-document-27577",
-      "document_type": "Ingekomen stuk",
+      "document_id": "huizen-document-27625",
+      "document_type": "Vragen van raadsleden",
       "meeting_date": "2026-11-03",
       "publication_date": "2026-11-03",
-      "source_id": "27577",
-      "suspected_reason": "standalone_registry_or_correspondence_document",
+      "source_id": "27625",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "Raadsvragen mevrouw Leeuwin (Pro Huizen) en mevrouw Van Deutekom (CDA) over Herbestemming monumentale kap BNI"
+    },
+    {
+      "date_bucket": "historical",
+      "document_id": "huizen-document-27589",
+      "document_type": "Overig",
+      "meeting_date": "2026-11-03",
+      "publication_date": "2026-11-03",
+      "source_id": "27589",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
       "title": "B120 Concentratie opvang kantoorlocatie Huizermaatweg (privé persoon)_Geanonimiseerd"
+    },
+    {
+      "date_bucket": "historical",
+      "document_id": "huizen-document-27585",
+      "document_type": "Overig",
+      "meeting_date": "2026-11-03",
+      "publication_date": "2026-11-03",
+      "source_id": "27585",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "B123 Nee tegen opvanglocatie Goede Herderkerk (2 verschillende privé personen)_Geanonimiseerd"
+    },
+    {
+      "date_bucket": "historical",
+      "document_id": "huizen-document-27583",
+      "document_type": "Overig",
+      "meeting_date": "2026-11-03",
+      "publication_date": "2026-11-03",
+      "source_id": "27583",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "B122 Bezwaar opvanglocatie achterterrein van Koninklijke Visio (Amersfoortsestraatweg 180) (privé persoon)_Geanonimiseerd"
+    },
+    {
+      "date_bucket": "historical",
+      "document_id": "huizen-document-27582",
+      "document_type": "Overig",
+      "meeting_date": "2026-11-03",
+      "publication_date": "2026-11-03",
+      "source_id": "27582",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "B121 Bezwaar tegen aanwijzing van de Goede Herderkerk (privé persoon)_Geanonimiseerd"
     },
     {
       "date_bucket": "historical",
@@ -1263,23 +1253,33 @@
     },
     {
       "date_bucket": "historical",
-      "document_id": "huizen-document-27571",
-      "document_type": "Ingekomen stuk",
+      "document_id": "huizen-document-27569",
+      "document_type": "Vragen van raadsleden",
       "meeting_date": "2026-11-03",
       "publication_date": "2026-11-03",
-      "source_id": "27571",
-      "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "B4 Verzoek opheldering participatie en parkeermaatregelen bij herontwikkeling Blokkerpanden (Privé personen) geanonimiseerd"
+      "source_id": "27569",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "Beantwoording schriftelijke vragen mevrouw Loenen (VVD) over agendapunt Beleidskader opvang vluchtelingen en locatiekeuze"
     },
     {
       "date_bucket": "historical",
-      "document_id": "huizen-document-27539",
+      "document_id": "huizen-document-27566",
+      "document_type": "Mededelingen",
+      "meeting_date": "2026-11-03",
+      "publication_date": "2026-11-03",
+      "source_id": "27566",
+      "suspected_reason": "standalone_registry_or_correspondence_document",
+      "title": "Mededeling wethouder Boom over Integrale herontwikkeling Kerkstraat 2 – 18 Blokkerpand (geanonimiseerd)"
+    },
+    {
+      "date_bucket": "historical",
+      "document_id": "huizen-document-27537",
       "document_type": "Ingekomen stuk",
       "meeting_date": "2026-10-30",
       "publication_date": "2026-10-30",
-      "source_id": "27539",
+      "source_id": "27537",
       "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "B115 Reactie op kansrijke locaties de Goede Herderkerk (Privé persoon)_Geanonimiseerd"
+      "title": "B117 Zienswijze mogelijke aanwijzing Visio-locatie voor asielopvang (privé persoon) Geanonimiseerd"
     },
     {
       "date_bucket": "historical",
@@ -1293,6 +1293,16 @@
     },
     {
       "date_bucket": "historical",
+      "document_id": "huizen-document-27522",
+      "document_type": "Overig",
+      "meeting_date": "2026-10-30",
+      "publication_date": "2026-10-30",
+      "source_id": "27522",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "Beantwoording vragen mevrouw van Deutekom (CDA) m.b.t. enquete Vinger aan de pols"
+    },
+    {
+      "date_bucket": "historical",
       "document_id": "huizen-document-27515",
       "document_type": "Overig",
       "meeting_date": "2026-10-30",
@@ -1300,6 +1310,36 @@
       "source_id": "27515",
       "suspected_reason": "no_exposed_relation_in_current_relation_exports",
       "title": "Ingekomen stukken raad (week 44)"
+    },
+    {
+      "date_bucket": "historical",
+      "document_id": "huizen-document-27514",
+      "document_type": "Raadsvoorstel",
+      "meeting_date": "2026-10-30",
+      "publication_date": "2026-10-30",
+      "source_id": "27514",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "Raadsvoorstel Ingekomen stukken"
+    },
+    {
+      "date_bucket": "historical",
+      "document_id": "huizen-document-27462",
+      "document_type": "Ingekomen stuk",
+      "meeting_date": "2026-10-30",
+      "publication_date": "2026-10-30",
+      "source_id": "27462",
+      "suspected_reason": "standalone_registry_or_correspondence_document",
+      "title": "B113 Kansrijke locatie Huizermaatweg Gooierserf (privé persoon)_Geanonimiseerd"
+    },
+    {
+      "date_bucket": "historical",
+      "document_id": "huizen-document-27459",
+      "document_type": "Ingekomen stuk",
+      "meeting_date": "2026-10-30",
+      "publication_date": "2026-10-30",
+      "source_id": "27459",
+      "suspected_reason": "standalone_registry_or_correspondence_document",
+      "title": "B110 Kansrijke locaties Huizermaatweg Gooierserg toevoeging Huizermaatweg 560 (privé personen) Geanonimiseerd"
     },
     {
       "date_bucket": "historical",
@@ -1313,6 +1353,16 @@
     },
     {
       "date_bucket": "historical",
+      "document_id": "huizen-document-27449",
+      "document_type": "Overzicht stand van zaken",
+      "meeting_date": "2026-10-30",
+      "publication_date": "2026-10-30",
+      "source_id": "27449",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "Overzicht stand van zaken uitwerking initatiefvoorstellen en moties"
+    },
+    {
+      "date_bucket": "historical",
       "document_id": "huizen-document-27448",
       "document_type": "Overzicht stand van zaken",
       "meeting_date": "2026-10-30",
@@ -1323,33 +1373,23 @@
     },
     {
       "date_bucket": "historical",
-      "document_id": "huizen-document-27446",
+      "document_id": "huizen-document-27444",
       "document_type": "Ingekomen stuk",
       "meeting_date": "2026-10-30",
       "publication_date": "2026-10-30",
-      "source_id": "27446",
+      "source_id": "27444",
       "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "A9 Tegengeluid scheepswerf speelveld (Privé persoon) geanonimiseerd"
+      "title": "A7 Bezwaar tegen uitbreiding speeltuin scheepswerf (Privé persoon) geanonimiseerd"
     },
     {
       "date_bucket": "historical",
-      "document_id": "huizen-document-27445",
+      "document_id": "huizen-document-27408",
       "document_type": "Ingekomen stuk",
       "meeting_date": "2026-10-30",
       "publication_date": "2026-10-30",
-      "source_id": "27445",
+      "source_id": "27408",
       "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "A8 Bezwaar uitbreiding speeltuin Scheepswerf (Privé persoon) geanonimiseerd"
-    },
-    {
-      "date_bucket": "historical",
-      "document_id": "huizen-document-27403",
-      "document_type": "Ingekomen stuk",
-      "meeting_date": "2026-10-30",
-      "publication_date": "2026-10-30",
-      "source_id": "27403",
-      "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "A4 Motie een aanval op één is een aanval op allen (Gemeenteraad Valkenburg aan de Geul) geanonimiseerd"
+      "title": "A8 Het belang van tijdige investeringen in gemeentelijke infrastructuur (Bouwend Nederland) geanonimiseerd"
     },
     {
       "date_bucket": "historical",
@@ -1373,13 +1413,23 @@
     },
     {
       "date_bucket": "historical",
-      "document_id": "huizen-document-27379",
+      "document_id": "huizen-document-27378",
       "document_type": "Ingekomen stuk",
       "meeting_date": "2026-10-30",
       "publication_date": "2026-10-30",
-      "source_id": "27379",
+      "source_id": "27378",
       "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "B99 Reactie op de inspreeksessie 20 oktober 2026 Visio locatie (privé persoon) geanonimiseerd"
+      "title": "B104 Nee tegen 6 locaties in Huizen (Privé persoon) geanonimiseerd"
+    },
+    {
+      "date_bucket": "historical",
+      "document_id": "huizen-document-27377",
+      "document_type": "Ingekomen stuk",
+      "meeting_date": "2026-10-30",
+      "publication_date": "2026-10-30",
+      "source_id": "27377",
+      "suspected_reason": "standalone_registry_or_correspondence_document",
+      "title": "B105 Nee tegen 3 locaties Huizermaatweg Gooierserf (privé persoon) geanonimiseerd"
     },
     {
       "date_bucket": "historical",
@@ -1393,36 +1443,6 @@
     },
     {
       "date_bucket": "historical",
-      "document_id": "huizen-document-27369",
-      "document_type": "Ingekomen stuk",
-      "meeting_date": "2026-10-30",
-      "publication_date": "2026-10-30",
-      "source_id": "27369",
-      "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "B100 Nee tegen opvang Goede Herderkerk (17 privé personen) geanonimiseerd"
-    },
-    {
-      "date_bucket": "historical",
-      "document_id": "huizen-document-27367",
-      "document_type": "Ingekomen stuk",
-      "meeting_date": "2026-10-30",
-      "publication_date": "2026-10-30",
-      "source_id": "27367",
-      "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "B102 Nee tegen 5 opvanglocaties Huizen (Privé persoon) geanonimiseerd"
-    },
-    {
-      "date_bucket": "historical",
-      "document_id": "huizen-document-27320",
-      "document_type": "Ingekomen stuk",
-      "meeting_date": "2026-10-30",
-      "publication_date": "2026-10-30",
-      "source_id": "27320",
-      "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "B94 Kansrijke asiellocaties algemeen (privé persoon) geanonimiseerd"
-    },
-    {
-      "date_bucket": "historical",
       "document_id": "huizen-document-27311",
       "document_type": "Ingekomen stuk",
       "meeting_date": "2026-10-30",
@@ -1433,23 +1453,13 @@
     },
     {
       "date_bucket": "historical",
-      "document_id": "huizen-document-27302",
+      "document_id": "huizen-document-27285",
       "document_type": "Ingekomen stuk",
       "meeting_date": "2026-10-30",
       "publication_date": "2026-10-30",
-      "source_id": "27302",
+      "source_id": "27285",
       "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "B90 Reactie op extra locatie Huizermaatweg (pivé persoon) geanonimiseerd"
-    },
-    {
-      "date_bucket": "historical",
-      "document_id": "huizen-document-27296",
-      "document_type": "Ingekomen stuk",
-      "meeting_date": "2026-10-30",
-      "publication_date": "2026-10-30",
-      "source_id": "27296",
-      "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "B89 Kansrijke opvangplekken Huizermaatweg en Gooierserf (privé persoon) geanonimiseerd"
+      "title": "B86 Vluchtelingen opvang Huizermaatweg Gooierserf (Privé persoon) geanonimiseerd"
     },
     {
       "date_bucket": "historical",
@@ -1483,23 +1493,13 @@
     },
     {
       "date_bucket": "historical",
-      "document_id": "huizen-document-27231",
+      "document_id": "huizen-document-27202",
       "document_type": "Ingekomen stuk",
       "meeting_date": "2026-10-30",
       "publication_date": "2026-10-30",
-      "source_id": "27231",
+      "source_id": "27202",
       "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "B77 Zorgen vluchtelingenopvang gebrek aan inspraak, transparantie en bestuurlijke verantwoordelijkheid (privé persoon) geanonimiseerd"
-    },
-    {
-      "date_bucket": "historical",
-      "document_id": "huizen-document-27203",
-      "document_type": "Ingekomen stuk",
-      "meeting_date": "2026-10-30",
-      "publication_date": "2026-10-30",
-      "source_id": "27203",
-      "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "B73 Opvang van asielzoekers Goede Herderkerk (Privé persoon) geanonimiseerd"
+      "title": "B72 Opvang locatie Visio (Privé persoon) geanonimiseerd"
     },
     {
       "date_bucket": "historical",
@@ -1513,16 +1513,6 @@
     },
     {
       "date_bucket": "historical",
-      "document_id": "huizen-document-27154",
-      "document_type": "Ingekomen stuk",
-      "meeting_date": "2026-10-30",
-      "publication_date": "2026-10-30",
-      "source_id": "27154",
-      "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "B64 Visio locatie niet geschikt voor opvang (Privé persoon) geanonimiseerd"
-    },
-    {
-      "date_bucket": "historical",
       "document_id": "huizen-document-27151",
       "document_type": "Ingekomen stuk",
       "meeting_date": "2026-10-30",
@@ -1533,33 +1523,13 @@
     },
     {
       "date_bucket": "historical",
-      "document_id": "huizen-document-27145",
+      "document_id": "huizen-document-27076",
       "document_type": "Ingekomen stuk",
       "meeting_date": "2026-10-30",
       "publication_date": "2026-10-30",
-      "source_id": "27145",
+      "source_id": "27076",
       "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "B62 Omwonende opvanglokatie (Privé persoon) geanonimiseerd"
-    },
-    {
-      "date_bucket": "historical",
-      "document_id": "huizen-document-27140",
-      "document_type": "Ingekomen stuk",
-      "meeting_date": "2026-10-30",
-      "publication_date": "2026-10-30",
-      "source_id": "27140",
-      "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "B59 Bezwaren tegen aanwijzing Visio-locatie (Privé persoon) geanonimiseerd"
-    },
-    {
-      "date_bucket": "historical",
-      "document_id": "huizen-document-27079",
-      "document_type": "Ingekomen stuk",
-      "meeting_date": "2026-10-30",
-      "publication_date": "2026-10-30",
-      "source_id": "27079",
-      "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "B42 Reactie_Visio AW en VN (Privé persoon) geanonimiseerd"
+      "title": "B39 Bezwaaradvies t.a.v. vaststelling beleidskader opvang vluchtelingen en locatiekeuze (Privé persoon) geanonimiseerd"
     },
     {
       "date_bucket": "historical",
@@ -1573,6 +1543,16 @@
     },
     {
       "date_bucket": "historical",
+      "document_id": "huizen-document-27070",
+      "document_type": "Ingekomen stuk",
+      "meeting_date": "2026-10-30",
+      "publication_date": "2026-10-30",
+      "source_id": "27070",
+      "suspected_reason": "standalone_registry_or_correspondence_document",
+      "title": "B43 Brief omwonende kansrijke locaties van 8 oktober 2026 Goede Herderkerk (Privé persoon) geanonimiseerd"
+    },
+    {
+      "date_bucket": "historical",
       "document_id": "huizen-document-27033",
       "document_type": "Ingekomen stuk",
       "meeting_date": "2026-10-30",
@@ -1580,26 +1560,6 @@
       "source_id": "27033",
       "suspected_reason": "standalone_registry_or_correspondence_document",
       "title": "B34 Reactie Visio (Privé persoon) geanonimiseerd"
-    },
-    {
-      "date_bucket": "historical",
-      "document_id": "huizen-document-27030",
-      "document_type": "Ingekomen stuk",
-      "meeting_date": "2026-10-30",
-      "publication_date": "2026-10-30",
-      "source_id": "27030",
-      "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "B31 Reactie mogelijke tijdelijke woningbouw Vista-grond naast de sportvelden van BSV De Zuidvogels (Privé persoon) Geanonimiseerd"
-    },
-    {
-      "date_bucket": "historical",
-      "document_id": "huizen-document-26991",
-      "document_type": "Ingekomen stuk",
-      "meeting_date": "2026-10-30",
-      "publication_date": "2026-10-30",
-      "source_id": "26991",
-      "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "B30 Bezwaar aanwijzing Vista-locatie als kansrijke locatie voor tijdelijke woningbouw (Privé persoon) geanonimiseerd"
     },
     {
       "date_bucket": "historical",
@@ -1613,23 +1573,13 @@
     },
     {
       "date_bucket": "historical",
-      "document_id": "huizen-document-26954",
+      "document_id": "huizen-document-26935",
       "document_type": "Ingekomen stuk",
       "meeting_date": "2026-10-30",
       "publication_date": "2026-10-30",
-      "source_id": "26954",
+      "source_id": "26935",
       "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "B23 visie asiel aanwijslokaties Goede Herderkerk (Privé personen) geanonimiseerd"
-    },
-    {
-      "date_bucket": "historical",
-      "document_id": "huizen-document-26934",
-      "document_type": "Ingekomen stuk",
-      "meeting_date": "2026-10-30",
-      "publication_date": "2026-10-30",
-      "source_id": "26934",
-      "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "A5 Regionale samenwerking Mobiliteit (Provincie Noord-Holland) geanonimiseerd"
+      "title": "A6 Kleine kerncentrales (WISE Nederland) geanonimiseerd"
     },
     {
       "date_bucket": "historical",
@@ -1643,6 +1593,16 @@
     },
     {
       "date_bucket": "historical",
+      "document_id": "huizen-document-26905",
+      "document_type": "Ingekomen stuk",
+      "meeting_date": "2026-10-30",
+      "publication_date": "2026-10-30",
+      "source_id": "26905",
+      "suspected_reason": "standalone_registry_or_correspondence_document",
+      "title": "B15 Zienswijze opvanglocatie Goede Herderkerk -capaciteit, leefbaarheid en locatiekeuze (Privé persoon) Geanonimiseerd"
+    },
+    {
+      "date_bucket": "historical",
       "document_id": "huizen-document-26894",
       "document_type": "Ingekomen stuk",
       "meeting_date": "2026-10-30",
@@ -1653,43 +1613,53 @@
     },
     {
       "date_bucket": "historical",
-      "document_id": "huizen-document-26873",
+      "document_id": "huizen-document-26858",
       "document_type": "Ingekomen stuk",
       "meeting_date": "2026-10-30",
       "publication_date": "2026-10-30",
-      "source_id": "26873",
+      "source_id": "26858",
       "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "B10 Inspraakreactie inzake Beleidskader Vluchtelingenopvang Locatie De Goede Herderkerk (Privé persoon) Geanonimiseerd"
+      "title": "B8 Aanmeldingsbrief over opvanglocaties kantorengebied Huizermaatweg (privé persoon) Geanonimiseerd"
     },
     {
       "date_bucket": "historical",
-      "document_id": "huizen-document-26854",
+      "document_id": "huizen-document-26848",
       "document_type": "Ingekomen stuk",
       "meeting_date": "2026-10-30",
       "publication_date": "2026-10-30",
-      "source_id": "26854",
+      "source_id": "26848",
       "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "B7 Visio-locatie gevolgen voor Bussum en afstemming met Gooise Meren (privé persoon) Geanonimiseerd"
+      "title": "B6 Zorg omtrent de voorgenomen opvang van vluchtelingen en bouwlocaties in Huizen (privé persoon) Geanonimiseerd"
     },
     {
       "date_bucket": "historical",
-      "document_id": "huizen-document-26794",
-      "document_type": "Bijlage",
+      "document_id": "huizen-document-26834",
+      "document_type": "Ingekomen stuk",
       "meeting_date": "2026-10-30",
       "publication_date": "2026-10-30",
-      "source_id": "26794",
-      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
-      "title": "Bijlage 1.8 B - Taxatierapport Kerkstraat 2 (Geanonimiseerd)"
+      "source_id": "26834",
+      "suspected_reason": "standalone_registry_or_correspondence_document",
+      "title": "B3 Ernstige zorgen en bezwaren omtrent mogelijke locatie voor AZC aan de Huizermaatweg en het Gooierserf (privé persoon)Geanonimiseerd"
     },
     {
       "date_bucket": "historical",
-      "document_id": "huizen-document-26793",
-      "document_type": "Bijlage",
+      "document_id": "huizen-document-26820",
+      "document_type": "Ingekomen stuk",
       "meeting_date": "2026-10-30",
       "publication_date": "2026-10-30",
-      "source_id": "26793",
-      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
-      "title": "Bijlage 1.8 A - Taxatierapport Grondpercelen (Geanonimiseerd)"
+      "source_id": "26820",
+      "suspected_reason": "standalone_registry_or_correspondence_document",
+      "title": "A4 Thermische opslag binnen lokaal energiebeleid (Newton Energy Solutions) Geanonimiseerd"
+    },
+    {
+      "date_bucket": "historical",
+      "document_id": "huizen-document-26799",
+      "document_type": "Ingekomen stuk",
+      "meeting_date": "2026-10-30",
+      "publication_date": "2026-10-30",
+      "source_id": "26799",
+      "suspected_reason": "standalone_registry_or_correspondence_document",
+      "title": "A5 Sociaal Jaarverslag 2025 platform cannabisondernemingen en uitnodiging Congres 2026 (PCN bestuur) Geanonimiseerd"
     },
     {
       "date_bucket": "historical",
@@ -1703,13 +1673,43 @@
     },
     {
       "date_bucket": "historical",
-      "document_id": "huizen-document-26783",
+      "document_id": "huizen-document-26789",
+      "document_type": "Bijlage",
+      "meeting_date": "2026-10-30",
+      "publication_date": "2026-10-30",
+      "source_id": "26789",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "bijlage 1.5 - LIOR 2.0 d.d. 5 december 2025 (Geanonimiseerd)"
+    },
+    {
+      "date_bucket": "historical",
+      "document_id": "huizen-document-26786",
       "document_type": "Ingekomen stuk",
       "meeting_date": "2026-10-30",
       "publication_date": "2026-10-30",
-      "source_id": "26783",
+      "source_id": "26786",
       "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "B3 Aanvullende vragen over kwetsbaarheid van het OV in Huizen (Privé persoon) Geanonimiseerd"
+      "title": "B1 Formele klacht inzake het faciliteren van een politieke actie bij het gemeentehuis van Huizen (Privé persoon) geanonimiseerd"
+    },
+    {
+      "date_bucket": "historical",
+      "document_id": "huizen-document-26776",
+      "document_type": "Bijlage",
+      "meeting_date": "2026-10-30",
+      "publication_date": "2026-10-30",
+      "source_id": "26776",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "bijlage 1.2 BLVC plan d.d. 18 september 2026 (Geanonimiseerd)"
+    },
+    {
+      "date_bucket": "historical",
+      "document_id": "huizen-document-26747",
+      "document_type": "Bijlage",
+      "meeting_date": "2026-10-30",
+      "publication_date": "2026-10-30",
+      "source_id": "26747",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "bijlage 1.6 - Verkooptekening stroken grond"
     },
     {
       "date_bucket": "historical",
@@ -1723,6 +1723,16 @@
     },
     {
       "date_bucket": "historical",
+      "document_id": "huizen-document-26742",
+      "document_type": "Bijlage",
+      "meeting_date": "2026-10-30",
+      "publication_date": "2026-10-30",
+      "source_id": "26742",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "bijlage 2-Het-Bouwplan-boekwerk-27-mei-2026 goedkeuring CRK"
+    },
+    {
+      "date_bucket": "historical",
       "document_id": "huizen-document-26731",
       "document_type": "Bijlage",
       "meeting_date": "2026-10-30",
@@ -1730,6 +1740,16 @@
       "source_id": "26731",
       "suspected_reason": "no_exposed_relation_in_current_relation_exports",
       "title": "Bijlage 1 Aanbiedingsbrief burap 2026 VRGV en 1e begrotingswijziging 2026 (geanonimiseerd)"
+    },
+    {
+      "date_bucket": "historical",
+      "document_id": "huizen-document-26730",
+      "document_type": "Bijlage",
+      "meeting_date": "2026-10-30",
+      "publication_date": "2026-10-30",
+      "source_id": "26730",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "Bijalge 2 Burap 2026 VRGV"
     },
     {
       "date_bucket": "historical",
@@ -1743,13 +1763,43 @@
     },
     {
       "date_bucket": "historical",
-      "document_id": "huizen-document-26690",
-      "document_type": "Raadsvoorstel",
+      "document_id": "huizen-document-26713",
+      "document_type": "Ingekomen stuk",
       "meeting_date": "2026-10-30",
       "publication_date": "2026-10-30",
-      "source_id": "26690",
+      "source_id": "26713",
+      "suspected_reason": "standalone_registry_or_correspondence_document",
+      "title": "A4 Discriminatie van Sinti, Roma en reizigers (Nationale, Kinder en Veteranen ombudsman) geanonimiseerd"
+    },
+    {
+      "date_bucket": "historical",
+      "document_id": "huizen-document-26711",
+      "document_type": "Ingekomen stuk",
+      "meeting_date": "2026-10-30",
+      "publication_date": "2026-10-30",
+      "source_id": "26711",
+      "suspected_reason": "standalone_registry_or_correspondence_document",
+      "title": "B2 Samen de strijd tegen wegwerpplastic (Koninklijke Horeca Nederland) geanonimiseerd"
+    },
+    {
+      "date_bucket": "historical",
+      "document_id": "huizen-document-26696",
+      "document_type": "Bijlage",
+      "meeting_date": "2026-10-30",
+      "publication_date": "2026-10-30",
+      "source_id": "26696",
       "suspected_reason": "no_exposed_relation_in_current_relation_exports",
-      "title": "Raadsvoorstel Toetreding gemeente Eemnes tot de Gemeenschappelijke regeling Gemeentebelastingen Huizen, Blaricum en Laren"
+      "title": "Bijlage 5 Raadsbesluit Eemnes, geen zienswijze (Geanonimiseerd)"
+    },
+    {
+      "date_bucket": "historical",
+      "document_id": "huizen-document-26695",
+      "document_type": "Bijlage",
+      "meeting_date": "2026-10-30",
+      "publication_date": "2026-10-30",
+      "source_id": "26695",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "Bijlage 4 Raadsbesluit Laren, geen zienswijze (Geanonimiseerd)"
     },
     {
       "date_bucket": "historical",
@@ -1760,16 +1810,6 @@
       "source_id": "26687",
       "suspected_reason": "standalone_registry_or_correspondence_document",
       "title": "A3 Veiligheid fietsers Stad en Lande (Privé persoon) geanonimiseerd"
-    },
-    {
-      "date_bucket": "historical",
-      "document_id": "huizen-document-26685",
-      "document_type": "Ingekomen stuk",
-      "meeting_date": "2026-10-30",
-      "publication_date": "2026-10-30",
-      "source_id": "26685",
-      "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "A2 Vervolgadvies concept-masterplan Herontwikkeling Holleblok (Klankbordgroep Herinrichting Holleblok) geanonimiseerd"
     },
     {
       "date_bucket": "historical",
@@ -1833,56 +1873,6 @@
     },
     {
       "date_bucket": "historical",
-      "document_id": "huizen-document-27451",
-      "document_type": "Mededelingen",
-      "meeting_date": "2026-10-29",
-      "publication_date": "2026-10-29",
-      "source_id": "27451",
-      "suspected_reason": "standalone_registry_or_correspondence_document",
-      "title": "1. Mededeling wethouder Van Werven over Verantwoordingsverslag digitale toegankelijkheid 2026"
-    },
-    {
-      "date_bucket": "historical",
-      "document_id": "huizen-document-27429",
-      "document_type": "Amendementen",
-      "meeting_date": "2026-10-28",
-      "publication_date": "2026-10-28",
-      "source_id": "27429",
-      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
-      "title": "Besluitblad + Amendement A6 28102026 CU SGP MJOP 2026 2030 infrastructuur en riool VERWORPEN"
-    },
-    {
-      "date_bucket": "historical",
-      "document_id": "huizen-document-27428",
-      "document_type": "Amendementen",
-      "meeting_date": "2026-10-28",
-      "publication_date": "2026-10-28",
-      "source_id": "27428",
-      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
-      "title": "Besluitblad + Amendement A5 28102026 SGP Grote projecten - kansen en risico's in kaart AANGENOMEN"
-    },
-    {
-      "date_bucket": "historical",
-      "document_id": "huizen-document-27425",
-      "document_type": "Moties",
-      "meeting_date": "2026-10-28",
-      "publication_date": "2026-10-28",
-      "source_id": "27425",
-      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
-      "title": "Besluitblad + Motie M3 28102026 SGP Uitbreiding speeltuin Scheepswerf VERWORPEN"
-    },
-    {
-      "date_bucket": "historical",
-      "document_id": "huizen-document-27424",
-      "document_type": "Amendementen",
-      "meeting_date": "2026-10-28",
-      "publication_date": "2026-10-28",
-      "source_id": "27424",
-      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
-      "title": "INGETROKKEN Amendement A4 28102026 FvD Weerstandsvermogen programmabegroting"
-    },
-    {
-      "date_bucket": "historical",
       "document_id": "huizen-document-27420",
       "document_type": "Moties",
       "meeting_date": "2026-10-28",
@@ -1913,13 +1903,13 @@
     },
     {
       "date_bucket": "historical",
-      "document_id": "huizen-document-27391",
+      "document_id": "huizen-document-27387",
       "document_type": "Overig",
       "meeting_date": "2026-10-27",
       "publication_date": "2026-10-27",
-      "source_id": "27391",
+      "source_id": "27387",
       "suspected_reason": "no_exposed_relation_in_current_relation_exports",
-      "title": "B104 Nee tegen 6 locaties in Huizen (Privé persoon) geanonimiseerd"
+      "title": "B106 Geen opvanglocatie Huizermaatweg 550 (privé persoon) geanonimiseerd"
     },
     {
       "date_bucket": "historical",
@@ -1963,6 +1953,16 @@
     },
     {
       "date_bucket": "historical",
+      "document_id": "huizen-document-27357",
+      "document_type": "Overig",
+      "meeting_date": "2026-10-27",
+      "publication_date": "2026-10-27",
+      "source_id": "27357",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "98. Toevoeging Building 560, Huizermaatweg 560-586 aan de lijst van te onderzoek locaties voor opvang (Bouwmaatschappij Amsterdam) geanonimiseerd"
+    },
+    {
+      "date_bucket": "historical",
       "document_id": "huizen-document-27353",
       "document_type": "Overig",
       "meeting_date": "2026-10-27",
@@ -1983,6 +1983,16 @@
     },
     {
       "date_bucket": "historical",
+      "document_id": "huizen-document-27349",
+      "document_type": "Overig",
+      "meeting_date": "2026-10-27",
+      "publication_date": "2026-10-27",
+      "source_id": "27349",
+      "suspected_reason": "no_exposed_relation_in_current_relation_exports",
+      "title": "103. Nee tegen 5 locaties Huizen (Prive persoon) geanonimiseerd"
+    },
+    {
+      "date_bucket": "historical",
       "document_id": "huizen-document-27347",
       "document_type": "Collegevoorstel (BBV)",
       "meeting_date": "2026-10-27",
@@ -1990,37 +2000,27 @@
       "source_id": "27347",
       "suspected_reason": "public_document_from_non_public_college_or_internal_session",
       "title": "Besluit"
-    },
-    {
-      "date_bucket": "historical",
-      "document_id": "huizen-document-27346",
-      "document_type": "Collegevoorstel (BBV)",
-      "meeting_date": "2026-10-27",
-      "publication_date": "2026-10-27",
-      "source_id": "27346",
-      "suspected_reason": "public_document_from_non_public_college_or_internal_session",
-      "title": "Besluit"
     }
   ],
-  "generated_at": "2026-12-11T19:54:50.642205Z",
+  "generated_at": "2026-12-12T18:37:53.707502Z",
   "summary": {
     "by_date_bucket": {
-      "historical": 7673,
-      "near_current": 53,
-      "recent_past": 53
+      "historical": 7680,
+      "near_current": 28,
+      "recent_past": 72
     },
     "by_document_type": {
       "Aankondiging toezicht (Inkomend)": 1,
-      "Aanvullende gegevens": 176,
+      "Aanvullende gegevens": 175,
       "Advies": 2,
-      "Advies (Intern)": 6,
+      "Advies (Intern)": 7,
       "Advies jaarverslag (Intern)": 2,
       "Advies ontbinding overeenkomst (Intern)": 1,
       "Advies verhuur pand (Intern)": 1,
-      "Agenda": 152,
-      "Amendementen": 87,
+      "Agenda": 155,
+      "Amendementen": 81,
       "Beantwoording door B&W (Uitgaand)": 7,
-      "Beleidsnota's Algemene dekkingsmiddelen en onvoorzien": 2,
+      "Beleidsnota's Algemene dekkingsmiddelen en onvoorzien": 3,
       "Beleidsnota's Programma 1": 3,
       "Beleidsnota's Programma 2": 5,
       "Beleidsnota's Programma 2 Openbare orde en veiligheid": 6,
@@ -2029,18 +2029,18 @@
       "Beleidsnota's Programma 5": 9,
       "Beleidsnota's Programma 6": 11,
       "Beschikking (Intern)": 1,
-      "Besluit": 475,
+      "Besluit": 477,
       "Besluit B&W (Intern)": 1,
       "Besluitenlijst (Intern)": 133,
-      "Besluitenlijst raad": 34,
+      "Besluitenlijst raad": 32,
       "Besluitenlijsten": 40,
       "Bezwaarschrift (Inkomend)": 1,
-      "Bijlage": 970,
+      "Bijlage": 977,
       "Brief besluit college (Uitgaand)": 3,
       "Burgemeestervoorstel (BBV)": 6,
       "Collegebesluit (Intern)": 13,
       "Collegevoorstel": 4,
-      "Collegevoorstel (BBV)": 954,
+      "Collegevoorstel (BBV)": 947,
       "Collegevoorstel (Intern)": 584,
       "Collegevoorstel B&W (Intern)": 1,
       "Collegevoorstel HBEL (BBV)": 13,
@@ -2051,22 +2051,22 @@
       "Document ter kennisname (Inkomend)": 143,
       "Evaluatie (Intern)": 1,
       "Financiële overzichten commissie": 24,
-      "Ingekomen stuk": 835,
+      "Ingekomen stuk": 834,
       "Inkoopopdracht (Intern)": 4,
       "Intern advies": 2,
       "Jaarverslag (Intern)": 3,
       "Jaarverslag concept (Intern)": 1,
       "Jaarverslag definitief (Intern)": 1,
       "Kennisgeving": 3,
-      "Kennisgeving (Inkomend)": 12,
+      "Kennisgeving (Inkomend)": 13,
       "Kennisgeving constatering overtreding (Uitgaand)": 1,
       "Kennisgeving van gemeenschappelijke regeling (Inkomend)": 3,
       "Klacht (Inkomend)": 3,
-      "Mededelingen": 505,
+      "Mededelingen": 503,
       "Melding (Intern)": 2,
-      "Memo": 17,
+      "Memo": 18,
       "Motie (Inkomend)": 2,
-      "Moties": 106,
+      "Moties": 104,
       "Nazending (Inkomend)": 1,
       "Notulen (Intern)": 1,
       "Notulen ABM": 9,
@@ -2078,7 +2078,7 @@
       "Omgevingswet": 13,
       "Onderzoeksstuk (Intern)": 2,
       "Opdracht (Intern)": 1,
-      "Overig": 934,
+      "Overig": 933,
       "Overig stuk inkomend": 3,
       "Overig stuk intern": 50,
       "Overzicht mededelingen (Intern)": 3,
@@ -2086,22 +2086,22 @@
       "Planning (Intern)": 1,
       "Principeverzoek bestemmingsplanwijziging (Inkomend)": 1,
       "Raadsbesluit": 30,
-      "Raadsvoorstel": 414,
+      "Raadsvoorstel": 416,
       "Raadsvoorstel (Intern)": 19,
       "Raadsvragen": 35,
       "Rapport (Intern)": 3,
       "Rapport van bevindingen (Inkomend)": 3,
       "Rapportage (Intern)": 4,
       "Resumé (intern)": 9,
-      "Resumé ABM": 31,
+      "Resumé ABM": 30,
       "Resumé Fysiek Domein": 40,
       "Resumé Sociaal Domein": 32,
-      "Resumé gecombineerde commissies": 10,
-      "Resumés": 91,
+      "Resumé gecombineerde commissies": 11,
+      "Resumés": 93,
       "Specificatie verzoek (Inkomend)": 1,
       "Stukken ter kennisname": 2,
       "Termijnagenda": 2,
-      "Toezeggingen": 64,
+      "Toezeggingen": 63,
       "Toezeggingenlijst (Intern)": 15,
       "Tussentijdse Rapportage (Intern)": 1,
       "Uitnodiging (Inkomend)": 1,
@@ -2125,16 +2125,16 @@
       "Voorstel definitieve bekostiging (Intern)": 1,
       "Voorstel planschadeovereenkomst (Intern)": 2,
       "Vraag van raadslid (Inkomend)": 1,
-      "Vragen van raadsleden": 138,
+      "Vragen van raadsleden": 142,
       "Zienswijze (Inkomend)": 5,
       "unknown": 9
     },
     "by_suspected_reason": {
-      "near_current_or_future_meeting_relations_may_not_be_final_upstream": 53,
-      "no_exposed_relation_in_current_relation_exports": 4046,
-      "public_document_from_non_public_college_or_internal_session": 2010,
-      "standalone_registry_or_correspondence_document": 1670
+      "near_current_or_future_meeting_relations_may_not_be_final_upstream": 28,
+      "no_exposed_relation_in_current_relation_exports": 4069,
+      "public_document_from_non_public_college_or_internal_session": 2003,
+      "standalone_registry_or_correspondence_document": 1680
     }
   },
-  "unlinked_documents_count": 7779
+  "unlinked_documents_count": 7780
 }
