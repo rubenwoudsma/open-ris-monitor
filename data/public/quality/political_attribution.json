@@ -1,5 +1,5 @@
 {
-  "attributed_instruments_count": 992,
+  "attributed_instruments_count": 997,
   "attributions": [
     {
       "actor_provenance": "title_match",
@@ -13051,7 +13051,7 @@
       "group_names": [
         "Gemeente Belangen Huizen"
       ],
-      "instrument_kind": "question",
+      "instrument_kind": "answer",
       "outcome": null,
       "outcome_provenance": null,
       "person_ids": [
@@ -13463,6 +13463,87 @@
       "instrument_kind": "motion",
       "outcome": "verworpen",
       "outcome_provenance": "title_match",
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28187",
+      "group_ids": [
+        "huizen-group-16",
+        "huizen-group-18",
+        "huizen-group-137",
+        "huizen-group-166"
+      ],
+      "group_names": [
+        "ChristenUnie",
+        "SGP",
+        "PIT Huizen",
+        "PRO Huizen"
+      ],
+      "instrument_kind": "amendment",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28188",
+      "group_ids": [
+        "huizen-group-2"
+      ],
+      "group_names": [
+        "CDA"
+      ],
+      "instrument_kind": "motion",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28189",
+      "group_ids": [
+        "huizen-group-167"
+      ],
+      "group_names": [
+        "Forum voor Democratie"
+      ],
+      "instrument_kind": "amendment",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28190",
+      "group_ids": [
+        "huizen-group-167"
+      ],
+      "group_names": [
+        "Forum voor Democratie"
+      ],
+      "instrument_kind": "motion",
+      "outcome": null,
+      "outcome_provenance": null,
+      "person_ids": [],
+      "person_names": []
+    },
+    {
+      "actor_provenance": "title_match",
+      "document_id": "huizen-document-28191",
+      "group_ids": [
+        "huizen-group-167"
+      ],
+      "group_names": [
+        "Forum voor Democratie"
+      ],
+      "instrument_kind": "amendment",
+      "outcome": null,
+      "outcome_provenance": null,
       "person_ids": [],
       "person_names": []
     },
@@ -17202,40 +17283,40 @@
       "person_names": []
     }
   ],
-  "generated_at": "2026-12-13T18:06:57.366642+00:00",
-  "instruments_total": 1608,
+  "generated_at": "2026-12-14T19:47:20.903219+00:00",
+  "instruments_total": 1613,
   "schema_version": "1.0.0",
   "source_endpoint_note": "GemeenteOplossingen API v2 /documents/{id}/persons returns the unscoped global /persons directory rather than document authors; attribution uses conservative official title/filename metadata matching only.",
   "summary": {
     "by_fractie": {
-      "CDA": 111,
-      "ChristenUnie": 125,
+      "CDA": 112,
+      "ChristenUnie": 126,
       "D66": 35,
       "De Toekomst van Huizen": 19,
       "Dorpsbelangen Huizen": 70,
-      "Forum voor Democratie": 30,
+      "Forum voor Democratie": 33,
       "Gemeente Belangen Huizen": 13,
       "GroenLinks": 125,
       "Leefbaar Huizen": 92,
-      "PIT Huizen": 46,
-      "PRO Huizen": 23,
+      "PIT Huizen": 47,
+      "PRO Huizen": 24,
       "PvdA": 127,
-      "SGP": 107,
+      "SGP": 108,
       "Transparant Huizen": 12,
       "VVD": 90
     },
     "by_instrument_kind": {
-      "amendment": 234,
-      "answer": 559,
-      "motion": 401,
-      "question": 414
+      "amendment": 237,
+      "answer": 560,
+      "motion": 403,
+      "question": 413
     },
     "by_outcome": {
       "aangenomen": 17,
       "ingetrokken": 38,
       "verworpen": 32
     },
-    "with_party_count": 939,
+    "with_party_count": 944,
     "with_person_count": 573
   }
 }

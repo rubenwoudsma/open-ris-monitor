@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-13T18:06:57.626060+00:00",
+  "generated_at": "2026-12-14T19:47:21.201374+00:00",
   "counts": {
-    "documents": 17872,
+    "documents": 17878,
     "document_versions": 25,
-    "harvest_runs": 128,
+    "harvest_runs": 129,
     "meetings": 751,
     "meeting_items": 9051,
     "meeting_documents": 512,
-    "meeting_item_documents": 14844
+    "meeting_item_documents": 14850
   },
   "coverage": {
-    "documents_with_relations": 10087,
-    "documents_without_relations": 7785,
+    "documents_with_relations": 10091,
+    "documents_without_relations": 7787,
     "coverage_pct": 56.44
   },
   "integrity": {
@@ -34,7 +34,7 @@
       "Advies ontbinding overeenkomst (Intern)": 1,
       "Advies verhuur pand (Intern)": 1,
       "Agenda": 410,
-      "Amendementen": 180,
+      "Amendementen": 183,
       "Beantwoording door B&W (Uitgaand)": 42,
       "Beleidsadvies (Intern)": 2,
       "Beleidsnota's Algemene dekkingsmiddelen en onvoorzien": 5,
@@ -85,12 +85,12 @@
       "Klacht (Inkomend)": 3,
       "Mailuitwisseling": 2,
       "Mandaatvoorstel (Intern)": 1,
-      "Mededelingen": 1339,
+      "Mededelingen": 1340,
       "Melding (Inkomend)": 1,
       "Melding (Intern)": 2,
       "Memo": 45,
       "Motie (Inkomend)": 7,
-      "Moties": 297,
+      "Moties": 299,
       "Nazending (Inkomend)": 1,
       "Notulen (Intern)": 1,
       "Notulen ABM": 30,
@@ -161,8 +161,8 @@
     },
     "normalized": {
       "agenda": 414,
-      "amendment": 182,
-      "announcement": 1343,
+      "amendment": 185,
+      "announcement": 1344,
       "answer": 175,
       "attachment": 2486,
       "commitment": 212,
@@ -171,7 +171,7 @@
       "invitation": 150,
       "memo_or_advice": 74,
       "minutes_or_summary": 1029,
-      "motion": 305,
+      "motion": 307,
       "notice": 270,
       "objection_or_response": 15,
       "other": 1999,
@@ -185,19 +185,19 @@
     "unknown_count": 35
   },
   "document_metadata": {
-    "documents_with_file_url": 17872,
+    "documents_with_file_url": 17878,
     "documents_without_file_url": 0,
-    "documents_with_file_size": 17872,
+    "documents_with_file_size": 17878,
     "documents_without_file_size": 0
   },
   "export_diagnostics": {
-    "documents_seen": 17872,
-    "documents_published": 17872,
+    "documents_seen": 17878,
+    "documents_published": 17878,
     "documents_seen_minus_published": 0,
     "raw_meeting_document_relations_seen": 512,
-    "raw_meeting_item_document_relations_seen": 14844,
+    "raw_meeting_item_document_relations_seen": 14850,
     "published_meeting_document_relations": 512,
-    "published_meeting_item_document_relations": 14844,
+    "published_meeting_item_document_relations": 14850,
     "dropped_meeting_document_relations": 0,
     "dropped_meeting_item_document_relations": 0
   },
@@ -210,15 +210,15 @@
       "documents_downloaded_temporarily": 0,
       "documents_normalized": 250,
       "documents_seen": 250,
-      "finished_at": "2026-12-13T18:06:50.855679+00:00",
-      "id": "harvest-huizen-20261213T180350Z",
+      "finished_at": "2026-12-14T19:47:13.541379+00:00",
+      "id": "harvest-huizen-20261214T194348Z",
       "max_documents": null,
       "meetings_seen": 28,
       "mode": "latest",
       "municipality_id": "gm0406",
       "quality_issues_detected": 0,
       "source_system_id": "huizen-gemeenteoplossingen",
-      "started_at": "2026-12-13T18:03:50.666862+00:00",
+      "started_at": "2026-12-14T19:43:48.476003+00:00",
       "status": "success"
     }
   },

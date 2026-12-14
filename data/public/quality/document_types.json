@@ -1,6 +1,6 @@
 {
-  "documents_total": 17872,
-  "generated_at": "2026-12-13T18:06:54.142132+00:00",
+  "documents_total": 17878,
+  "generated_at": "2026-12-14T19:47:17.225946+00:00",
   "mapping": {
     "Aankondiging toezicht (Inkomend)": {
       "count": 1,
@@ -53,7 +53,7 @@
       "normalized_document_type_label": "Agenda"
     },
     "Amendementen": {
-      "count": 180,
+      "count": 183,
       "normalized_document_type": "amendment",
       "normalized_document_type_label": "Amendement"
     },
@@ -308,7 +308,7 @@
       "normalized_document_type_label": "Voorstel"
     },
     "Mededelingen": {
-      "count": 1339,
+      "count": 1340,
       "normalized_document_type": "announcement",
       "normalized_document_type_label": "Mededeling"
     },
@@ -333,7 +333,7 @@
       "normalized_document_type_label": "Motie"
     },
     "Moties": {
-      "count": 297,
+      "count": 299,
       "normalized_document_type": "motion",
       "normalized_document_type_label": "Motie"
     },
@@ -754,7 +754,7 @@
       ]
     },
     {
-      "count": 1343,
+      "count": 1344,
       "normalized_document_type": "announcement",
       "normalized_document_type_label": "Mededeling",
       "source_document_types": [
@@ -820,7 +820,7 @@
       ]
     },
     {
-      "count": 304,
+      "count": 306,
       "normalized_document_type": "motion",
       "normalized_document_type_label": "Motie",
       "source_document_types": [
@@ -851,7 +851,7 @@
       ]
     },
     {
-      "count": 180,
+      "count": 183,
       "normalized_document_type": "amendment",
       "normalized_document_type_label": "Amendement",
       "source_document_types": [
@@ -995,7 +995,7 @@
       "normalized_document_type_label": "Ingekomen stuk"
     },
     {
-      "count": 1339,
+      "count": 1340,
       "document_type": "Mededelingen",
       "normalized_document_type": "announcement",
       "normalized_document_type_label": "Mededeling"
@@ -1037,7 +1037,7 @@
       "normalized_document_type_label": "Vraag"
     },
     {
-      "count": 297,
+      "count": 299,
       "document_type": "Moties",
       "normalized_document_type": "motion",
       "normalized_document_type_label": "Motie"
@@ -1061,7 +1061,7 @@
       "normalized_document_type_label": "Besluit"
     },
     {
-      "count": 180,
+      "count": 183,
       "document_type": "Amendementen",
       "normalized_document_type": "amendment",
       "normalized_document_type_label": "Amendement"
