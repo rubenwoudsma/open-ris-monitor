@@ -1,6 +1,6 @@
 {
-  "documents_total": 17878,
-  "generated_at": "2026-12-14T19:47:17.225946+00:00",
+  "documents_total": 17884,
+  "generated_at": "2026-12-15T23:33:23.406572+00:00",
   "mapping": {
     "Aankondiging toezicht (Inkomend)": {
       "count": 1,
@@ -53,7 +53,7 @@
       "normalized_document_type_label": "Agenda"
     },
     "Amendementen": {
-      "count": 183,
+      "count": 184,
       "normalized_document_type": "amendment",
       "normalized_document_type_label": "Amendement"
     },
@@ -333,7 +333,7 @@
       "normalized_document_type_label": "Motie"
     },
     "Moties": {
-      "count": 299,
+      "count": 300,
       "normalized_document_type": "motion",
       "normalized_document_type_label": "Motie"
     },
@@ -403,7 +403,7 @@
       "normalized_document_type_label": "Document"
     },
     "Overig": {
-      "count": 2174,
+      "count": 2176,
       "normalized_document_type": "other",
       "normalized_document_type_label": "Overig"
     },
@@ -503,7 +503,7 @@
       "normalized_document_type_label": "Notulen, verslag of samenvatting"
     },
     "Resumés": {
-      "count": 270,
+      "count": 272,
       "normalized_document_type": "minutes_or_summary",
       "normalized_document_type_label": "Notulen, verslag of samenvatting"
     },
@@ -717,7 +717,7 @@
       ]
     },
     {
-      "count": 2261,
+      "count": 2263,
       "normalized_document_type": "other",
       "normalized_document_type_label": "Overig",
       "source_document_types": [
@@ -763,7 +763,7 @@
       ]
     },
     {
-      "count": 951,
+      "count": 953,
       "normalized_document_type": "minutes_or_summary",
       "normalized_document_type_label": "Notulen, verslag of samenvatting",
       "source_document_types": [
@@ -820,7 +820,7 @@
       ]
     },
     {
-      "count": 306,
+      "count": 307,
       "normalized_document_type": "motion",
       "normalized_document_type_label": "Motie",
       "source_document_types": [
@@ -851,7 +851,7 @@
       ]
     },
     {
-      "count": 183,
+      "count": 184,
       "normalized_document_type": "amendment",
       "normalized_document_type_label": "Amendement",
       "source_document_types": [
@@ -983,7 +983,7 @@
       "normalized_document_type_label": "Voorstel"
     },
     {
-      "count": 2174,
+      "count": 2176,
       "document_type": "Overig",
       "normalized_document_type": "other",
       "normalized_document_type_label": "Overig"
@@ -1037,13 +1037,13 @@
       "normalized_document_type_label": "Vraag"
     },
     {
-      "count": 299,
+      "count": 300,
       "document_type": "Moties",
       "normalized_document_type": "motion",
       "normalized_document_type_label": "Motie"
     },
     {
-      "count": 270,
+      "count": 272,
       "document_type": "Resumés",
       "normalized_document_type": "minutes_or_summary",
       "normalized_document_type_label": "Notulen, verslag of samenvatting"
@@ -1061,7 +1061,7 @@
       "normalized_document_type_label": "Besluit"
     },
     {
-      "count": 183,
+      "count": 184,
       "document_type": "Amendementen",
       "normalized_document_type": "amendment",
       "normalized_document_type_label": "Amendement"
