@@ -1,15 +1,15 @@
 {
   "coverage": {
-    "documents_with_any_meeting_context": 10091,
-    "documents_with_any_meeting_context_ratio": 0.5642,
-    "documents_without_meeting_context": 7793
+    "documents_with_any_meeting_context": 10102,
+    "documents_with_any_meeting_context_ratio": 0.5647,
+    "documents_without_meeting_context": 7786
   },
-  "dataset_generated_at": "2026-12-15T23:33:21.697876+00:00",
+  "dataset_generated_at": "2026-12-16T14:41:20.194681+00:00",
   "document_file_size": {
-    "average_bytes": 1121270,
-    "known_count": 17884,
+    "average_bytes": 1121280,
+    "known_count": 17888,
     "largest_bytes": 162614430,
-    "total_bytes": 20052800081,
+    "total_bytes": 20057462156,
     "unknown_count": 0
   },
   "documents_by_size_bucket": [
@@ -19,15 +19,15 @@
     },
     {
       "bucket": "0-100 KB",
-      "count": 6230
+      "count": 6231
     },
     {
       "bucket": "100 KB-1 MB",
-      "count": 8572
+      "count": 8574
     },
     {
       "bucket": "1-5 MB",
-      "count": 2359
+      "count": 2360
     },
     {
       "bucket": "> 5 MB",
@@ -44,7 +44,7 @@
       "document_type": "Bijlage"
     },
     {
-      "count": 2001,
+      "count": 2002,
       "document_type": "Overig"
     },
     {
@@ -52,7 +52,7 @@
       "document_type": "Besluit"
     },
     {
-      "count": 1727,
+      "count": 1728,
       "document_type": "Ingekomen stuk"
     },
     {
@@ -60,7 +60,7 @@
       "document_type": "Mededeling"
     },
     {
-      "count": 1031,
+      "count": 1032,
       "document_type": "Notulen, verslag of samenvatting"
     },
     {
@@ -118,16 +118,16 @@
       "year": "2025"
     },
     {
-      "count": 2208,
+      "count": 2212,
       "year": "2026"
     }
   ],
   "freshness": {
     "age_days": 0,
-    "generated_at": "2026-12-15T23:33:21.697876+00:00",
+    "generated_at": "2026-12-16T14:41:20.194681+00:00",
     "status": "fresh"
   },
-  "generated_at": "2026-12-15T23:33:26.027806+00:00",
+  "generated_at": "2026-12-16T14:41:25.475094+00:00",
   "meeting_items_by_year": [
     {
       "count": 354,
@@ -166,7 +166,7 @@
       "year": "2026"
     },
     {
-      "count": 27,
+      "count": 28,
       "year": "2027"
     },
     {
@@ -225,16 +225,16 @@
   "schema_version": 1,
   "totals": {
     "document_versions": 25,
-    "documents": 17884,
-    "linked_documents": 10091,
-    "meeting_documents": 514,
-    "meeting_item_documents": 14853,
-    "meeting_items": 9051,
+    "documents": 17888,
+    "linked_documents": 10102,
+    "meeting_documents": 515,
+    "meeting_item_documents": 14860,
+    "meeting_items": 9052,
     "meetings": 751,
     "organization_groups": 24,
     "organization_persons": 101,
     "organization_positions": 315,
     "organization_roles": 32,
-    "unlinked_documents": 7793
+    "unlinked_documents": 7786
   }
 }
