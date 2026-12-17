@@ -1,6 +1,6 @@
 {
-  "documents_total": 17888,
-  "generated_at": "2026-12-16T14:41:22.335801+00:00",
+  "documents_total": 17890,
+  "generated_at": "2026-12-17T10:13:35.133269+00:00",
   "mapping": {
     "Aankondiging toezicht (Inkomend)": {
       "count": 1,
@@ -148,7 +148,7 @@
       "normalized_document_type_label": "Bezwaar, klacht of zienswijze"
     },
     "Bijlage": {
-      "count": 2466,
+      "count": 2468,
       "normalized_document_type": "attachment",
       "normalized_document_type_label": "Bijlage"
     },
@@ -709,7 +709,7 @@
       ]
     },
     {
-      "count": 2466,
+      "count": 2468,
       "normalized_document_type": "attachment",
       "normalized_document_type_label": "Bijlage",
       "source_document_types": [
@@ -971,7 +971,7 @@
   "source_document_type_count": 135,
   "source_document_types": [
     {
-      "count": 2466,
+      "count": 2468,
       "document_type": "Bijlage",
       "normalized_document_type": "attachment",
       "normalized_document_type_label": "Bijlage"

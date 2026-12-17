@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-16T14:41:25.439605+00:00",
+  "generated_at": "2026-12-17T10:13:39.117635+00:00",
   "counts": {
-    "documents": 17888,
+    "documents": 17890,
     "document_versions": 25,
-    "harvest_runs": 131,
+    "harvest_runs": 132,
     "meetings": 751,
     "meeting_items": 9052,
     "meeting_documents": 515,
     "meeting_item_documents": 14860
   },
   "coverage": {
-    "documents_with_relations": 10102,
-    "documents_without_relations": 7786,
-    "coverage_pct": 56.47
+    "documents_with_relations": 10108,
+    "documents_without_relations": 7782,
+    "coverage_pct": 56.5
   },
   "integrity": {
     "orphan_meeting_document_relations": 0,
@@ -53,7 +53,7 @@
       "Besluitenlijst raad": 118,
       "Besluitenlijsten": 118,
       "Bezwaarschrift (Inkomend)": 3,
-      "Bijlage": 2466,
+      "Bijlage": 2468,
       "Brief besluit college (Uitgaand)": 6,
       "Burgemeestervoorstel (BBV)": 12,
       "Collegebesluit (Intern)": 23,
@@ -164,7 +164,7 @@
       "amendment": 186,
       "announcement": 1344,
       "answer": 176,
-      "attachment": 2486,
+      "attachment": 2488,
       "commitment": 212,
       "decision": 1759,
       "incoming_document": 1728,
@@ -185,14 +185,14 @@
     "unknown_count": 35
   },
   "document_metadata": {
-    "documents_with_file_url": 17888,
+    "documents_with_file_url": 17890,
     "documents_without_file_url": 0,
-    "documents_with_file_size": 17888,
+    "documents_with_file_size": 17890,
     "documents_without_file_size": 0
   },
   "export_diagnostics": {
-    "documents_seen": 17888,
-    "documents_published": 17888,
+    "documents_seen": 17890,
+    "documents_published": 17890,
     "documents_seen_minus_published": 0,
     "raw_meeting_document_relations_seen": 515,
     "raw_meeting_item_document_relations_seen": 14860,
@@ -210,15 +210,15 @@
       "documents_downloaded_temporarily": 0,
       "documents_normalized": 250,
       "documents_seen": 250,
-      "finished_at": "2026-12-16T14:41:19.174730+00:00",
-      "id": "harvest-huizen-20261216T143824Z",
+      "finished_at": "2026-12-17T10:13:31.471269+00:00",
+      "id": "harvest-huizen-20261217T101100Z",
       "max_documents": null,
       "meetings_seen": 27,
       "mode": "latest",
       "municipality_id": "gm0406",
       "quality_issues_detected": 0,
       "source_system_id": "huizen-gemeenteoplossingen",
-      "started_at": "2026-12-16T14:38:24.229210+00:00",
+      "started_at": "2026-12-17T10:11:00.119593+00:00",
       "status": "success"
     }
   },
