@@ -1,6 +1,6 @@
 {
-  "documents_total": 17890,
-  "generated_at": "2026-12-17T10:13:35.133269+00:00",
+  "documents_total": 17900,
+  "generated_at": "2026-12-18T09:54:15.484912+00:00",
   "mapping": {
     "Aankondiging toezicht (Inkomend)": {
       "count": 1,
@@ -98,7 +98,7 @@
       "normalized_document_type_label": "Beleid, plan of nota"
     },
     "Beleidsnota's Programma 5": {
-      "count": 9,
+      "count": 10,
       "normalized_document_type": "policy_or_plan",
       "normalized_document_type_label": "Beleid, plan of nota"
     },
@@ -118,7 +118,7 @@
       "normalized_document_type_label": "Besluit"
     },
     "Besluit": {
-      "count": 1196,
+      "count": 1198,
       "normalized_document_type": "decision",
       "normalized_document_type_label": "Besluit"
     },
@@ -238,7 +238,7 @@
       "normalized_document_type_label": "Rapportage of evaluatie"
     },
     "Ingekomen stuk": {
-      "count": 1728,
+      "count": 1729,
       "normalized_document_type": "incoming_document",
       "normalized_document_type_label": "Ingekomen stuk"
     },
@@ -308,7 +308,7 @@
       "normalized_document_type_label": "Voorstel"
     },
     "Mededelingen": {
-      "count": 1340,
+      "count": 1342,
       "normalized_document_type": "announcement",
       "normalized_document_type_label": "Mededeling"
     },
@@ -403,7 +403,7 @@
       "normalized_document_type_label": "Document"
     },
     "Overig": {
-      "count": 2178,
+      "count": 2182,
       "normalized_document_type": "other",
       "normalized_document_type_label": "Overig"
     },
@@ -717,7 +717,7 @@
       ]
     },
     {
-      "count": 2265,
+      "count": 2269,
       "normalized_document_type": "other",
       "normalized_document_type_label": "Overig",
       "source_document_types": [
@@ -728,7 +728,7 @@
       ]
     },
     {
-      "count": 1754,
+      "count": 1756,
       "normalized_document_type": "decision",
       "normalized_document_type_label": "Besluit",
       "source_document_types": [
@@ -746,7 +746,7 @@
       ]
     },
     {
-      "count": 1728,
+      "count": 1729,
       "normalized_document_type": "incoming_document",
       "normalized_document_type_label": "Ingekomen stuk",
       "source_document_types": [
@@ -754,7 +754,7 @@
       ]
     },
     {
-      "count": 1344,
+      "count": 1346,
       "normalized_document_type": "announcement",
       "normalized_document_type_label": "Mededeling",
       "source_document_types": [
@@ -890,7 +890,7 @@
       ]
     },
     {
-      "count": 91,
+      "count": 92,
       "normalized_document_type": "policy_or_plan",
       "normalized_document_type_label": "Beleid, plan of nota",
       "source_document_types": [
@@ -983,25 +983,25 @@
       "normalized_document_type_label": "Voorstel"
     },
     {
-      "count": 2178,
+      "count": 2182,
       "document_type": "Overig",
       "normalized_document_type": "other",
       "normalized_document_type_label": "Overig"
     },
     {
-      "count": 1728,
+      "count": 1729,
       "document_type": "Ingekomen stuk",
       "normalized_document_type": "incoming_document",
       "normalized_document_type_label": "Ingekomen stuk"
     },
     {
-      "count": 1340,
+      "count": 1342,
       "document_type": "Mededelingen",
       "normalized_document_type": "announcement",
       "normalized_document_type_label": "Mededeling"
     },
     {
-      "count": 1196,
+      "count": 1198,
       "document_type": "Besluit",
       "normalized_document_type": "decision",
       "normalized_document_type_label": "Besluit"
@@ -1289,14 +1289,14 @@
       "normalized_document_type_label": "Memo of advies"
     },
     {
-      "count": 9,
-      "document_type": "Voorjaarsnota (Intern)",
+      "count": 10,
+      "document_type": "Beleidsnota's Programma 5",
       "normalized_document_type": "policy_or_plan",
       "normalized_document_type_label": "Beleid, plan of nota"
     },
     {
       "count": 9,
-      "document_type": "Beleidsnota's Programma 5",
+      "document_type": "Voorjaarsnota (Intern)",
       "normalized_document_type": "policy_or_plan",
       "normalized_document_type_label": "Beleid, plan of nota"
     },
