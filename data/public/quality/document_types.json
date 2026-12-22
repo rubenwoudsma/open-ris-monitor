@@ -1,6 +1,6 @@
 {
-  "documents_total": 17900,
-  "generated_at": "2026-12-21T10:58:34.509456+00:00",
+  "documents_total": 17902,
+  "generated_at": "2026-12-22T10:34:00.704132+00:00",
   "mapping": {
     "Aankondiging toezicht (Inkomend)": {
       "count": 1,
@@ -403,7 +403,7 @@
       "normalized_document_type_label": "Document"
     },
     "Overig": {
-      "count": 2182,
+      "count": 2184,
       "normalized_document_type": "other",
       "normalized_document_type_label": "Overig"
     },
@@ -717,7 +717,7 @@
       ]
     },
     {
-      "count": 2269,
+      "count": 2271,
       "normalized_document_type": "other",
       "normalized_document_type_label": "Overig",
       "source_document_types": [
@@ -983,7 +983,7 @@
       "normalized_document_type_label": "Voorstel"
     },
     {
-      "count": 2182,
+      "count": 2184,
       "document_type": "Overig",
       "normalized_document_type": "other",
       "normalized_document_type_label": "Overig"
