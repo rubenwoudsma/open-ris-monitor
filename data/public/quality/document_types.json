@@ -1,6 +1,6 @@
 {
-  "documents_total": 17902,
-  "generated_at": "2026-12-22T10:34:00.704132+00:00",
+  "documents_total": 17909,
+  "generated_at": "2026-12-23T10:33:33.556430+00:00",
   "mapping": {
     "Aankondiging toezicht (Inkomend)": {
       "count": 1,
@@ -138,7 +138,7 @@
       "normalized_document_type_label": "Besluit"
     },
     "Besluitenlijsten": {
-      "count": 118,
+      "count": 120,
       "normalized_document_type": "decision",
       "normalized_document_type_label": "Besluit"
     },
@@ -308,7 +308,7 @@
       "normalized_document_type_label": "Voorstel"
     },
     "Mededelingen": {
-      "count": 1342,
+      "count": 1343,
       "normalized_document_type": "announcement",
       "normalized_document_type_label": "Mededeling"
     },
@@ -403,7 +403,7 @@
       "normalized_document_type_label": "Document"
     },
     "Overig": {
-      "count": 2184,
+      "count": 2188,
       "normalized_document_type": "other",
       "normalized_document_type_label": "Overig"
     },
@@ -717,7 +717,7 @@
       ]
     },
     {
-      "count": 2271,
+      "count": 2275,
       "normalized_document_type": "other",
       "normalized_document_type_label": "Overig",
       "source_document_types": [
@@ -728,7 +728,7 @@
       ]
     },
     {
-      "count": 1756,
+      "count": 1758,
       "normalized_document_type": "decision",
       "normalized_document_type_label": "Besluit",
       "source_document_types": [
@@ -754,7 +754,7 @@
       ]
     },
     {
-      "count": 1346,
+      "count": 1347,
       "normalized_document_type": "announcement",
       "normalized_document_type_label": "Mededeling",
       "source_document_types": [
@@ -983,7 +983,7 @@
       "normalized_document_type_label": "Voorstel"
     },
     {
-      "count": 2184,
+      "count": 2188,
       "document_type": "Overig",
       "normalized_document_type": "other",
       "normalized_document_type_label": "Overig"
@@ -995,7 +995,7 @@
       "normalized_document_type_label": "Ingekomen stuk"
     },
     {
-      "count": 1342,
+      "count": 1343,
       "document_type": "Mededelingen",
       "normalized_document_type": "announcement",
       "normalized_document_type_label": "Mededeling"
@@ -1091,14 +1091,14 @@
       "normalized_document_type_label": "Uitnodiging"
     },
     {
-      "count": 118,
-      "document_type": "Besluitenlijst raad",
+      "count": 120,
+      "document_type": "Besluitenlijsten",
       "normalized_document_type": "decision",
       "normalized_document_type_label": "Besluit"
     },
     {
       "count": 118,
-      "document_type": "Besluitenlijsten",
+      "document_type": "Besluitenlijst raad",
       "normalized_document_type": "decision",
       "normalized_document_type_label": "Besluit"
     },
