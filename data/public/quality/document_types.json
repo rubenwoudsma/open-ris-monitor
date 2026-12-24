@@ -1,6 +1,6 @@
 {
-  "documents_total": 17909,
-  "generated_at": "2026-12-23T10:33:33.556430+00:00",
+  "documents_total": 17910,
+  "generated_at": "2026-12-24T10:45:34.556775+00:00",
   "mapping": {
     "Aankondiging toezicht (Inkomend)": {
       "count": 1,
@@ -308,7 +308,7 @@
       "normalized_document_type_label": "Voorstel"
     },
     "Mededelingen": {
-      "count": 1343,
+      "count": 1344,
       "normalized_document_type": "announcement",
       "normalized_document_type_label": "Mededeling"
     },
@@ -754,7 +754,7 @@
       ]
     },
     {
-      "count": 1347,
+      "count": 1348,
       "normalized_document_type": "announcement",
       "normalized_document_type_label": "Mededeling",
       "source_document_types": [
@@ -995,7 +995,7 @@
       "normalized_document_type_label": "Ingekomen stuk"
     },
     {
-      "count": 1343,
+      "count": 1344,
       "document_type": "Mededelingen",
       "normalized_document_type": "announcement",
       "normalized_document_type_label": "Mededeling"

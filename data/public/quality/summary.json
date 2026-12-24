@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-23T10:33:36.654276+00:00",
+  "generated_at": "2026-12-24T10:45:37.959545+00:00",
   "counts": {
-    "documents": 17909,
+    "documents": 17910,
     "document_versions": 25,
-    "harvest_runs": 138,
+    "harvest_runs": 139,
     "meetings": 751,
     "meeting_items": 9055,
     "meeting_documents": 517,
-    "meeting_item_documents": 14868
+    "meeting_item_documents": 14869
   },
   "coverage": {
-    "documents_with_relations": 10105,
-    "documents_without_relations": 7804,
-    "coverage_pct": 56.42
+    "documents_with_relations": 10107,
+    "documents_without_relations": 7803,
+    "coverage_pct": 56.43
   },
   "integrity": {
     "orphan_meeting_document_relations": 0,
@@ -85,7 +85,7 @@
       "Klacht (Inkomend)": 3,
       "Mailuitwisseling": 2,
       "Mandaatvoorstel (Intern)": 1,
-      "Mededelingen": 1343,
+      "Mededelingen": 1344,
       "Melding (Inkomend)": 1,
       "Melding (Intern)": 2,
       "Memo": 45,
@@ -162,7 +162,7 @@
     "normalized": {
       "agenda": 414,
       "amendment": 186,
-      "announcement": 1347,
+      "announcement": 1348,
       "answer": 176,
       "attachment": 2488,
       "commitment": 212,
@@ -185,19 +185,19 @@
     "unknown_count": 35
   },
   "document_metadata": {
-    "documents_with_file_url": 17909,
+    "documents_with_file_url": 17910,
     "documents_without_file_url": 0,
-    "documents_with_file_size": 17909,
+    "documents_with_file_size": 17910,
     "documents_without_file_size": 0
   },
   "export_diagnostics": {
-    "documents_seen": 17909,
-    "documents_published": 17909,
+    "documents_seen": 17910,
+    "documents_published": 17910,
     "documents_seen_minus_published": 0,
     "raw_meeting_document_relations_seen": 517,
-    "raw_meeting_item_document_relations_seen": 14868,
+    "raw_meeting_item_document_relations_seen": 14869,
     "published_meeting_document_relations": 517,
-    "published_meeting_item_document_relations": 14868,
+    "published_meeting_item_document_relations": 14869,
     "dropped_meeting_document_relations": 0,
     "dropped_meeting_item_document_relations": 0
   },
@@ -210,15 +210,15 @@
       "documents_downloaded_temporarily": 0,
       "documents_normalized": 250,
       "documents_seen": 250,
-      "finished_at": "2026-12-23T10:33:30.302438+00:00",
-      "id": "harvest-huizen-20261223T103118Z",
+      "finished_at": "2026-12-24T10:45:31.280594+00:00",
+      "id": "harvest-huizen-20261224T104326Z",
       "max_documents": null,
       "meetings_seen": 22,
       "mode": "latest",
       "municipality_id": "gm0406",
       "quality_issues_detected": 0,
       "source_system_id": "huizen-gemeenteoplossingen",
-      "started_at": "2026-12-23T10:31:18.035062+00:00",
+      "started_at": "2026-12-24T10:43:26.267217+00:00",
       "status": "success"
     }
   },
