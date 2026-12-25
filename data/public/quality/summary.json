@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-24T10:45:37.959545+00:00",
+  "generated_at": "2026-12-25T10:54:18.399260+00:00",
   "counts": {
     "documents": 17910,
     "document_versions": 25,
-    "harvest_runs": 139,
+    "harvest_runs": 140,
     "meetings": 751,
     "meeting_items": 9055,
     "meeting_documents": 517,
     "meeting_item_documents": 14869
   },
   "coverage": {
-    "documents_with_relations": 10107,
-    "documents_without_relations": 7803,
-    "coverage_pct": 56.43
+    "documents_with_relations": 10102,
+    "documents_without_relations": 7808,
+    "coverage_pct": 56.4
   },
   "integrity": {
     "orphan_meeting_document_relations": 0,
@@ -210,15 +210,15 @@
       "documents_downloaded_temporarily": 0,
       "documents_normalized": 250,
       "documents_seen": 250,
-      "finished_at": "2026-12-24T10:45:31.280594+00:00",
-      "id": "harvest-huizen-20261224T104326Z",
+      "finished_at": "2026-12-25T10:54:12.164650+00:00",
+      "id": "harvest-huizen-20261225T105148Z",
       "max_documents": null,
       "meetings_seen": 22,
       "mode": "latest",
       "municipality_id": "gm0406",
       "quality_issues_detected": 0,
       "source_system_id": "huizen-gemeenteoplossingen",
-      "started_at": "2026-12-24T10:43:26.267217+00:00",
+      "started_at": "2026-12-25T10:51:48.027906+00:00",
       "status": "success"
     }
   },
