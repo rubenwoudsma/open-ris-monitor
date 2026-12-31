@@ -1,6 +1,6 @@
 {
-  "documents_total": 17910,
-  "generated_at": "2026-12-30T10:59:42.157516+00:00",
+  "documents_total": 17913,
+  "generated_at": "2026-12-31T11:20:50.924640+00:00",
   "mapping": {
     "Aankondiging toezicht (Inkomend)": {
       "count": 1,
@@ -238,7 +238,7 @@
       "normalized_document_type_label": "Rapportage of evaluatie"
     },
     "Ingekomen stuk": {
-      "count": 1729,
+      "count": 1732,
       "normalized_document_type": "incoming_document",
       "normalized_document_type_label": "Ingekomen stuk"
     },
@@ -746,7 +746,7 @@
       ]
     },
     {
-      "count": 1729,
+      "count": 1732,
       "normalized_document_type": "incoming_document",
       "normalized_document_type_label": "Ingekomen stuk",
       "source_document_types": [
@@ -989,7 +989,7 @@
       "normalized_document_type_label": "Overig"
     },
     {
-      "count": 1729,
+      "count": 1732,
       "document_type": "Ingekomen stuk",
       "normalized_document_type": "incoming_document",
       "normalized_document_type_label": "Ingekomen stuk"
