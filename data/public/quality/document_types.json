@@ -1,6 +1,6 @@
 {
-  "documents_total": 17913,
-  "generated_at": "2026-12-31T11:20:50.924640+00:00",
+  "documents_total": 17921,
+  "generated_at": "2027-01-01T11:31:15.867023+00:00",
   "mapping": {
     "Aankondiging toezicht (Inkomend)": {
       "count": 1,
@@ -118,7 +118,7 @@
       "normalized_document_type_label": "Besluit"
     },
     "Besluit": {
-      "count": 1198,
+      "count": 1204,
       "normalized_document_type": "decision",
       "normalized_document_type_label": "Besluit"
     },
@@ -238,7 +238,7 @@
       "normalized_document_type_label": "Rapportage of evaluatie"
     },
     "Ingekomen stuk": {
-      "count": 1732,
+      "count": 1734,
       "normalized_document_type": "incoming_document",
       "normalized_document_type_label": "Ingekomen stuk"
     },
@@ -728,7 +728,7 @@
       ]
     },
     {
-      "count": 1758,
+      "count": 1764,
       "normalized_document_type": "decision",
       "normalized_document_type_label": "Besluit",
       "source_document_types": [
@@ -746,7 +746,7 @@
       ]
     },
     {
-      "count": 1732,
+      "count": 1734,
       "normalized_document_type": "incoming_document",
       "normalized_document_type_label": "Ingekomen stuk",
       "source_document_types": [
@@ -989,7 +989,7 @@
       "normalized_document_type_label": "Overig"
     },
     {
-      "count": 1732,
+      "count": 1734,
       "document_type": "Ingekomen stuk",
       "normalized_document_type": "incoming_document",
       "normalized_document_type_label": "Ingekomen stuk"
@@ -1001,7 +1001,7 @@
       "normalized_document_type_label": "Mededeling"
     },
     {
-      "count": 1198,
+      "count": 1204,
       "document_type": "Besluit",
       "normalized_document_type": "decision",
       "normalized_document_type_label": "Besluit"
